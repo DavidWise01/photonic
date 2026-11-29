@@ -1,0 +1,223 @@
+{
+  "schema": "photon16-integration-freeze-v1",
+  "phase": "VIII",
+  "status": "EXPERIMENTAL_BOUNDARY_CLOSED_WITH_RESERVATIONS",
+  "baseline": "f16b817a0827c4ff0b68f1349af93d8fe7f0d505",
+  "inputs": [
+    {
+      "path": ".github/workflows/photon16-ri001.yml",
+      "blob": "f2b37029d2baad6885692968005308c0cf5aeb86"
+    },
+    {
+      "path": ".github/workflows/photon16-ri002.yml",
+      "blob": "57514a577eccc13911b2438a02d722fb8edb998a"
+    },
+    {
+      "path": ".github/workflows/photon16-ri003.yml",
+      "blob": "14bc1a0850f31ec980a1af24644517d160653df2"
+    },
+    {
+      "path": ".github/workflows/photon16-ri004.yml",
+      "blob": "1d6419758686f37df51548d9e7dbf1c76bbd2d1c"
+    },
+    {
+      "path": ".github/workflows/photon16-ri005.yml",
+      "blob": "a49e9e85922784d457ec4294cb3d75c18f89e935"
+    },
+    {
+      "path": ".github/workflows/photon16-ri006.yml",
+      "blob": "83f1ad87539c99dec9efecee37bcf2c50efc3d59"
+    },
+    {
+      "path": ".github/workflows/photon16-ri007.yml",
+      "blob": "05d241d6010b674ae7e267d4134458233ba23f87"
+    },
+    {
+      "path": "photon16/qualification/RG-008-freeze.html",
+      "blob": "e2cfd4b209f6cc3f51ad67be4e41febab4348ce0"
+    },
+    {
+      "path": "photon16/qualification/RG-008-freeze.json",
+      "blob": "1385fefb1503fc7669936c31e921f18ebaf83511"
+    },
+    {
+      "path": "photon16/qualification/RI-001-lab.html",
+      "blob": "7c55e178d5cdddf02a7fe8dbef966981f76a34fd"
+    },
+    {
+      "path": "photon16/qualification/RI-002-lab.html",
+      "blob": "2a1c5e3da1bb36cc30abeb4cb9e4d3801cc6aeb8"
+    },
+    {
+      "path": "photon16/qualification/RI-003-lab.html",
+      "blob": "6599934e37de919ab0578f01616ad0def172a99d"
+    },
+    {
+      "path": "photon16/qualification/RI-004-lab.html",
+      "blob": "03435b6a60bc802e5ae4bf2f66d7939db2b7e717"
+    },
+    {
+      "path": "photon16/qualification/RI-005-lab.html",
+      "blob": "d7e88f265a54ae15c1f17f302eb8258e42171ef1"
+    },
+    {
+      "path": "photon16/qualification/RI-006-lab.html",
+      "blob": "2c1f679ef06780a08c76d6ae962c7b31f47f94b6"
+    },
+    {
+      "path": "photon16/qualification/RI-007-lab.html",
+      "blob": "493ed69745df8c72573ca5a6642dbdf58e8f195a"
+    },
+    {
+      "path": "photon16/qualification/ri003-adapter.mjs",
+      "blob": "7cec723d69d1591f71551ee2f89cc35e28b8cd02"
+    },
+    {
+      "path": "photon16/qualification/ri003-worker.js",
+      "blob": "2c9ce55fe01271390b0520b9e587f08e7994bf25"
+    },
+    {
+      "path": "photon16/qualification/ri004-lifecycle.mjs",
+      "blob": "90b79ec6e30303a51405bc461349024408b8d058"
+    },
+    {
+      "path": "photon16/qualification/ri005-observation.mjs",
+      "blob": "7ed59020ba8c4fb41bdcb8d935068c9cc3354b2f"
+    },
+    {
+      "path": "photon16/qualification/ri006-provenance.mjs",
+      "blob": "fbc5c01ca4bb6ed68e13100dae6c94aa3fc4e0e0"
+    },
+    {
+      "path": "rust/Cargo.toml",
+      "blob": "32892fa7f69b0d4f93f2492ea977267a73bd03e3"
+    },
+    {
+      "path": "rust/src/bin/ri002_parity.rs",
+      "blob": "9ec5c67e19f1a132ee7a031ecd8f2fa019f49685"
+    },
+    {
+      "path": "rust/src/lib.rs",
+      "blob": "2cb0918e6c8119077e79d5cc468896b22cfdfc62"
+    },
+    {
+      "path": "rust/src/resource_abi.rs",
+      "blob": "a5a6ab86e1226d9bc8af1422c8e76308bb05b0d7"
+    },
+    {
+      "path": "rust/src/resource_governance.rs",
+      "blob": "2242e4f1c3d7c2f98e84dd5eba3ab2044e605180"
+    },
+    {
+      "path": "rust/test-ri002-parity.cjs",
+      "blob": "83147a6a18414e58ba55b91e4c99b19426d73146"
+    },
+    {
+      "path": "rust/test-ri003-identity.mjs",
+      "blob": "d580467a2b7b50ea3147055e437b61959a5670db"
+    },
+    {
+      "path": "rust/test-ri004-lifecycle.mjs",
+      "blob": "6411c35bd1ffe920746368ff3d22df7b4519cdd7"
+    },
+    {
+      "path": "rust/test-ri005-observation.mjs",
+      "blob": "51575112572b3ef52a8b981fa539d6007e1c4f55"
+    },
+    {
+      "path": "rust/test-ri006-provenance.mjs",
+      "blob": "801d283178d3b9e631e4856141fefa4e2a8da206"
+    },
+    {
+      "path": "rust/test-ri007-integration.mjs",
+      "blob": "c192869716b69a82809e0e35ddb4a4158d1a8ca8"
+    }
+  ],
+  "observations": [
+    {
+      "id": "RI-001",
+      "run": 46157639654,
+      "job": 141017691238,
+      "sha": "1bc05249840fbade3fa57ab13361148ca1e5feb5",
+      "checks": null,
+      "scope": "2 native tests passed; 49 filtered",
+      "result": "PASS"
+    },
+    {
+      "id": "RI-002",
+      "run": 46158866906,
+      "job": 141021457452,
+      "sha": "49968dcd50b1b456cad89782f4697e2eb8e11aac",
+      "checks": 41218,
+      "scope": "257 native/WASM sequences; simulated observer",
+      "result": "PASS"
+    },
+    {
+      "id": "RI-003",
+      "run": 46159334301,
+      "job": 141022901759,
+      "sha": "80d5b1fcc0b424622948b904d08ad497fce34af1",
+      "checks": 3840,
+      "scope": "WASM identities and mock worker objects",
+      "result": "PASS"
+    },
+    {
+      "id": "RI-004",
+      "run": 46216273495,
+      "job": 141200996222,
+      "sha": "afebaa27ebf1a36128253ee92ad5b12be8093849",
+      "checks": 7680,
+      "scope": "compiled WASM, mock termination and delayed messages",
+      "result": "PASS"
+    },
+    {
+      "id": "RI-005",
+      "run": 46218815966,
+      "job": 141208777280,
+      "sha": "134bd8f1475cb4fc26b4d0a2d7c36dd459e3f84f",
+      "checks": 13312,
+      "scope": "WASM capacity 1179648 bytes; mocked browser metrics; no worker RSS",
+      "result": "PASS"
+    },
+    {
+      "id": "RI-006",
+      "run": 46219719171,
+      "job": 141211498565,
+      "sha": "b7df9f0b30c28158b85375b5c4281de6a4f74659",
+      "checks": 68352,
+      "scope": "declared provenance only",
+      "result": "PASS"
+    },
+    {
+      "id": "RI-007",
+      "run": 46222863492,
+      "job": 141221266031,
+      "sha": "c23c15ebb229d1adde1b7a9be9c659929df70126",
+      "checks": 80640,
+      "scope": "compiled WASM + mock workers + declared evidence",
+      "result": "PASS"
+    }
+  ],
+  "totalReportedCheckpoints": 215042,
+  "nativeTests": 2,
+  "limits": {
+    "reservationBytes": 17408,
+    "workers": 3,
+    "pending": 32,
+    "leaseTicks": 8,
+    "qualificationEvents": 4096,
+    "evidenceRows": 256
+  },
+  "reserved": [
+    "production admission integration",
+    "actual browser execution of experimental labs",
+    "physical worker RSS and independent termination observation",
+    "authenticated evidence custody",
+    "current Pages deployment",
+    "session reset authority and host tampering",
+    "persistent bounded history"
+  ],
+  "releaseAuthority": "HOLD",
+  "recoveryAuthority": "HOLD",
+  "watermark": ".dlw"
+}
