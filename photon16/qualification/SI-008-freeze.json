@@ -1,0 +1,285 @@
+{
+  "schema": "photon16-sovereign-identity-freeze-v1",
+  "phase": "XII",
+  "status": "EXPERIMENTAL_BOUNDARY_CLOSED_WITH_RESERVATIONS",
+  "baseline": "a72a3c93103d38db8c73e20e93c7bf78be5ee2b9",
+  "inputs": [
+    {
+      "path": ".github/workflows/photon16-si001.yml",
+      "blob": "a3fa35ac6801aa637542d9bfcd9901ab29964d60"
+    },
+    {
+      "path": ".github/workflows/photon16-si002.yml",
+      "blob": "6afd1385a25bccfc47b88206af6b144b651694eb"
+    },
+    {
+      "path": ".github/workflows/photon16-si003.yml",
+      "blob": "8b3fd87cf9f6e6995aa26336ed6d80d8d95938bb"
+    },
+    {
+      "path": ".github/workflows/photon16-si004.yml",
+      "blob": "0381c9a068e647ba76554fdb8fe34eb67f2e84a2"
+    },
+    {
+      "path": ".github/workflows/photon16-si005.yml",
+      "blob": "b8d4e7a48b43ecec438144d21955d3321c867d69"
+    },
+    {
+      "path": ".github/workflows/photon16-si006.yml",
+      "blob": "129616ec5134b3444f402fbddac935261b1f00ca"
+    },
+    {
+      "path": ".github/workflows/photon16-si007.yml",
+      "blob": "6aa6153a7ee21279356bcef1b654b68e38c84c3c"
+    },
+    {
+      "path": "photon16/qualification/CC-008-freeze.html",
+      "blob": "ee304859fb1e999d9003ec29d9c140c48f6b8480"
+    },
+    {
+      "path": "photon16/qualification/CC-008-freeze.json",
+      "blob": "bebbed8d2993a0889b3b6f7d24ffb03c24075ac3"
+    },
+    {
+      "path": "photon16/qualification/PS-008-freeze.html",
+      "blob": "f27f21ad9923820c3095f93f4b32fbf1f73c9738"
+    },
+    {
+      "path": "photon16/qualification/PS-008-freeze.json",
+      "blob": "ab05206706a7d9b48f9eb9c323c9fd9641c36419"
+    },
+    {
+      "path": "photon16/qualification/RI-008-freeze.html",
+      "blob": "cab1ee9544b5c7748955ae7a29d9f0dc237d8f23"
+    },
+    {
+      "path": "photon16/qualification/RI-008-freeze.json",
+      "blob": "319f798f1753f8abece83f85e121d3a05bf45118"
+    },
+    {
+      "path": "photon16/qualification/SI-001-lab.html",
+      "blob": "dbabcd36eb138a9c8d2e3a47bd9436b101475c2c"
+    },
+    {
+      "path": "photon16/qualification/SI-002-lab.html",
+      "blob": "e15015feac7394cbaf6276eede600f1721ac5883"
+    },
+    {
+      "path": "photon16/qualification/SI-003-lab.html",
+      "blob": "fa824e84ff0317b7c311bd0a284d9b29fe549008"
+    },
+    {
+      "path": "photon16/qualification/SI-004-lab.html",
+      "blob": "54be9c323adf6fed1e43a7412cc807015fa2282c"
+    },
+    {
+      "path": "photon16/qualification/SI-005-lab.html",
+      "blob": "91e8b1f61861f7294caa282dc0c5c05543f6ae11"
+    },
+    {
+      "path": "photon16/qualification/SI-006-lab.html",
+      "blob": "8399a4760556c85ce4f69b53124721434b4d7bbf"
+    },
+    {
+      "path": "photon16/qualification/SI-007-lab.html",
+      "blob": "41e701492291ead6e2f164bf28afed824e07dfb4"
+    },
+    {
+      "path": "photon16/qualification/TX-008-freeze.html",
+      "blob": "988037645da0772caefef83b2058c66f0eb70c65"
+    },
+    {
+      "path": "photon16/qualification/TX-008-freeze.json",
+      "blob": "f3072af612cc867cbf5a27e91990c5438e62bb99"
+    },
+    {
+      "path": "rust/Cargo.toml",
+      "blob": "32892fa7f69b0d4f93f2492ea977267a73bd03e3"
+    },
+    {
+      "path": "rust/src/admission_history.rs",
+      "blob": "3ac6cbf4f15e947a44635a3604ce4d9936765da3"
+    },
+    {
+      "path": "rust/src/bin/si001_request.rs",
+      "blob": "3f30aee887b59ce285eae138564f0fdc04ea9e08"
+    },
+    {
+      "path": "rust/src/bin/si002_receipt.rs",
+      "blob": "19018b93480f2ff49bc13025c8e3f6adc5bad223"
+    },
+    {
+      "path": "rust/src/bin/si003_epoch.rs",
+      "blob": "bc5e15e5b36a5cf3e9ffdd4dd514c0abe6c35813"
+    },
+    {
+      "path": "rust/src/bin/si004_evidence.rs",
+      "blob": "99b530b6aad1efa9182f814e5418907ae0c88639"
+    },
+    {
+      "path": "rust/src/bin/si005_recovery.rs",
+      "blob": "6001df9f5d63427cf7b06dcf586de387c9527cda"
+    },
+    {
+      "path": "rust/src/bin/tx001_journal.rs",
+      "blob": "994dd45d3fea74046563d02ead54787326610ecc"
+    },
+    {
+      "path": "rust/src/checkpoint_history.rs",
+      "blob": "60f48f2f6f6a0268d9d2c90b5b08b0f1ab3b5f7f"
+    },
+    {
+      "path": "rust/src/custody_lock.rs",
+      "blob": "aaf79ef0bd47eabbb194c634ea48295b65f81c20"
+    },
+    {
+      "path": "rust/src/interrupted_request_journal.rs",
+      "blob": "71b01e66953f28d0060d270d57bc8a2111eed5db"
+    },
+    {
+      "path": "rust/src/multiepoch_request_journal.rs",
+      "blob": "7008e9b434f996aeff456ee8c24fdad86cdf7ba0"
+    },
+    {
+      "path": "rust/src/persistent_identity.rs",
+      "blob": "f28fb2fe4037d7b4ee6ad55753146aeaa5554cf2"
+    },
+    {
+      "path": "rust/src/portable_sha256.rs",
+      "blob": "040c2480df8bdb25ece56bd333da10a874dac2e8"
+    },
+    {
+      "path": "rust/src/request_identity_journal.rs",
+      "blob": "e83398aa8a0962fc7d3398ab0d33490253ec8116"
+    },
+    {
+      "path": "rust/src/self_verifying_transaction.rs",
+      "blob": "c3c3b98f0bb68c3abb032488ea1e2c8eb029e0f5"
+    },
+    {
+      "path": "rust/src/transactional_resource_journal.rs",
+      "blob": "5928550cf3d15a911c6cf78dc7a4ffc650054cec"
+    },
+    {
+      "path": "rust/test-si001-request.cjs",
+      "blob": "5a3cf40e70924f0579c697323bb8f8747a69bc92"
+    },
+    {
+      "path": "rust/test-si002-receipt.cjs",
+      "blob": "c6b5bc49e681115a6e1972233242f27c9fb3511e"
+    },
+    {
+      "path": "rust/test-si003-epoch.cjs",
+      "blob": "52f78de44fac361551df9fe4c1f9ad215f18b82e"
+    },
+    {
+      "path": "rust/test-si004-evidence.cjs",
+      "blob": "3e56b464c18c45caadeba2254dc7af340aedb260"
+    },
+    {
+      "path": "rust/test-si005-recovery.cjs",
+      "blob": "dc2c12cc2cc7bc9cd22dc64ec11b01bbd1a788c7"
+    },
+    {
+      "path": "rust/test-si006-hash.cjs",
+      "blob": "083db7e6d6552c06f2200b70621c885dd9643367"
+    },
+    {
+      "path": "rust/test-si007-integrated.cjs",
+      "blob": "9fcdcb845c0bedaeb5c7ddd9fa70bce05d5d9df3"
+    }
+  ],
+  "observations": [
+    {
+      "id": "SI-001",
+      "run": 46298507819,
+      "job": 141457832167,
+      "sha": "7712779aedc5284c8652b5e8118e36fab494f9fb",
+      "checks": 736,
+      "histories": 32,
+      "scope": "admission-only request identity; exact retries after reopen; local cooperative lock; linear replay and growing request map",
+      "result": "PASS"
+    },
+    {
+      "id": "SI-002",
+      "run": 46299140256,
+      "job": 141459789943,
+      "sha": "45b076cc26470c4b90e9e216084a800b563a016d",
+      "checks": 688,
+      "histories": 80,
+      "scope": "controlled process exits; original receipt replay after complete visible record; empty/partial file blocks all admission",
+      "result": "PASS"
+    },
+    {
+      "id": "SI-003",
+      "run": 46300666490,
+      "job": 141464567212,
+      "sha": "33c4317e7235537aa17832b4d31755020985b449",
+      "checks": 1568,
+      "histories": 16,
+      "scope": "sequential epochs; simulated lifecycle; original admission receipt across worker reuse",
+      "result": "PASS"
+    },
+    {
+      "id": "SI-004",
+      "run": 46301181974,
+      "job": 141466253048,
+      "sha": "935b5aa91497a80b94a4201068f52029c84b8142",
+      "checks": 240,
+      "histories": 16,
+      "scope": "embedded DER keys, signatures and canonical payloads; current SI-003 journal only",
+      "result": "PASS"
+    },
+    {
+      "id": "SI-005",
+      "run": 46302267824,
+      "job": 141469624843,
+      "sha": "bbf2540858212b37ce77e92fa012d57f003de65d",
+      "checks": 352,
+      "histories": 16,
+      "scope": "four distinct supplied Ed25519 keys and identifiers; evidence digest and resource obligation binding; observation only",
+      "result": "PASS"
+    },
+    {
+      "id": "SI-006",
+      "run": 46302775287,
+      "job": 141471218797,
+      "sha": "96880e8ef8feed63969734312cd1fb443983d87b",
+      "checks": 3077,
+      "histories": 16,
+      "scope": "internal SHA-256 in compiled WASM vs native journal and Node reference; input mutation after prepare; no host digest export",
+      "result": "PASS"
+    },
+    {
+      "id": "SI-007",
+      "run": 46310813983,
+      "job": 141496540897,
+      "sha": "75585576a8818a0690da7da5717ec42c66a1d0fa",
+      "checks": 992,
+      "histories": 16,
+      "scope": "SI001/002 shared admission domain; separate SI003 lifecycle domain; SI004/005 embedded evidence and recovery; SI006 projected TX001 transitions independently hashed",
+      "result": "PASS"
+    }
+  ],
+  "totalReportedCheckpoints": 7653,
+  "totalReportedHistories": 192,
+  "additionalNativeTestSuites": 1,
+  "logicalCapacityBytes": 17408,
+  "activeSlots": 3,
+  "reservations": [
+    "independent custody, trusted roster enrollment, revocation and coordinated rollback protection",
+    "cooperating local writer and trusted filesystem paths",
+    "power-loss durability; incomplete records require containment",
+    "growing request history map and linear replay",
+    "no migration across cryptographic journal domains",
+    "lifecycle operations are simulated and not generally idempotent",
+    "embedded evidence verifies current journal only, not historical prefix",
+    "distinct keys do not prove separate organizational control",
+    "WASM verifies projected TX001 transitions, not full SI003 request envelopes",
+    "hostile WASM memory access, independent cryptographic review and durable WASM persistence unqualified",
+    "physical allocation, reclamation and production integration",
+    "live Pages deployment"
+  ],
+  "authority": "HOLD",
+  "watermark": ".dlw"
+}
