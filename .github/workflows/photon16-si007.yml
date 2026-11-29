@@ -1,0 +1,18 @@
+name: PHOTON-16 SI-007 integrated identity adversary
+on:
+  push:
+    paths:
+      - 'rust/test-si007-integrated.cjs'
+      - '.github/workflows/photon16-si007.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integrated:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup target add wasm32-unknown-unknown
+      - run: cargo build --offline --manifest-path rust/Cargo.toml --bin si001_request --bin si002_receipt --bin si003_epoch --bin si004_evidence --bin si005_recovery
+      - run: rustc --edition=2021 --crate-type=cdylib --target wasm32-unknown-unknown -O rust/src/self_verifying_transaction.rs -o /tmp/si007.wasm
+      - run: node rust/test-si007-integrated.cjs rust/target/debug /tmp/si007.wasm
