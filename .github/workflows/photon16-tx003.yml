@@ -1,0 +1,18 @@
+name: PHOTON-16 TX-003 interrupted commitment
+on:
+  push:
+    paths:
+      - 'rust/src/interrupted_commit_journal.rs'
+      - 'rust/src/bin/tx003_interrupt.rs'
+      - 'rust/test-tx003-interrupt.cjs'
+      - '.github/workflows/photon16-tx003.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  interruption:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --offline --manifest-path rust/Cargo.toml --bin tx003_interrupt
+      - run: node rust/test-tx003-interrupt.cjs rust/target/debug/tx003_interrupt
