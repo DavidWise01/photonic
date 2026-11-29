@@ -1,0 +1,17 @@
+name: PHOTON-16 TX-005 recovery candidates
+on:
+  push:
+    paths:
+      - 'rust/src/bin/tx005_recovery.rs'
+      - 'rust/test-tx005-recovery.cjs'
+      - '.github/workflows/photon16-tx005.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --offline --manifest-path rust/Cargo.toml --bin tx005_recovery --bin tx004_publish --bin tx001_journal
+      - run: node rust/test-tx005-recovery.cjs rust/target/debug
