@@ -1,0 +1,17 @@
+name: PHOTON-16 SI-004 embedded evidence
+on:
+  push:
+    paths:
+      - 'rust/src/bin/si004_evidence.rs'
+      - 'rust/test-si004-evidence.cjs'
+      - '.github/workflows/photon16-si004.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --offline --manifest-path rust/Cargo.toml --bin si003_epoch --bin si004_evidence
+      - run: node rust/test-si004-evidence.cjs rust/target/debug
