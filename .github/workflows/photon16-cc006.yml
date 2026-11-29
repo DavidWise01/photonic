@@ -1,0 +1,18 @@
+name: PHOTON-16 CC-006 checkpoint acceleration
+on:
+  push:
+    paths:
+      - 'rust/src/checkpoint_history.rs'
+      - 'rust/src/bin/cc006_checkpoint.rs'
+      - 'rust/test-cc006-checkpoint.cjs'
+      - '.github/workflows/photon16-cc006.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checkpoint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --offline --manifest-path rust/Cargo.toml --bin cc006_checkpoint --bin cc001_chain
+      - run: node rust/test-cc006-checkpoint.cjs rust/target/debug/cc006_checkpoint rust/target/debug/cc001_chain
