@@ -1,0 +1,17 @@
+name: PHOTON-16 SI-005 recovery signer separation
+on:
+  push:
+    paths:
+      - 'rust/src/bin/si005_recovery.rs'
+      - 'rust/test-si005-recovery.cjs'
+      - '.github/workflows/photon16-si005.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  separation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --offline --manifest-path rust/Cargo.toml --bin si003_epoch --bin si004_evidence --bin si005_recovery
+      - run: node rust/test-si005-recovery.cjs rust/target/debug
