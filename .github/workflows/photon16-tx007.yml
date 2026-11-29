@@ -1,0 +1,18 @@
+name: PHOTON-16 TX-007 integrated transactional sovereignty
+on:
+  push:
+    paths:
+      - 'rust/test-tx007-integrated.cjs'
+      - '.github/workflows/photon16-tx007.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integrated:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup target add wasm32-unknown-unknown
+      - run: cargo build --offline --manifest-path rust/Cargo.toml --bin tx001_journal --bin tx002_admission --bin tx003_interrupt --bin tx004_publish --bin tx005_recovery
+      - run: rustc --edition=2021 --crate-type=cdylib --target wasm32-unknown-unknown -O rust/src/portable_transaction.rs -o /tmp/tx007.wasm
+      - run: node rust/test-tx007-integrated.cjs rust/target/debug /tmp/tx007.wasm
