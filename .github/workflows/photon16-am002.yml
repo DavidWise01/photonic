@@ -1,0 +1,17 @@
+name: PHOTON-16 AM-002 bounded replay memory
+on:
+  push:
+    paths:
+      - 'rust/src/bin/am002_memory.rs'
+      - 'rust/test-am002-memory.cjs'
+      - '.github/workflows/photon16-am002.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  memory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin am002_memory
+      - run: node rust/test-am002-memory.cjs rust/target/release/am002_memory
