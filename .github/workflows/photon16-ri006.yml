@@ -1,0 +1,19 @@
+name: PHOTON-16 RI-006 provenance
+on:
+  push:
+    paths:
+      - 'rust/test-ri006-provenance.mjs'
+      - 'photon16/qualification/ri006-*'
+      - '.github/workflows/photon16-ri006.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  provenance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node rust/test-ri006-provenance.mjs
