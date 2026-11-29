@@ -1,0 +1,21 @@
+name: PHOTON-16 SI-006 self-verifying SHA256
+on:
+  push:
+    paths:
+      - 'rust/src/portable_sha256.rs'
+      - 'rust/src/self_verifying_transaction.rs'
+      - 'rust/test-si006-hash.cjs'
+      - '.github/workflows/photon16-si006.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hash:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup target add wasm32-unknown-unknown
+      - run: rustc --edition=2021 --test rust/src/portable_sha256.rs -O -o /tmp/si006-native && /tmp/si006-native
+      - run: cargo build --offline --manifest-path rust/Cargo.toml --bin tx001_journal
+      - run: rustc --edition=2021 --crate-type=cdylib --target wasm32-unknown-unknown -O rust/src/self_verifying_transaction.rs -o /tmp/si006.wasm
+      - run: node rust/test-si006-hash.cjs /tmp/si006.wasm rust/target/debug/tx001_journal
