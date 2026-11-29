@@ -1,0 +1,16 @@
+name: PHOTON-16 PS-007 adversarial persistence
+on:
+  push:
+    paths:
+      - 'rust/src/bin/ps007_integration.rs'
+      - '.github/workflows/photon16-ps007.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --offline --manifest-path rust/Cargo.toml --bin ps007_integration
+      - run: root=$(mktemp -d); trap 'rm -rf "$root"' EXIT; rust/target/debug/ps007_integration "$root"
