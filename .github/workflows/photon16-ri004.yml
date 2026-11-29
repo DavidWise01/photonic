@@ -1,0 +1,19 @@
+name: PHOTON-16 RI-004 cancellation
+on:
+  push:
+    paths:
+      - 'rust/src/resource_abi.rs'
+      - 'rust/test-ri004-lifecycle.mjs'
+      - 'photon16/qualification/ri004-*'
+      - '.github/workflows/photon16-ri004.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lifecycle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install 1.85.1 --target wasm32-unknown-unknown
+      - run: cargo +1.85.1 build --offline --release --manifest-path rust/Cargo.toml --lib --target wasm32-unknown-unknown
+      - run: node rust/test-ri004-lifecycle.mjs rust/target/wasm32-unknown-unknown/release/photon16.wasm
