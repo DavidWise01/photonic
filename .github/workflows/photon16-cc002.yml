@@ -1,0 +1,19 @@
+name: PHOTON-16 CC-002 exclusive custody
+on:
+  push:
+    paths:
+      - 'rust/src/custody_lock.rs'
+      - 'rust/src/bin/cc002_owner.rs'
+      - 'rust/test-cc002-owner.cjs'
+      - 'rust/src/chained_resource_journal.rs'
+      - '.github/workflows/photon16-cc002.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  custody:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --offline --manifest-path rust/Cargo.toml --bin cc002_owner
+      - run: node rust/test-cc002-owner.cjs rust/target/debug/cc002_owner
