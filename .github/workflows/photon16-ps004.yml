@@ -1,0 +1,20 @@
+name: PHOTON-16 PS-004 reset fence
+on:
+  push:
+    paths:
+      - 'rust/src/session_reset_fence.rs'
+      - 'rust/src/persistent_identity.rs'
+      - 'rust/src/bounded_resource_history.rs'
+      - 'rust/src/bin/ps004_reset.rs'
+      - 'rust/test-ps004-reset.cjs'
+      - '.github/workflows/photon16-ps004.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reset:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --offline --manifest-path rust/Cargo.toml --bin ps004_reset
+      - run: node rust/test-ps004-reset.cjs rust/target/debug/ps004_reset
