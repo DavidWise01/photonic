@@ -1,0 +1,19 @@
+name: PHOTON-16 PS-002 resource journal
+on:
+  push:
+    paths:
+      - 'rust/src/persistent_resource_journal.rs'
+      - 'rust/src/persistent_identity.rs'
+      - 'rust/src/bin/ps002_journal.rs'
+      - 'rust/test-ps002-journal.cjs'
+      - '.github/workflows/photon16-ps002.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  journal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --offline --manifest-path rust/Cargo.toml --bin ps002_journal
+      - run: node rust/test-ps002-journal.cjs rust/target/debug/ps002_journal
