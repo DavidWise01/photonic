@@ -1,0 +1,18 @@
+name: PHOTON-16 SI-001 persistent request identity
+on:
+  push:
+    paths:
+      - 'rust/src/request_identity_journal.rs'
+      - 'rust/src/bin/si001_request.rs'
+      - 'rust/test-si001-request.cjs'
+      - '.github/workflows/photon16-si001.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  identity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --offline --manifest-path rust/Cargo.toml --bin si001_request
+      - run: node rust/test-si001-request.cjs rust/target/debug/si001_request
