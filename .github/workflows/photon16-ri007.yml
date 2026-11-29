@@ -1,0 +1,19 @@
+name: PHOTON-16 RI-007 adversarial integration
+on:
+  push:
+    paths:
+      - 'rust/src/resource_*.rs'
+      - 'rust/test-ri007-integration.mjs'
+      - 'photon16/qualification/ri00*-*.mjs'
+      - '.github/workflows/photon16-ri007.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install 1.85.1 --target wasm32-unknown-unknown
+      - run: cargo +1.85.1 build --offline --release --manifest-path rust/Cargo.toml --lib --target wasm32-unknown-unknown
+      - run: node rust/test-ri007-integration.mjs rust/target/wasm32-unknown-unknown/release/photon16.wasm
