@@ -1,0 +1,18 @@
+name: PHOTON-16 CC-003 signed checkpoints
+on:
+  push:
+    paths:
+      - 'rust/src/signed_resource_checkpoint.rs'
+      - 'rust/src/bin/cc003_checkpoint.rs'
+      - 'rust/test-cc003-checkpoint.cjs'
+      - '.github/workflows/photon16-cc003.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  signature:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --offline --manifest-path rust/Cargo.toml --bin cc003_checkpoint --bin cc001_chain
+      - run: node rust/test-cc003-checkpoint.cjs rust/target/debug/cc003_checkpoint rust/target/debug/cc001_chain
