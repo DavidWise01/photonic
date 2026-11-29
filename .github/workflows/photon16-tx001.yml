@@ -1,0 +1,18 @@
+name: PHOTON-16 TX-001 transactional journal
+on:
+  push:
+    paths:
+      - 'rust/src/transactional_resource_journal.rs'
+      - 'rust/src/bin/tx001_journal.rs'
+      - 'rust/test-tx001-journal.cjs'
+      - '.github/workflows/photon16-tx001.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transaction:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --offline --manifest-path rust/Cargo.toml --bin tx001_journal
+      - run: node rust/test-tx001-journal.cjs rust/target/debug/tx001_journal
