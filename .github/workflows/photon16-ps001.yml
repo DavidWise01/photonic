@@ -1,0 +1,18 @@
+name: PHOTON-16 PS-001 persistent identity
+on:
+  push:
+    paths:
+      - 'rust/src/persistent_identity.rs'
+      - 'rust/src/bin/ps001_identity.rs'
+      - 'rust/test-ps001-identity.cjs'
+      - '.github/workflows/photon16-ps001.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  identity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --offline --manifest-path rust/Cargo.toml --bin ps001_identity
+      - run: node rust/test-ps001-identity.cjs rust/target/debug/ps001_identity
