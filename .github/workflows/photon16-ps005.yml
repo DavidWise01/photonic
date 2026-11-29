@@ -1,0 +1,18 @@
+name: PHOTON-16 PS-005 transaction fence
+on:
+  push:
+    paths:
+      - 'rust/src/session_transaction.rs'
+      - 'rust/src/bin/ps005_transaction.rs'
+      - 'rust/test-ps005-transaction.cjs'
+      - '.github/workflows/photon16-ps005.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transaction:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --offline --manifest-path rust/Cargo.toml --bin ps005_transaction
+      - run: node rust/test-ps005-transaction.cjs rust/target/debug/ps005_transaction
