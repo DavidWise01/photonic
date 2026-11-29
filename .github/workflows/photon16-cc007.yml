@@ -1,0 +1,16 @@
+name: PHOTON-16 CC-007 integrated custody
+on:
+  push:
+    paths:
+      - 'rust/test-cc007-custody.cjs'
+      - '.github/workflows/photon16-cc007.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  custody:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --offline --manifest-path rust/Cargo.toml --bin cc001_chain --bin cc002_owner --bin cc003_checkpoint --bin cc004_highwater --bin cc005_witness --bin cc006_checkpoint
+      - run: node rust/test-cc007-custody.cjs rust/target/debug
