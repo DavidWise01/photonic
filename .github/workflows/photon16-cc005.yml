@@ -1,0 +1,19 @@
+name: PHOTON-16 CC-005 witness adjudication
+on:
+  push:
+    paths:
+      - 'rust/src/witness_adjudication.rs'
+      - 'rust/src/signed_resource_checkpoint.rs'
+      - 'rust/src/bin/cc005_witness.rs'
+      - 'rust/test-cc005-witness.cjs'
+      - '.github/workflows/photon16-cc005.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  witness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --offline --manifest-path rust/Cargo.toml --bin cc005_witness
+      - run: node rust/test-cc005-witness.cjs rust/target/debug/cc005_witness
