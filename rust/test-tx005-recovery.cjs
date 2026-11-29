@@ -1,0 +1,14 @@
+'use strict';
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto'),{spawnSync}=require('node:child_process');
+const base=fs.mkdtempSync(path.join(os.tmpdir(),'tx005-')),bins=path.resolve(process.argv[2]);let checks=0;const eq=(a,b)=>{assert.equal(a,b);checks++};
+try{for(let t=0;t<16;t++){const root=path.join(base,String(t));fs.mkdirSync(root);for(const d of ['transactions','publications','recovery'])fs.mkdirSync(path.join(root,d));const keys=Array.from({length:4},()=>crypto.generateKeyPairSync('ed25519')),pub=keys.map((k,i)=>{const p=path.join(root,'key'+i);fs.writeFileSync(p,k.publicKey.export({type:'spki',format:'pem'}));return p});
+const run=(b,a,input='')=>spawnSync(path.join(bins,b),a,{input,encoding:'utf8'});let r=run('tx001_journal',[root,'append'],'1 A 1 1 0 1 13312\n');eq(r.status,0);const head=r.stdout.trim().split(' ')[4];
+const args=['archive','runtime','custody'].flatMap((role,i)=>{const d=path.join(root,'w'+i);fs.mkdirSync(d);const p=Buffer.from('PHOTON16-CC005-V1\nid=w'+i+'\nrole='+role+'\narchive=alpha\nepoch=1\nrecords=1\nhead='+head+'\n');fs.writeFileSync(path.join(d,'checkpoint'),p);fs.writeFileSync(path.join(d,'signature'),crypto.sign(null,p,keys[i].privateKey));return ['w'+i,pub[i],d]});
+const d=path.join(root,'recovery'),payload=Buffer.from('PHOTON16-TX005-V1\narchive=alpha\nepoch=1\nrecords=1\nhead='+head+'\nreserved=13312\nactive=1\naction=OBSERVE_ONLY\n');function sign(p){fs.writeFileSync(path.join(d,'checkpoint'),p);fs.writeFileSync(path.join(d,'signature'),crypto.sign(null,p,keys[3].privateKey))}sign(payload);
+const recover=(key=pub[3])=>run('tx005_recovery',[root,'alpha',key,d,...args]);eq(recover().status,1);eq(run('tx004_publish',[root,'alpha',...args]).status,0);
+const snapshot=()=>['transactions','publications'].map(x=>fs.readdirSync(path.join(root,x)).sort().map(y=>fs.readFileSync(path.join(root,x,y),'hex')).join('|')).join(';');const before=snapshot();
+r=recover();eq(r.status,0);eq(r.stdout.trim(),'RECOVERY_CANDIDATE 1 13312 1 INDEPENDENCE_UNVERIFIED AUTHORITY_HOLD');eq(snapshot(),before);eq(recover(pub[0]).status,1);
+sign(Buffer.from(payload.toString().replace('13312','0')));eq(recover().status,1);sign(payload);eq(snapshot(),before);
+const f=path.join(root,'transactions','tx-00000000000000000002');fs.writeFileSync(f,'partial',{flag:'wx'});eq(recover().status,1);eq(fs.readFileSync(f,'utf8'),'partial');fs.unlinkSync(f);
+eq(run('tx001_journal',[root,'append'],'2 C 1 1 0 1 0\n').status,0);eq(recover().status,1);
+}console.log(JSON.stringify({histories:16,checks,scope:'read-only logical recovery proposal; supplied ephemeral keys; exact current local publication; no physical reclamation',authority:'HOLD'}));}finally{fs.rmSync(base,{recursive:true,force:true})}
