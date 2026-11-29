@@ -1,0 +1,17 @@
+name: PHOTON-16 AM-001 streaming identity lookup
+on:
+  push:
+    paths:
+      - 'rust/src/bin/am001_lookup.rs'
+      - 'rust/test-am001-lookup.cjs'
+      - '.github/workflows/photon16-am001.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --offline --manifest-path rust/Cargo.toml --bin am001_lookup --bin si003_epoch
+      - run: node rust/test-am001-lookup.cjs rust/target/debug
