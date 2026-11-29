@@ -1,0 +1,236 @@
+{
+  "schema": "photon16-persistence-freeze-v1",
+  "phase": "IX",
+  "status": "EXPERIMENTAL_BOUNDARY_CLOSED_WITH_RESERVATIONS",
+  "baseline": "db0c452bb7fcf8070bff47dfac6c83b7d1dd325d",
+  "inputs": [
+    {
+      "path": ".github/workflows/photon16-ps001.yml",
+      "blob": "dd3dceb1a3df65a8ae07787643e8ab9fc63570de"
+    },
+    {
+      "path": ".github/workflows/photon16-ps002.yml",
+      "blob": "c0302ac3a06fb0ec4643dc84eca45ecf4ec45111"
+    },
+    {
+      "path": ".github/workflows/photon16-ps003.yml",
+      "blob": "d06b96080bd6643d213234dfb2bd1ef7bd135618"
+    },
+    {
+      "path": ".github/workflows/photon16-ps004.yml",
+      "blob": "d0b56ba8aacc447ef12532d2cae590f51b7f8a82"
+    },
+    {
+      "path": ".github/workflows/photon16-ps005.yml",
+      "blob": "c0496420109e268d8e70545e10d0c014d933b20a"
+    },
+    {
+      "path": ".github/workflows/photon16-ps006.yml",
+      "blob": "41aa9c1d8a2f71898c2d849b8c564ae98b89ea14"
+    },
+    {
+      "path": ".github/workflows/photon16-ps007.yml",
+      "blob": "bae9bcf71a36c8516602e9bda4ccb360c2c9dfe6"
+    },
+    {
+      "path": "photon16/qualification/PS-001-lab.html",
+      "blob": "eda1593771c5d311b5220033cee4d5c40d6fe586"
+    },
+    {
+      "path": "photon16/qualification/PS-002-lab.html",
+      "blob": "b1f6c26fb5c9775530354a8a23a110a05e99f5d9"
+    },
+    {
+      "path": "photon16/qualification/PS-003-lab.html",
+      "blob": "83fcafa1edd57a7ec076e73bd94352205b7b216b"
+    },
+    {
+      "path": "photon16/qualification/PS-004-lab.html",
+      "blob": "8608b3c223492beaf7543d49c9c2f1ab9d5298ef"
+    },
+    {
+      "path": "photon16/qualification/PS-005-lab.html",
+      "blob": "8086362cda5584eec1963184bcce700384ef233f"
+    },
+    {
+      "path": "photon16/qualification/PS-006-lab.html",
+      "blob": "c258d6b6685a585095614fd4f2572871a0758f8b"
+    },
+    {
+      "path": "photon16/qualification/PS-007-lab.html",
+      "blob": "a2fb566ef161655934615a45f4db98a3f56bdffc"
+    },
+    {
+      "path": "photon16/qualification/RI-008-freeze.html",
+      "blob": "cab1ee9544b5c7748955ae7a29d9f0dc237d8f23"
+    },
+    {
+      "path": "photon16/qualification/RI-008-freeze.json",
+      "blob": "319f798f1753f8abece83f85e121d3a05bf45118"
+    },
+    {
+      "path": "rust/Cargo.toml",
+      "blob": "32892fa7f69b0d4f93f2492ea977267a73bd03e3"
+    },
+    {
+      "path": "rust/src/bin/ps001_identity.rs",
+      "blob": "ff479e68c8f61de2930a1441c1c08cdcbc0faff0"
+    },
+    {
+      "path": "rust/src/bin/ps002_journal.rs",
+      "blob": "382c2c077eb5855ba380cbae495e915cf643b158"
+    },
+    {
+      "path": "rust/src/bin/ps003_history.rs",
+      "blob": "514bfd7acc4606c44eaded35cb5a8017ed785c89"
+    },
+    {
+      "path": "rust/src/bin/ps004_reset.rs",
+      "blob": "b310c7cc71a1a15cd0021082b4032bd184dd3d3d"
+    },
+    {
+      "path": "rust/src/bin/ps005_transaction.rs",
+      "blob": "85144086c599173b117292ebc9c8b5fa27ced793"
+    },
+    {
+      "path": "rust/src/bin/ps006_observer.rs",
+      "blob": "c0a0f9831dacd8fc8aecea5767e2d74a9156da8d"
+    },
+    {
+      "path": "rust/src/bin/ps007_integration.rs",
+      "blob": "f60102249463add8b24272ba0f5ebae083ba3d48"
+    },
+    {
+      "path": "rust/src/bounded_resource_history.rs",
+      "blob": "afb863e326aa334694097b5af1f7b1699dbfbc55"
+    },
+    {
+      "path": "rust/src/persistent_identity.rs",
+      "blob": "f28fb2fe4037d7b4ee6ad55753146aeaa5554cf2"
+    },
+    {
+      "path": "rust/src/persistent_resource_journal.rs",
+      "blob": "f0d8b8661dbf0a9cf212b9878adc2092c5f9dda1"
+    },
+    {
+      "path": "rust/src/process_observation.rs",
+      "blob": "e486dd66f416761f05a0f17dc5572e05fa546060"
+    },
+    {
+      "path": "rust/src/session_reset_fence.rs",
+      "blob": "130b086d204f1be5d29effe438dd6378f72b8bc6"
+    },
+    {
+      "path": "rust/src/session_transaction.rs",
+      "blob": "d12be303f319caf34765eebae66ddb74955eb3e3"
+    },
+    {
+      "path": "rust/test-ps001-identity.cjs",
+      "blob": "ac0ae10081cc8e8418adc7a1d7fcda977334d619"
+    },
+    {
+      "path": "rust/test-ps002-journal.cjs",
+      "blob": "407421f1c107b76fa76ed395ca776634c9c2c839"
+    },
+    {
+      "path": "rust/test-ps003-history.cjs",
+      "blob": "a64e8d780a2c5c649484bd4b41e12c7b5d066c1f"
+    },
+    {
+      "path": "rust/test-ps004-reset.cjs",
+      "blob": "6bcacbe6d468e2c66679a013c8f564dfb58c6451"
+    },
+    {
+      "path": "rust/test-ps005-transaction.cjs",
+      "blob": "d2c8b3d4c77177b1692cf87daad2f1677e0f9144"
+    },
+    {
+      "path": "rust/test-ps006-observer.cjs",
+      "blob": "cb2a8db2e87f4339bfdc10170b3f8d035124af8c"
+    }
+  ],
+  "observations": [
+    {
+      "id": "PS-001",
+      "run": 46270938938,
+      "job": 141371468764,
+      "sha": "8080b5e2296170222c0b2c51ed155665f4cba9d3",
+      "checks": 5123,
+      "scope": "257 sessions; reported 2313 identities; trusted directory",
+      "result": "PASS"
+    },
+    {
+      "id": "PS-002",
+      "run": 46271907612,
+      "job": 141374480702,
+      "sha": "cab6e0eda9ce868d567b801880a52fb870882946",
+      "checks": 803,
+      "scope": "32 sessions; 384 records; simulated returns",
+      "result": "PASS"
+    },
+    {
+      "id": "PS-003",
+      "run": 46273053271,
+      "job": 141378073136,
+      "sha": "108f4393603422120c1b6f31a877975fce7e7f4c",
+      "checks": 1026,
+      "scope": "256 epochs; 3072 records; fixed 3 slots",
+      "result": "PASS"
+    },
+    {
+      "id": "PS-004",
+      "run": 46275658174,
+      "job": 141386217809,
+      "sha": "99a1dc762105bbb6c29cb59078ce79d8ab5b5685",
+      "checks": 450,
+      "scope": "64 epochs; local highwater; exclusive caller",
+      "result": "PASS"
+    },
+    {
+      "id": "PS-005",
+      "run": 46276933764,
+      "job": 141390173949,
+      "sha": "6b526b84b9502c478e4a195a06c44fa8dfc77f7a",
+      "checks": 1089,
+      "scope": "128 interruptions; 32 clean sessions; process exit not power loss",
+      "result": "PASS"
+    },
+    {
+      "id": "PS-006",
+      "run": 46277366115,
+      "job": 141391522234,
+      "sha": "07488ac1041a9c95efa3e0c464b7b16f935d51d2",
+      "checks": 384,
+      "scope": "64 actual child processes; synthetic identity conflicts",
+      "result": "PASS"
+    },
+    {
+      "id": "PS-007",
+      "run": 46277736227,
+      "job": 141392698396,
+      "sha": "89ef27b310f3f63a766d2279dd30474e3a3dba00",
+      "checks": 516,
+      "scope": "32 integrated sessions; 128 records; simulated returns",
+      "result": "PASS"
+    }
+  ],
+  "totalReportedCheckpoints": 9391,
+  "limits": {
+    "reservationBytes": 17408,
+    "activeSlots": 3,
+    "recordReadLimit": 257
+  },
+  "reserved": [
+    "exclusive writer ownership enforced by caller",
+    "coordinated rollback and deletion",
+    "authenticated external custody",
+    "power-loss durability",
+    "physical reclamation",
+    "automatic recovery of incomplete transactions",
+    "linear replay cost",
+    "production and WASM persistence integration",
+    "live Pages deployment"
+  ],
+  "authority": "HOLD",
+  "watermark": ".dlw"
+}
