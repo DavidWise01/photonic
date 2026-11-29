@@ -1,0 +1,17 @@
+name: PHOTON-16 TX-004 witnessed publication
+on:
+  push:
+    paths:
+      - 'rust/src/bin/tx004_publish.rs'
+      - 'rust/test-tx004-publish.cjs'
+      - '.github/workflows/photon16-tx004.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  publication:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --offline --manifest-path rust/Cargo.toml --bin tx004_publish --bin tx001_journal
+      - run: node rust/test-tx004-publish.cjs rust/target/debug
