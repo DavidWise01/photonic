@@ -1,0 +1,18 @@
+name: PHOTON-16 PS-006 process observation
+on:
+  push:
+    paths:
+      - 'rust/src/process_observation.rs'
+      - 'rust/src/bin/ps006_observer.rs'
+      - 'rust/test-ps006-observer.cjs'
+      - '.github/workflows/photon16-ps006.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  observation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --offline --manifest-path rust/Cargo.toml --bin ps006_observer
+      - run: node rust/test-ps006-observer.cjs rust/target/debug/ps006_observer
