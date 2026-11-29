@@ -1,0 +1,265 @@
+{
+  "schema": "photon16-custody-freeze-v1",
+  "phase": "X",
+  "status": "EXPERIMENTAL_BOUNDARY_CLOSED_WITH_RESERVATIONS",
+  "baseline": "0fa62eece80ede6a9c1f3480f8485580fc0bf223",
+  "inputs": [
+    {
+      "path": ".github/workflows/photon16-cc001.yml",
+      "blob": "d52a74fe10ccc17b3439e9ea355a922ffa236355"
+    },
+    {
+      "path": ".github/workflows/photon16-cc002.yml",
+      "blob": "ef71aa6aa605a325aeabd2cdeb811d1e51bcc946"
+    },
+    {
+      "path": ".github/workflows/photon16-cc003.yml",
+      "blob": "b30d40c1637b0fc1500320dc2b730809d7de9780"
+    },
+    {
+      "path": ".github/workflows/photon16-cc004.yml",
+      "blob": "557238d82013c9eeba8c860434df8036c9d1e972"
+    },
+    {
+      "path": ".github/workflows/photon16-cc005.yml",
+      "blob": "9b33e1728d7b1f3492ae7418af9c42b7da684a2c"
+    },
+    {
+      "path": ".github/workflows/photon16-cc006.yml",
+      "blob": "48eb5062069024be3f3ea0cad1a76a677a9ef4c2"
+    },
+    {
+      "path": ".github/workflows/photon16-cc007.yml",
+      "blob": "1a28547477327b38b9e572ddf64e90a9a3da9b29"
+    },
+    {
+      "path": "photon16/qualification/CC-001-lab.html",
+      "blob": "4357f694356172411b0364d46b72c487ae601fcb"
+    },
+    {
+      "path": "photon16/qualification/CC-002-lab.html",
+      "blob": "4b691dc3044ee27a2682fb4e92bc710ebf20eb5b"
+    },
+    {
+      "path": "photon16/qualification/CC-003-lab.html",
+      "blob": "a1f73ed960a7559ea65f715ebc13803a434b2739"
+    },
+    {
+      "path": "photon16/qualification/CC-004-lab.html",
+      "blob": "5082508749a98f7f4e5e53388143901c1e5c452e"
+    },
+    {
+      "path": "photon16/qualification/CC-005-lab.html",
+      "blob": "05b19fcd0d3897eb12da24c453ee9c45258f22bc"
+    },
+    {
+      "path": "photon16/qualification/CC-006-lab.html",
+      "blob": "074d2b633fe0a8b051ec77d0886c58017f6260f2"
+    },
+    {
+      "path": "photon16/qualification/CC-007-lab.html",
+      "blob": "8c9ccd3382a68470769005a647062545301232f8"
+    },
+    {
+      "path": "photon16/qualification/PS-008-freeze.html",
+      "blob": "f27f21ad9923820c3095f93f4b32fbf1f73c9738"
+    },
+    {
+      "path": "photon16/qualification/PS-008-freeze.json",
+      "blob": "ab05206706a7d9b48f9eb9c323c9fd9641c36419"
+    },
+    {
+      "path": "photon16/qualification/RI-008-freeze.html",
+      "blob": "cab1ee9544b5c7748955ae7a29d9f0dc237d8f23"
+    },
+    {
+      "path": "photon16/qualification/RI-008-freeze.json",
+      "blob": "319f798f1753f8abece83f85e121d3a05bf45118"
+    },
+    {
+      "path": "rust/Cargo.toml",
+      "blob": "32892fa7f69b0d4f93f2492ea977267a73bd03e3"
+    },
+    {
+      "path": "rust/src/bin/cc001_chain.rs",
+      "blob": "8b9d8fb625ed7bd67515777514bdf3e16fd02ff6"
+    },
+    {
+      "path": "rust/src/bin/cc002_owner.rs",
+      "blob": "226f71b8295061c8d2e46bbde06d2be14c2ed1b4"
+    },
+    {
+      "path": "rust/src/bin/cc003_checkpoint.rs",
+      "blob": "0e19287f0b8bfd96b264c8c338af39d40b14c3e7"
+    },
+    {
+      "path": "rust/src/bin/cc004_highwater.rs",
+      "blob": "cba19dfce8cc5f46c5a9012eaab42d0e9185379e"
+    },
+    {
+      "path": "rust/src/bin/cc005_witness.rs",
+      "blob": "ed006e92c7fa7e54c7bbc4e1f95cfb5ce48b8b60"
+    },
+    {
+      "path": "rust/src/bin/cc006_checkpoint.rs",
+      "blob": "0627be4fc95fbf4ea61ff2be15460a45d9f9d7ba"
+    },
+    {
+      "path": "rust/src/bounded_resource_history.rs",
+      "blob": "afb863e326aa334694097b5af1f7b1699dbfbc55"
+    },
+    {
+      "path": "rust/src/chained_resource_journal.rs",
+      "blob": "7f1a5304456acafb2e1e8ae0cdd1f54777e8a6be"
+    },
+    {
+      "path": "rust/src/checkpoint_history.rs",
+      "blob": "60f48f2f6f6a0268d9d2c90b5b08b0f1ab3b5f7f"
+    },
+    {
+      "path": "rust/src/custody_lock.rs",
+      "blob": "aaf79ef0bd47eabbb194c634ea48295b65f81c20"
+    },
+    {
+      "path": "rust/src/highwater_custody.rs",
+      "blob": "b59c7f96ffc60690543a4a2d5ad77b213c029986"
+    },
+    {
+      "path": "rust/src/persistent_identity.rs",
+      "blob": "f28fb2fe4037d7b4ee6ad55753146aeaa5554cf2"
+    },
+    {
+      "path": "rust/src/persistent_resource_journal.rs",
+      "blob": "f0d8b8661dbf0a9cf212b9878adc2092c5f9dda1"
+    },
+    {
+      "path": "rust/src/process_observation.rs",
+      "blob": "e486dd66f416761f05a0f17dc5572e05fa546060"
+    },
+    {
+      "path": "rust/src/session_reset_fence.rs",
+      "blob": "130b086d204f1be5d29effe438dd6378f72b8bc6"
+    },
+    {
+      "path": "rust/src/session_transaction.rs",
+      "blob": "d12be303f319caf34765eebae66ddb74955eb3e3"
+    },
+    {
+      "path": "rust/src/signed_resource_checkpoint.rs",
+      "blob": "62bfdfa0f13c5257d405bf1c0ddbd22146d9eb7e"
+    },
+    {
+      "path": "rust/src/witness_adjudication.rs",
+      "blob": "d808157250f0c903f360714fec436c945816bd9c"
+    },
+    {
+      "path": "rust/test-cc001-chain.cjs",
+      "blob": "be9b5e174e222f52c5fb41b6a11c9efd2bea9ce9"
+    },
+    {
+      "path": "rust/test-cc002-owner.cjs",
+      "blob": "57ec42f4e57152402708c8b8beb3fc0fa8793f73"
+    },
+    {
+      "path": "rust/test-cc003-checkpoint.cjs",
+      "blob": "5aa3603711211b4818da2c86c32a0ed2a4a7d4a0"
+    },
+    {
+      "path": "rust/test-cc004-highwater.cjs",
+      "blob": "688b8d755ceadf248228785ed2fb68457ccd6c1a"
+    },
+    {
+      "path": "rust/test-cc005-witness.cjs",
+      "blob": "378e6ccb2e07fc806cdbba9b4278b9f843baa8e5"
+    },
+    {
+      "path": "rust/test-cc006-checkpoint.cjs",
+      "blob": "f59af8682b97bc11a0a38db9a51eabea106cff1c"
+    },
+    {
+      "path": "rust/test-cc007-custody.cjs",
+      "blob": "d58c378fc436597e07fb647f4962aab3361b52c9"
+    }
+  ],
+  "observations": [
+    {
+      "id": "CC-001",
+      "run": 46279202446,
+      "job": 141397296777,
+      "sha": "1440f28f1d85381e2079bf15afea9b6b046a8746",
+      "checks": 256,
+      "scope": "native sha256sum; independent Node digest comparison; no external anchor",
+      "result": "PASS"
+    },
+    {
+      "id": "CC-002",
+      "run": 46281945427,
+      "job": 141405888376,
+      "sha": "a4936588572b4045faa75959f07fb50883c66e8a",
+      "checks": 288,
+      "scope": "Linux flock; cooperative clients; actual SIGKILL; stable inode",
+      "result": "PASS"
+    },
+    {
+      "id": "CC-003",
+      "run": 46285480925,
+      "job": 141417027329,
+      "sha": "446e9f923ec4ceba548669e79ee9e73cf22cb5ab",
+      "checks": 320,
+      "scope": "ephemeral Ed25519 keys; OpenSSL and Node verification; no trusted signer enrollment",
+      "result": "PASS"
+    },
+    {
+      "id": "CC-004",
+      "run": 46286336826,
+      "job": 141419712912,
+      "sha": "3329b47052eb560addf7a27427273964de85e867",
+      "checks": 384,
+      "scope": "separate local anchor directory; ephemeral signer; verified prefix; no external custody",
+      "result": "PASS"
+    },
+    {
+      "id": "CC-005",
+      "run": 46287396743,
+      "job": 141423035464,
+      "sha": "21aa290ffc89d9b0208fa675e62aa48e0a25bd04",
+      "checks": 288,
+      "scope": "ephemeral distinct Ed25519 keys; supplied roster; no independent custody",
+      "result": "PASS"
+    },
+    {
+      "id": "CC-006",
+      "run": 46287864535,
+      "job": 141424515925,
+      "sha": "76c157b69adb94b90b4ce7a378cdfeb0e2f5bf7a",
+      "checks": 176,
+      "scope": "signed clean checkpoint; explicit target; prefix tampering only detected by full replay",
+      "result": "PASS"
+    },
+    {
+      "id": "CC-007",
+      "run": 46290647910,
+      "job": 141433250343,
+      "sha": "c2cefd0bae8c7f7b444267816121b3faf8882c1f",
+      "checks": 320,
+      "scope": "integrated CLI custody; actual SIGKILL; prefix audit and unanchored rollback limitations",
+      "result": "PASS"
+    }
+  ],
+  "totalReportedCheckpoints": 2032,
+  "reserved": [
+    "independent external custody and trusted highwater freshness",
+    "coordinated rollback to older anchor",
+    "trusted roster enrollment and key revocation",
+    "noncooperative writers and lock inode replacement",
+    "atomic six-layer adjudication",
+    "live transactional journal chaining",
+    "prefix audit omitted by suffix replay",
+    "physical reclamation and power loss",
+    "production and WASM integration",
+    "measured replay performance",
+    "live Pages deployment"
+  ],
+  "authority": "HOLD",
+  "watermark": ".dlw"
+}
