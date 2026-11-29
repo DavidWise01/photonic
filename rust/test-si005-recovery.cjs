@@ -1,0 +1,15 @@
+'use strict';
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto'),{spawnSync}=require('node:child_process');
+const base=fs.mkdtempSync(path.join(os.tmpdir(),'si005-')),bins=path.resolve(process.argv[2]);let checks=0;const eq=(a,b)=>{assert.equal(a,b);checks++};
+try{for(let t=0;t<16;t++){const root=path.join(base,String(t));fs.mkdirSync(path.join(root,'requests'),{recursive:true});const run=(b,...a)=>spawnSync(path.join(bins,b),[root,...a],{encoding:'utf8'});const r=run('si003_epoch','A','alpha','0','256','1');eq(r.status,0);const head=r.stdout.split('\n')[0].split(' ').at(-1),out=path.join(root,'evidence'),roles=['archive','runtime','custody'];
+const keys=Array.from({length:4},()=>crypto.generateKeyPairSync('ed25519'));const pub=keys.map((k,i)=>{const p=path.join(root,'key'+i);fs.writeFileSync(p,k.publicKey.export({type:'spki',format:'der'}));return p});
+const roster=roles.flatMap((role,i)=>{let id='w'+i,p=Buffer.from('PHOTON16-SI004-V1\nid='+id+'\nrole='+role+'\narchive=alpha\nepoch=1\nrecords=1\nhead='+head+'\n'),sp=path.join(root,'sig'+i);fs.writeFileSync(sp,crypto.sign(null,p,keys[i].privateKey));return [id,pub[i],sp]});
+eq(run('si004_evidence','seal','alpha',out,...roster).status,0);
+const original=fs.readFileSync(out),digest=crypto.createHash('sha256').update(original).digest('hex'),sig=path.join(root,'recovery.sig');const snapshot=()=>fs.readdirSync(path.join(root,'requests')).sort().map(n=>fs.readFileSync(path.join(root,'requests',n),'hex')).join('|')+';'+fs.readFileSync(out,'hex');
+function recover(id,k,change=x=>x){const p=Buffer.from(change('PHOTON16-SI005-V1\nid='+id+'\narchive=alpha\nepoch=1\nrecords=1\nhead='+head+'\nevidence='+digest+'\nreserved=256\nactive=1\naction=OBSERVE_ONLY\n'));fs.writeFileSync(sig,crypto.sign(null,p,keys[k].privateKey));return run('si005_recovery','alpha',out,id,pub[k],sig)}
+const before=snapshot();let good=recover('r1',3);eq(good.status,0);eq(good.stdout.trim(),'RECOVERY_CANDIDATE 1 256 1 FOUR_DISTINCT_KEYS INDEPENDENCE_UNVERIFIED AUTHORITY_HOLD');
+for(let k=0;k<3;k++){eq(recover('r1',k).status,1);eq(recover('w'+k,3).status,1)}
+for(const edit of [s=>s.replace('reserved=256','reserved=0'),s=>s.replace('active=1','active=0'),s=>s.replace('action=OBSERVE_ONLY','action=RECLAIM'),s=>s.replace(digest,'0'.repeat(64)),s=>s.replace('records=1','records=2')])eq(recover('r1',3,edit).status,1);
+eq(snapshot(),before);eq(recover('r1',3).status,0);let bytes=fs.readFileSync(sig);bytes[0]^=1;fs.writeFileSync(sig,bytes);eq(run('si005_recovery','alpha',out,'r1',pub[3],sig).status,1);eq(snapshot(),before);
+eq(run('si003_epoch','C','alpha').status,0);eq(recover('r1',3).status,1);eq(fs.readFileSync(out).equals(original),true);
+}console.log(JSON.stringify({histories:16,checks,scope:'four distinct supplied Ed25519 keys and identifiers; evidence digest and resource obligation binding; observation only; no independent enrollment',authority:'HOLD'}));}finally{fs.rmSync(base,{recursive:true,force:true})}
