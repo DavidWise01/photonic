@@ -1,0 +1,18 @@
+name: PHOTON-16 SI-002 idempotent receipts
+on:
+  push:
+    paths:
+      - 'rust/src/interrupted_request_journal.rs'
+      - 'rust/src/bin/si002_receipt.rs'
+      - 'rust/test-si002-receipt.cjs'
+      - '.github/workflows/photon16-si002.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  receipts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --offline --manifest-path rust/Cargo.toml --bin si002_receipt
+      - run: node rust/test-si002-receipt.cjs rust/target/debug/si002_receipt
