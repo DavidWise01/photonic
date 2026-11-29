@@ -1,0 +1,18 @@
+name: PHOTON-16 SI-003 multi-epoch identity
+on:
+  push:
+    paths:
+      - 'rust/src/multiepoch_request_journal.rs'
+      - 'rust/src/bin/si003_epoch.rs'
+      - 'rust/test-si003-epoch.cjs'
+      - '.github/workflows/photon16-si003.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  epochs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --offline --manifest-path rust/Cargo.toml --bin si003_epoch
+      - run: node rust/test-si003-epoch.cjs rust/target/debug/si003_epoch
