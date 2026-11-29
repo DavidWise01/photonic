@@ -1,0 +1,267 @@
+{
+  "schema": "photon16-transactional-freeze-v1",
+  "phase": "XI",
+  "status": "EXPERIMENTAL_BOUNDARY_CLOSED_WITH_RESERVATIONS",
+  "baseline": "b991649ef4e8c2be1935911bc99b99b8fa277e2a",
+  "inputs": [
+    {
+      "path": ".github/workflows/photon16-tx001.yml",
+      "blob": "897d9edb337429f8069e42b1a64f3bdcac09d3cf"
+    },
+    {
+      "path": ".github/workflows/photon16-tx002.yml",
+      "blob": "6e920cb7a797a0572311df85d3aeef18bb3883a9"
+    },
+    {
+      "path": ".github/workflows/photon16-tx003.yml",
+      "blob": "ed832c39ed307ee61d115b296008620a1af2d141"
+    },
+    {
+      "path": ".github/workflows/photon16-tx004.yml",
+      "blob": "8e0a5c1979f5055d6c843a8481a704ece47afa0f"
+    },
+    {
+      "path": ".github/workflows/photon16-tx005.yml",
+      "blob": "92ccb06525f4e9273777d79d7070768678f7dbcd"
+    },
+    {
+      "path": ".github/workflows/photon16-tx006.yml",
+      "blob": "e17cb5493d2d3cdb49f8d485485da6e385940845"
+    },
+    {
+      "path": ".github/workflows/photon16-tx007.yml",
+      "blob": "ab88393b15b2fb2aebac0dfd94df1ebc5f1d6c9f"
+    },
+    {
+      "path": "photon16/qualification/CC-008-freeze.html",
+      "blob": "ee304859fb1e999d9003ec29d9c140c48f6b8480"
+    },
+    {
+      "path": "photon16/qualification/CC-008-freeze.json",
+      "blob": "bebbed8d2993a0889b3b6f7d24ffb03c24075ac3"
+    },
+    {
+      "path": "photon16/qualification/PS-008-freeze.html",
+      "blob": "f27f21ad9923820c3095f93f4b32fbf1f73c9738"
+    },
+    {
+      "path": "photon16/qualification/PS-008-freeze.json",
+      "blob": "ab05206706a7d9b48f9eb9c323c9fd9641c36419"
+    },
+    {
+      "path": "photon16/qualification/RI-008-freeze.html",
+      "blob": "cab1ee9544b5c7748955ae7a29d9f0dc237d8f23"
+    },
+    {
+      "path": "photon16/qualification/RI-008-freeze.json",
+      "blob": "319f798f1753f8abece83f85e121d3a05bf45118"
+    },
+    {
+      "path": "photon16/qualification/TX-001-lab.html",
+      "blob": "3a897d5ad6e6a61a3d8dd0af72eb1e87ec9a39d8"
+    },
+    {
+      "path": "photon16/qualification/TX-002-lab.html",
+      "blob": "dac7ffdced2aaece47b0ddae9d952320b5a094be"
+    },
+    {
+      "path": "photon16/qualification/TX-003-lab.html",
+      "blob": "b160224491b76851629d8828c5a3239c85fcf442"
+    },
+    {
+      "path": "photon16/qualification/TX-004-lab.html",
+      "blob": "2f64218ad0e872d5052da30f597bcd15d76dc0d1"
+    },
+    {
+      "path": "photon16/qualification/TX-005-lab.html",
+      "blob": "e7b616e2a9c80d6c40227957d677ced3eef7a628"
+    },
+    {
+      "path": "photon16/qualification/TX-006-lab.html",
+      "blob": "cdc3b18f0e48353b53770bcac0a4649892d39a04"
+    },
+    {
+      "path": "photon16/qualification/TX-007-lab.html",
+      "blob": "d9d824a28e0da252df107cfe714a933a2f86449c"
+    },
+    {
+      "path": "rust/Cargo.toml",
+      "blob": "32892fa7f69b0d4f93f2492ea977267a73bd03e3"
+    },
+    {
+      "path": "rust/src/admission_history.rs",
+      "blob": "3ac6cbf4f15e947a44635a3604ce4d9936765da3"
+    },
+    {
+      "path": "rust/src/bin/tx001_journal.rs",
+      "blob": "994dd45d3fea74046563d02ead54787326610ecc"
+    },
+    {
+      "path": "rust/src/bin/tx002_admission.rs",
+      "blob": "eef22ec49871fea59681ff62e151fcfbeb26d0f2"
+    },
+    {
+      "path": "rust/src/bin/tx003_interrupt.rs",
+      "blob": "811550a80aac60a6d0b6dcfc0a243d104ca69cec"
+    },
+    {
+      "path": "rust/src/bin/tx004_publish.rs",
+      "blob": "b7a1e71ea6a71f52b4e1e0aeca15186f7858b148"
+    },
+    {
+      "path": "rust/src/bin/tx005_recovery.rs",
+      "blob": "81b4f69835c610ffdc9daaac0a78ad3010d9c8ae"
+    },
+    {
+      "path": "rust/src/checkpoint_history.rs",
+      "blob": "60f48f2f6f6a0268d9d2c90b5b08b0f1ab3b5f7f"
+    },
+    {
+      "path": "rust/src/custody_lock.rs",
+      "blob": "aaf79ef0bd47eabbb194c634ea48295b65f81c20"
+    },
+    {
+      "path": "rust/src/interrupted_commit_journal.rs",
+      "blob": "e53025a884c89fb56d8ce28809292a8d6bbca3c1"
+    },
+    {
+      "path": "rust/src/persistent_identity.rs",
+      "blob": "f28fb2fe4037d7b4ee6ad55753146aeaa5554cf2"
+    },
+    {
+      "path": "rust/src/portable_transaction.rs",
+      "blob": "c8395b31149d13cf266c7a8a5ec31b99d6532afa"
+    },
+    {
+      "path": "rust/src/signed_resource_checkpoint.rs",
+      "blob": "62bfdfa0f13c5257d405bf1c0ddbd22146d9eb7e"
+    },
+    {
+      "path": "rust/src/transactional_resource_journal.rs",
+      "blob": "5928550cf3d15a911c6cf78dc7a4ffc650054cec"
+    },
+    {
+      "path": "rust/src/witness_adjudication.rs",
+      "blob": "d808157250f0c903f360714fec436c945816bd9c"
+    },
+    {
+      "path": "rust/test-tx001-journal.cjs",
+      "blob": "c7322d7bbadb0950766494f43c87e0c2448afa15"
+    },
+    {
+      "path": "rust/test-tx002-admission.cjs",
+      "blob": "753b58904943021c3cdd45aab3a268d80b5a38eb"
+    },
+    {
+      "path": "rust/test-tx003-interrupt.cjs",
+      "blob": "72243c65154a81697820faab6edfb135fb1bd1fa"
+    },
+    {
+      "path": "rust/test-tx004-publish.cjs",
+      "blob": "de5e7d4f26f9ea85894f8a2f7609a20b0bc302ce"
+    },
+    {
+      "path": "rust/test-tx005-recovery.cjs",
+      "blob": "26fc8a48b1912788fa0f559a07e9666e9403701e"
+    },
+    {
+      "path": "rust/test-tx006-parity.cjs",
+      "blob": "ff0ec8dd10fe7dfc04b7ab7a07bfe0798a8e2adf"
+    },
+    {
+      "path": "rust/test-tx007-integrated.cjs",
+      "blob": "173eaff27a401c9f112e1dbdc5f4ebcbc1174d40"
+    }
+  ],
+  "observations": [
+    {
+      "id": "TX-001",
+      "run": 46293018750,
+      "job": 141440655824,
+      "sha": "954f20be8ad3902d314d542582765c7070a0c5c9",
+      "checks": 1728,
+      "histories": 32,
+      "scope": "unified transition envelopes; Node digest parity; cooperative lock; partial file retained; no power loss or external anchor",
+      "result": "PASS"
+    },
+    {
+      "id": "TX-002",
+      "run": 46294316624,
+      "job": 141444716713,
+      "sha": "72d3e7525004575994c3a9666a2989d1f78f5406",
+      "checks": 800,
+      "histories": 32,
+      "scope": "logical admission; single epoch; durable identity before response; simulated lifecycle; no physical allocation",
+      "result": "PASS"
+    },
+    {
+      "id": "TX-003",
+      "run": 46294774986,
+      "job": 141446144407,
+      "sha": "f8655fa69f9a32f784995e96c26eb72da3056655",
+      "checks": 560,
+      "histories": 80,
+      "scope": "controlled process exit; partial records retained; complete unsynced write visible but power-loss durability unverified; same-worker retry denied",
+      "result": "PASS"
+    },
+    {
+      "id": "TX-004",
+      "run": 46295392143,
+      "job": 141448092033,
+      "sha": "2305e41ddc3f9dbbfdcec76e89531d1a30df9e0a",
+      "checks": 192,
+      "histories": 16,
+      "scope": "local append-only publication receipts; supplied witness roster; no independent custody or atomic external publication",
+      "result": "PASS"
+    },
+    {
+      "id": "TX-005",
+      "run": 46296101166,
+      "job": 141450316247,
+      "sha": "35fa92098928ce80d457a957d44ccdbb072e8800",
+      "checks": 208,
+      "histories": 16,
+      "scope": "read-only logical recovery proposal; supplied ephemeral keys; exact current local publication; no physical reclamation",
+      "result": "PASS"
+    },
+    {
+      "id": "TX-006",
+      "run": 46297066037,
+      "job": 141453337601,
+      "sha": "962c6f3b281384e834d215a7115c149f232d372e",
+      "checks": 2304,
+      "histories": 16,
+      "scope": "WASM logical transition and host-computed digest vs native durable journal; host hash trusted; no WASM persistence",
+      "result": "PASS"
+    },
+    {
+      "id": "TX-007",
+      "run": 46297365442,
+      "job": 141454270171,
+      "sha": "87cea5d6deebaf71cf8545543bd852f27ee3f5b1",
+      "checks": 608,
+      "histories": 16,
+      "scope": "integrated native CLI and compiled WASM; controlled exit after sync; witnessed local publication and observation-only recovery; no external custody",
+      "result": "PASS"
+    }
+  ],
+  "totalReportedCheckpoints": 6400,
+  "totalReportedHistories": 208,
+  "logicalCapacityBytes": 17408,
+  "activeSlots": 3,
+  "reserved": [
+    "independent external custody and coordinated rollback protection",
+    "stable lock inode and cooperating local processes",
+    "power-loss durability and ambiguous commit acknowledgment",
+    "general request-ID deduplication and multiple-epoch identity issuance",
+    "persistent enrolled witness roster and key revocation",
+    "publication receipts do not retain witness signatures",
+    "recovery signer independence not enforced",
+    "host-supplied WASM digest not validated inside core",
+    "WASM durable persistence and production integration",
+    "physical allocation and automatic reclamation",
+    "live Pages deployment"
+  ],
+  "authority": "HOLD",
+  "watermark": ".dlw"
+}
