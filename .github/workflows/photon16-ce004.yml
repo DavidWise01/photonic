@@ -1,0 +1,17 @@
+name: PHOTON-16 CE-004 pinned historical reuse
+on:
+  push:
+    paths:
+      - 'rust/src/bin/ce004_pinned.rs'
+      - 'rust/test-ce004-pinned.cjs'
+      - '.github/workflows/photon16-ce004.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reuse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin ce004_pinned --bin ce003_compact --bin si003_epoch
+      - run: node rust/test-ce004-pinned.cjs rust/target/release
