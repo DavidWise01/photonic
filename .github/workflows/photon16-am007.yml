@@ -1,0 +1,18 @@
+name: PHOTON-16 AM-007 integrated ancestral memory
+on:
+  push:
+    paths:
+      - 'rust/test-am007-integrated.cjs'
+      - '.github/workflows/photon16-am007.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integrated:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup target add wasm32-unknown-unknown
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin si001_request --bin si003_epoch --bin si004_evidence --bin am001_lookup --bin am002_memory --bin am003_prefix --bin am004_index --bin am005_migration
+      - run: rustc --edition=2021 --crate-type=cdylib --target wasm32-unknown-unknown -O rust/src/portable_request_envelope.rs -o /tmp/am007.wasm
+      - run: node rust/test-am007-integrated.cjs rust/target/release /tmp/am007.wasm
