@@ -1,0 +1,17 @@
+name: PHOTON-16 AM-003 historical prefix
+on:
+  push:
+    paths:
+      - 'rust/src/bin/am003_prefix.rs'
+      - 'rust/test-am003-prefix.cjs'
+      - '.github/workflows/photon16-am003.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prefix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --offline --manifest-path rust/Cargo.toml --bin am003_prefix --bin si003_epoch --bin si004_evidence
+      - run: node rust/test-am003-prefix.cjs rust/target/debug
