@@ -1,0 +1,17 @@
+name: PHOTON-16 AM-005 domain migration evidence
+on:
+  push:
+    paths:
+      - 'rust/src/bin/am005_migration.rs'
+      - 'rust/test-am005-migration.cjs'
+      - '.github/workflows/photon16-am005.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  migration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --offline --manifest-path rust/Cargo.toml --bin am005_migration --bin si001_request --bin si003_epoch
+      - run: node rust/test-am005-migration.cjs rust/target/debug
