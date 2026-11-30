@@ -1,0 +1,17 @@
+name: PHOTON-16 AM-004 fresh identity index
+on:
+  push:
+    paths:
+      - 'rust/src/bin/am004_index.rs'
+      - 'rust/test-am004-index.cjs'
+      - '.github/workflows/photon16-am004.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin am004_index --bin am001_lookup
+      - run: node rust/test-am004-index.cjs rust/target/release
