@@ -1,0 +1,19 @@
+name: PHOTON-16 TA-006 portable temporal amortization
+on:
+  push:
+    paths:
+      - 'rust/src/portable_temporal_amortization.rs'
+      - 'rust/test-ta006-parity.cjs'
+      - '.github/workflows/photon16-ta006.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup target add wasm32-unknown-unknown
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin ta005_policy
+      - run: rustc --edition=2021 --crate-type=cdylib --target wasm32-unknown-unknown -O rust/src/portable_temporal_amortization.rs -o /tmp/ta006.wasm
+      - run: node rust/test-ta006-parity.cjs /tmp/ta006.wasm rust/target/release/ta005_policy
