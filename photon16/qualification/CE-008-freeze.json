@@ -1,0 +1,322 @@
+{
+  "schema": "photon16.phase-xiv.freeze/1",
+  "watermark": ".dlw",
+  "phase": "CE-008F",
+  "recorded_date": "2026-11-30",
+  "baseline_commit": "ceee90afaab805b043f9f736214e53cfca264886",
+  "prior_freeze": {
+    "commit": "2bd55ca9c00d7862b4ad917d2d06b0ec67849a99",
+    "path": "photon16/qualification/AM-008-freeze.json",
+    "git_blob": "cf7bad595d8821cfdc2902abca004d01eb54a3e5"
+  },
+  "status": "EXPERIMENTAL_PHASE_CLOSED_WITH_RESERVATIONS",
+  "authority": "HOLD",
+  "reported_assertions": 8020,
+  "policy_combinations": 8000,
+  "combined_count": 16020,
+  "hosted_receipts": [
+    {
+      "phase": "CE-001",
+      "run_id": 46437865466,
+      "run_url": "https://github.com/DavidWise01/photonic/actions/runs/46437865466",
+      "head_sha": "69c58abb49e224483be285ff7f299be48dfc88c1",
+      "conclusion": "success",
+      "count": 438,
+      "unit": "reported assertions"
+    },
+    {
+      "phase": "CE-002",
+      "run_id": 46441874898,
+      "run_url": "https://github.com/DavidWise01/photonic/actions/runs/46441874898",
+      "head_sha": "c23097f487623ca0e6c374926b62004d8e8337c2",
+      "conclusion": "success",
+      "count": 468,
+      "unit": "reported assertions"
+    },
+    {
+      "phase": "CE-003",
+      "run_id": 46445689938,
+      "run_url": "https://github.com/DavidWise01/photonic/actions/runs/46445689938",
+      "head_sha": "e634814565867513635bc0b445aabac27b316a0c",
+      "conclusion": "success",
+      "count": 688,
+      "unit": "reported assertions"
+    },
+    {
+      "phase": "CE-003Q",
+      "run_id": 46446693315,
+      "run_url": "https://github.com/DavidWise01/photonic/actions/runs/46446693315",
+      "head_sha": "4054cb47395d36e42c94aac4ed9fdda503e5cb12",
+      "conclusion": "success",
+      "count": 54,
+      "unit": "reported assertions"
+    },
+    {
+      "phase": "CE-004",
+      "run_id": 46447883379,
+      "run_url": "https://github.com/DavidWise01/photonic/actions/runs/46447883379",
+      "head_sha": "2121541d9cb9aea8e216d32705aaf8995d4afbed",
+      "conclusion": "success",
+      "count": 144,
+      "unit": "reported assertions"
+    },
+    {
+      "phase": "CE-004Q",
+      "run_id": 46457591576,
+      "run_url": "https://github.com/DavidWise01/photonic/actions/runs/46457591576",
+      "head_sha": "984758d9f447551577c47e1963dbc5e63bc8c57c",
+      "conclusion": "success",
+      "count": 330,
+      "unit": "reported assertions"
+    },
+    {
+      "phase": "CE-005",
+      "run_id": 46469769738,
+      "run_url": "https://github.com/DavidWise01/photonic/actions/runs/46469769738",
+      "head_sha": "5cc4f09c6b5572d7d04c9d1f0b99584fbaef82a4",
+      "conclusion": "success",
+      "count": 8000,
+      "unit": "policy combinations"
+    },
+    {
+      "phase": "CE-006",
+      "run_id": 46469859619,
+      "run_url": "https://github.com/DavidWise01/photonic/actions/runs/46469859619",
+      "head_sha": "1c0e25167b310ea505102018e377fef9dbb16b0b",
+      "conclusion": "success",
+      "count": 5186,
+      "unit": "reported assertions"
+    },
+    {
+      "phase": "CE-007",
+      "run_id": 46472678643,
+      "run_url": "https://github.com/DavidWise01/photonic/actions/runs/46472678643",
+      "head_sha": "abbb70936791477c8f5466504111d9bf79a8bdb2",
+      "conclusion": "success",
+      "count": 712,
+      "unit": "reported assertions"
+    }
+  ],
+  "source_pins": [
+    {
+      "path": ".github/workflows/photon16-ce001.yml",
+      "git_blob": "6ac2eccb12c93eaac547c300cc104ec94cb137b0"
+    },
+    {
+      "path": ".github/workflows/photon16-ce002.yml",
+      "git_blob": "53966a27ddceae27dd1bef8c0dc2e61e0709988b"
+    },
+    {
+      "path": ".github/workflows/photon16-ce003.yml",
+      "git_blob": "cabbecfb35aca5ab6156e5c5a467676eec3be1e8"
+    },
+    {
+      "path": ".github/workflows/photon16-ce003q.yml",
+      "git_blob": "4123c0cb076befc9ff68689dc940ceaad62e1091"
+    },
+    {
+      "path": ".github/workflows/photon16-ce004.yml",
+      "git_blob": "307054e15dc6fbddde36f38a426df8d8e07d9ba5"
+    },
+    {
+      "path": ".github/workflows/photon16-ce004q.yml",
+      "git_blob": "52d9d5e498c42331ab93bd95ae23e5422bcfd6de"
+    },
+    {
+      "path": ".github/workflows/photon16-ce005.yml",
+      "git_blob": "821ce903d537dd43cfaba3424d4d6717d525540a"
+    },
+    {
+      "path": ".github/workflows/photon16-ce006.yml",
+      "git_blob": "e0b43d9216effd771f611e87a602968134847bbe"
+    },
+    {
+      "path": ".github/workflows/photon16-ce007.yml",
+      "git_blob": "1a741724776c0e486fa62c65878b34654e1c236c"
+    },
+    {
+      "path": "photon16/qualification/AM-008-freeze.json",
+      "git_blob": "cf7bad595d8821cfdc2902abca004d01eb54a3e5"
+    },
+    {
+      "path": "photon16/qualification/CE-001-lab.html",
+      "git_blob": "f1e358ecfab5258f0287159448f03acdf8e9d4df"
+    },
+    {
+      "path": "photon16/qualification/CE-002-lab.html",
+      "git_blob": "50b8f90d7e26be82657d486e6b0db453649bf333"
+    },
+    {
+      "path": "photon16/qualification/CE-003-lab.html",
+      "git_blob": "0d779bf501547af23814b7d2706ff6c1f8ce8da8"
+    },
+    {
+      "path": "photon16/qualification/CE-004-lab.html",
+      "git_blob": "5c54dbe09318a1e4dfd93f0bd260aa94a1ecbc3c"
+    },
+    {
+      "path": "photon16/qualification/CE-005-lab.html",
+      "git_blob": "59b782384c898252f10770c757208d24a6c78c84"
+    },
+    {
+      "path": "photon16/qualification/CE-006-lab.html",
+      "git_blob": "bd725c1ef3fa54da3b2a75a942966f56e1fc914c"
+    },
+    {
+      "path": "photon16/qualification/CE-007-lab.html",
+      "git_blob": "fa2ff8cf430521bd73be87aff75dbb8b6127ddcc"
+    },
+    {
+      "path": "rust/Cargo.toml",
+      "git_blob": "32892fa7f69b0d4f93f2492ea977267a73bd03e3"
+    },
+    {
+      "path": "rust/src/admission_history.rs",
+      "git_blob": "3ac6cbf4f15e947a44635a3604ce4d9936765da3"
+    },
+    {
+      "path": "rust/src/bin/am001_lookup.rs",
+      "git_blob": "6c01bdb6abe3ba4f2d24494003fb5398efb63642"
+    },
+    {
+      "path": "rust/src/bin/am004_index.rs",
+      "git_blob": "89de74807be163fec801a64a5c93efc6774b5497"
+    },
+    {
+      "path": "rust/src/bin/ce003_compact.rs",
+      "git_blob": "c5278ab52e874d3893dcda8c33cf2f4842da6cb7"
+    },
+    {
+      "path": "rust/src/bin/ce004_pinned.rs",
+      "git_blob": "2b46eb1b33a186f377b0945da7e7074996b4c1e1"
+    },
+    {
+      "path": "rust/src/bin/ce005_admission.rs",
+      "git_blob": "2dc5ffe35710914f04df743f7b9ec298172b4ffa"
+    },
+    {
+      "path": "rust/src/bin/si001_request.rs",
+      "git_blob": "3f30aee887b59ce285eae138564f0fdc04ea9e08"
+    },
+    {
+      "path": "rust/src/bin/si003_epoch.rs",
+      "git_blob": "bc5e15e5b36a5cf3e9ffdd4dd514c0abe6c35813"
+    },
+    {
+      "path": "rust/src/custody_lock.rs",
+      "git_blob": "aaf79ef0bd47eabbb194c634ea48295b65f81c20"
+    },
+    {
+      "path": "rust/src/economic_admission.rs",
+      "git_blob": "3e35d07a213957773ca4390ff48d54f00c62dbd0"
+    },
+    {
+      "path": "rust/src/lib.rs",
+      "git_blob": "2cb0918e6c8119077e79d5cc468896b22cfdfc62"
+    },
+    {
+      "path": "rust/src/multiepoch_request_journal.rs",
+      "git_blob": "7008e9b434f996aeff456ee8c24fdad86cdf7ba0"
+    },
+    {
+      "path": "rust/src/persistent_identity.rs",
+      "git_blob": "f28fb2fe4037d7b4ee6ad55753146aeaa5554cf2"
+    },
+    {
+      "path": "rust/src/portable_economic_admission.rs",
+      "git_blob": "d42e0d20175dacde925dd0b3e2a8b4faf801b9e5"
+    },
+    {
+      "path": "rust/src/portable_sha256.rs",
+      "git_blob": "040c2480df8bdb25ece56bd333da10a874dac2e8"
+    },
+    {
+      "path": "rust/src/request_identity_journal.rs",
+      "git_blob": "e83398aa8a0962fc7d3398ab0d33490253ec8116"
+    },
+    {
+      "path": "rust/test-ce001-benchmark.cjs",
+      "git_blob": "b9d686fb4557dc6e8bf455721402a6916245b622"
+    },
+    {
+      "path": "rust/test-ce002-resources.cjs",
+      "git_blob": "c93a1df0273be572dcc40899852ce816c63f3fa2"
+    },
+    {
+      "path": "rust/test-ce003-compact.cjs",
+      "git_blob": "114d5976a9e2331bcb350e2f5c67a9d97d83b63b"
+    },
+    {
+      "path": "rust/test-ce003q-footprint.cjs",
+      "git_blob": "8b5761ba3428b55b66540e10593f910ffcea7afa"
+    },
+    {
+      "path": "rust/test-ce004-pinned.cjs",
+      "git_blob": "cd85cfa60771b9a2546f648c7cb9679ea254225e"
+    },
+    {
+      "path": "rust/test-ce004q-timing.cjs",
+      "git_blob": "08c50615c8716679364570558f8461f8d3b2b0bc"
+    },
+    {
+      "path": "rust/test-ce006-parity.cjs",
+      "git_blob": "091b598a1d2c0484a8f3114dbdb8968dbe9f553a"
+    },
+    {
+      "path": "rust/test-ce007-integrated.cjs",
+      "git_blob": "706aa3db05a435582b37cae152db21d52c52e480"
+    },
+    {
+      "path": "rust/verify-browser.cjs",
+      "git_blob": "9ee3a9d232e795871a6459d8fb7661ac1771ef55"
+    }
+  ],
+  "measurements": {
+    "records": 1024,
+    "ce001": {
+      "streaming_median_ms": 360.359326,
+      "indexed_median_ms": 10.797763,
+      "pairs_per_size": 7
+    },
+    "ce002": {
+      "streaming_median_ms": 1149.390976,
+      "indexed_median_ms": 25.57964,
+      "index_allocated_bytes": 1060864,
+      "archive_allocated_bytes": 4247552,
+      "indexed_peak_rss_kib": 2312,
+      "streaming_peak_rss_kib": 2316
+    },
+    "ce003q": {
+      "separate_allocated_bytes": 1060864,
+      "compact_allocated_bytes": 36864,
+      "compact_apparent_bytes": 35454,
+      "fresh_compact_ms": 2351.72518,
+      "reopen_compact_ms": 2349.768345,
+      "fresh_separate_ms": 24.797441,
+      "timing_samples_per_mode": 1
+    },
+    "ce004q": {
+      "streaming_median_ms": 889.656461,
+      "indexed_median_ms": 17.414298,
+      "pinned_median_ms": 2.104646,
+      "triples": 42,
+      "scope": "same historical receipt; unequal current-state guarantees; setup and pin acquisition excluded"
+    }
+  },
+  "deployment": {
+    "previous_success": 46469859580,
+    "subsequent_cancelled": 46472678657,
+    "current_freeze_live": "UNVERIFIED"
+  },
+  "reservations": [
+    "Reported assertions and policy combinations are not independent experiments; native policy repeated within CE-006 is not counted again.",
+    "Single hosted environments; warm caches uncontrolled; no energy measurement or physical time dilation inference.",
+    "CE-003 compact representation retains full replay, growing native map and append buffer; single footprint-run timing observations do not qualify latency acceleration.",
+    "CE-004 uses caller-supplied pin, no independently authenticated custody; selected historical receipt only; unrelated suffix integrity and current state unverified.",
+    "CE-005 and CE-006 resource estimates are advisory; caller metadata unverified, no physical reservations or execution authority.",
+    "CE-007 dispatcher is test-only; no production dispatcher, hostile filesystem protection or independently trusted witnesses.",
+    "Pages laboratories are illustrative JavaScript/Canvas models, not compiled policy execution; current freeze live deployment unverified.",
+    "Prior intermittent Chromium digest failure remains unresolved; retain blocking acceptance gate."
+  ],
+  "next": "Phase XV temporal amortization: controlled same-run preparation and repeated historical lookup costs, scope-aware comparisons, explicit pin provenance and break-even uncertainty."
+}
