@@ -1,0 +1,9 @@
+'use strict';
+// TA-006 parity including unsigned ABI values, deterministic ties and overflow. .dlw
+const fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path'),{spawnSync}=require('node:child_process');
+(async()=>{let {instance}=await WebAssembly.instantiate(fs.readFileSync(process.argv[2]));let w=instance.exports,bin=path.resolve(process.argv[3]),max=(1n<<64n)-1n,checks=0,cases=0,counts=[0,0,0,0,0];const eq=(a,b)=>{assert.equal(a,b);checks++};
+for(const s of [0,1,2])for(const p of [0,1])for(const c of [0,1])for(const n of [0n,4n])for(const q of [0n,1n,96n,max])for(const [f,b,r,v] of [[30n,2352n,3n,2n],[1n,0n,1n,0n],[max,max,1n,max],[0n,0n,0n,0n]])for(const budget of [0n,100n,1000000n,max]){
+let eligible=[[1,q*f]];if(s!==0){eligible.push([2,b+q*r]);if(p&&c){if(s===1&&n===0n)eligible.push([3,q*r]);if(s===2&&n>0n)eligible.push([4,v+q*r]);}}
+let expected=q===0n?[0,0n]:eligible.filter(x=>x[1]<=budget).reduce((best,x)=>best===null||x[1]<best[1]?x:best,null)||[0,0n];let args=[s,p,c,n,q,f,b,r,v,budget];eq(w.ta_route(...args),expected[0]);eq(BigInt.asUintN(64,w.ta_cost(...args)),expected[1]);let native=spawnSync(bin,[['current','historical','suffix'][s],p?'yes':'no',c?'yes':'no',n,q,f,b,r,v,budget].map(String),{encoding:'utf8'});eq(native.status,0);eq(native.stdout,'ROUTE '+['Hold','Fresh','Prepare','Reuse','Renew'][expected[0]]+' COST '+expected[1]+' ESTIMATES_ONLY NO_EXECUTION AUTHORITY_HOLD\n');counts[expected[0]]++;cases++;}
+for(const [s,p,c] of [[3,1,1],[0,2,1],[0,1,2]]){let a=[s,p,c,4n,1n,1n,1n,1n,1n,max];eq(w.ta_route(...a),0);eq(w.ta_cost(...a),0n)}
+console.log(JSON.stringify({cases,checks,counts,scope:'native/WASM shared policy versus independent BigInt arithmetic reference; unsigned u64 cost parity; advisory only',authority:'HOLD'}));})().catch(e=>{console.error(e);process.exitCode=1});
