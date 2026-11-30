@@ -1,0 +1,20 @@
+name: PHOTON-16 CE-002 resource economy
+on:
+  push:
+    paths:
+      - 'rust/test-ce002-resources.cjs'
+      - '.github/workflows/photon16-ce002.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  resource:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 38fedc691c0b00b16c75f9cb0641914824c7c79b
+          path: frozen
+      - run: cargo build --release --offline --manifest-path frozen/rust/Cargo.toml --bin am001_lookup --bin am004_index
+      - run: node rust/test-ce002-resources.cjs frozen/rust/target/release
