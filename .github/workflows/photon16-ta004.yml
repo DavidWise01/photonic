@@ -1,0 +1,17 @@
+name: PHOTON-16 TA-004Q conditional suffix parity
+on:
+  push:
+    paths:
+      - 'rust/src/bin/ta004_suffix.rs'
+      - 'rust/test-ta004-suffix.cjs'
+      - '.github/workflows/photon16-ta004.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  suffix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin ta004_suffix --bin si003_epoch
+      - run: node rust/test-ta004-suffix.cjs rust/target/release
