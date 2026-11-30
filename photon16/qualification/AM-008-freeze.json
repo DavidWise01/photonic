@@ -1,0 +1,272 @@
+{
+  "schema": "photon16.phase-xiii.freeze/1",
+  "watermark": ".dlw",
+  "phase": "AM-008F",
+  "recorded_date": "2026-11-30",
+  "baseline_commit": "38fedc691c0b00b16c75f9cb0641914824c7c79b",
+  "prior_freeze": {
+    "path": "photon16/qualification/SI-008-freeze.json",
+    "git_blob": "3b83f98979dd993b32c6c6916bc52fb346ef89d2"
+  },
+  "status": "EXPERIMENTAL_PHASE_CLOSED_WITH_RESERVATIONS",
+  "authority": "HOLD",
+  "reported_checks": 8616,
+  "histories": 84,
+  "hosted_receipts": [
+    {
+      "phase": "AM-001",
+      "run_id": 46318930279,
+      "run_url": "https://github.com/DavidWise01/photonic/actions/runs/46318930279",
+      "head_sha": "51ed4a4112d06a83015099276e40aa752e35ff13",
+      "conclusion": "success",
+      "reported_checks": 496,
+      "histories": 8
+    },
+    {
+      "phase": "AM-002",
+      "run_id": 46319779713,
+      "run_url": "https://github.com/DavidWise01/photonic/actions/runs/46319779713",
+      "head_sha": "c2c58a0ee9afe717d2ddd949bc7b9f1f0704e976",
+      "conclusion": "success",
+      "reported_checks": 163,
+      "histories": 6
+    },
+    {
+      "phase": "AM-003",
+      "run_id": 46331680350,
+      "run_url": "https://github.com/DavidWise01/photonic/actions/runs/46331680350",
+      "head_sha": "b9b59ad6c69030b163134ddad15afbfca4832337",
+      "conclusion": "success",
+      "reported_checks": 304,
+      "histories": 16
+    },
+    {
+      "phase": "AM-004",
+      "run_id": 46336462012,
+      "run_url": "https://github.com/DavidWise01/photonic/actions/runs/46336462012",
+      "head_sha": "461c00f97b8805e768e02129e580d4fe8ab1a128",
+      "conclusion": "success",
+      "reported_checks": 66,
+      "histories": 6
+    },
+    {
+      "phase": "AM-005",
+      "run_id": 46426384792,
+      "run_url": "https://github.com/DavidWise01/photonic/actions/runs/46426384792",
+      "head_sha": "442a16b4d7c6b578241abe8e38bc4e6325b67bb8",
+      "conclusion": "success",
+      "reported_checks": 416,
+      "histories": 16
+    },
+    {
+      "phase": "AM-006",
+      "run_id": 46429076401,
+      "run_url": "https://github.com/DavidWise01/photonic/actions/runs/46429076401",
+      "head_sha": "f64b664650653f7da47dd0b1f796ce53dc90fc9e",
+      "conclusion": "success",
+      "reported_checks": 6387,
+      "histories": 16
+    },
+    {
+      "phase": "AM-007",
+      "run_id": 46431163800,
+      "run_url": "https://github.com/DavidWise01/photonic/actions/runs/46431163800",
+      "head_sha": "6717c28ce86e818f70d8ff58ed3bb59ed648c3c9",
+      "conclusion": "success",
+      "reported_checks": 784,
+      "histories": 16
+    }
+  ],
+  "source_pins": [
+    {
+      "path": ".github/workflows/photon16-am001.yml",
+      "git_blob": "98c0acb8f31e5926a18d337a98025e793be41a06"
+    },
+    {
+      "path": ".github/workflows/photon16-am002.yml",
+      "git_blob": "b13a38ba2b31342af6cf8a9b710d18afc7a0eb1a"
+    },
+    {
+      "path": ".github/workflows/photon16-am003.yml",
+      "git_blob": "7dbb0b958b80c06b2e76fd3e0b012af0ca703d3c"
+    },
+    {
+      "path": ".github/workflows/photon16-am004.yml",
+      "git_blob": "cf7714b8ca5708efd1785c458baca1ba71d1aefb"
+    },
+    {
+      "path": ".github/workflows/photon16-am005.yml",
+      "git_blob": "228a454624a0bec25a883aa6c19bc4dc91146653"
+    },
+    {
+      "path": ".github/workflows/photon16-am006.yml",
+      "git_blob": "cca5445328e8f5eb9f0e8cf33c76c12bb018086d"
+    },
+    {
+      "path": ".github/workflows/photon16-am007.yml",
+      "git_blob": "81cec9f57f57dcdfbddaede8d1a2e0fee8a40dc3"
+    },
+    {
+      "path": "photon16/qualification/AM-001-lab.html",
+      "git_blob": "9d43238bae2ff644247c18794586d72c32e89a5a"
+    },
+    {
+      "path": "photon16/qualification/AM-002-lab.html",
+      "git_blob": "906d690da324a94e537a4029063522008470b66a"
+    },
+    {
+      "path": "photon16/qualification/AM-003-lab.html",
+      "git_blob": "c9947862fb2fc5c6a0a7a5487a14a99432206bd1"
+    },
+    {
+      "path": "photon16/qualification/AM-004-lab.html",
+      "git_blob": "c8dc7fe6d7d6a490c3dd83fbb15bfc64572fe3dc"
+    },
+    {
+      "path": "photon16/qualification/AM-005-lab.html",
+      "git_blob": "8b70541583adfabbc36e0a361990517ec94d96e5"
+    },
+    {
+      "path": "photon16/qualification/AM-006-lab.html",
+      "git_blob": "6cc3d65799904a69d0fb66148a85cf775851378e"
+    },
+    {
+      "path": "photon16/qualification/AM-007-lab.html",
+      "git_blob": "adf0c6472c7d8b165c7ff68b05ff605e993b09bd"
+    },
+    {
+      "path": "photon16/qualification/SI-008-freeze.json",
+      "git_blob": "3b83f98979dd993b32c6c6916bc52fb346ef89d2"
+    },
+    {
+      "path": "rust/Cargo.toml",
+      "git_blob": "32892fa7f69b0d4f93f2492ea977267a73bd03e3"
+    },
+    {
+      "path": "rust/src/admission_history.rs",
+      "git_blob": "3ac6cbf4f15e947a44635a3604ce4d9936765da3"
+    },
+    {
+      "path": "rust/src/bin/am001_lookup.rs",
+      "git_blob": "6c01bdb6abe3ba4f2d24494003fb5398efb63642"
+    },
+    {
+      "path": "rust/src/bin/am002_memory.rs",
+      "git_blob": "0c57896070416949c2d1b385ecd782ec72cff553"
+    },
+    {
+      "path": "rust/src/bin/am003_prefix.rs",
+      "git_blob": "6ef8c5e39eba67fbe6b1e8745de888f1cd03111b"
+    },
+    {
+      "path": "rust/src/bin/am004_index.rs",
+      "git_blob": "89de74807be163fec801a64a5c93efc6774b5497"
+    },
+    {
+      "path": "rust/src/bin/am005_migration.rs",
+      "git_blob": "b8044c43f0bfce0834ca4a71b4e97fe0d798c0b7"
+    },
+    {
+      "path": "rust/src/bin/si001_request.rs",
+      "git_blob": "3f30aee887b59ce285eae138564f0fdc04ea9e08"
+    },
+    {
+      "path": "rust/src/bin/si003_epoch.rs",
+      "git_blob": "bc5e15e5b36a5cf3e9ffdd4dd514c0abe6c35813"
+    },
+    {
+      "path": "rust/src/bin/si004_evidence.rs",
+      "git_blob": "99b530b6aad1efa9182f814e5418907ae0c88639"
+    },
+    {
+      "path": "rust/src/custody_lock.rs",
+      "git_blob": "aaf79ef0bd47eabbb194c634ea48295b65f81c20"
+    },
+    {
+      "path": "rust/src/lib.rs",
+      "git_blob": "2cb0918e6c8119077e79d5cc468896b22cfdfc62"
+    },
+    {
+      "path": "rust/src/multiepoch_request_journal.rs",
+      "git_blob": "7008e9b434f996aeff456ee8c24fdad86cdf7ba0"
+    },
+    {
+      "path": "rust/src/persistent_identity.rs",
+      "git_blob": "f28fb2fe4037d7b4ee6ad55753146aeaa5554cf2"
+    },
+    {
+      "path": "rust/src/portable_request_envelope.rs",
+      "git_blob": "2cf5ad7a0bccda897a4e3544f4fc319c39bbe641"
+    },
+    {
+      "path": "rust/src/portable_sha256.rs",
+      "git_blob": "040c2480df8bdb25ece56bd333da10a874dac2e8"
+    },
+    {
+      "path": "rust/src/request_identity_journal.rs",
+      "git_blob": "e83398aa8a0962fc7d3398ab0d33490253ec8116"
+    },
+    {
+      "path": "rust/test-am001-lookup.cjs",
+      "git_blob": "d1297efb33273353ac875595ed83811adc67fac0"
+    },
+    {
+      "path": "rust/test-am002-memory.cjs",
+      "git_blob": "afcf68887a7967dbc8c3869efb9cbb2cd79101de"
+    },
+    {
+      "path": "rust/test-am003-prefix.cjs",
+      "git_blob": "24af52b3905afd16c9ad37e4e6389141098293ed"
+    },
+    {
+      "path": "rust/test-am004-index.cjs",
+      "git_blob": "e87a27c2065e309e5b025a4c2e9618363a77ebb1"
+    },
+    {
+      "path": "rust/test-am005-migration.cjs",
+      "git_blob": "e48cb002ee013cd9f3055022d104023bec92ebb0"
+    },
+    {
+      "path": "rust/test-am006-envelope.cjs",
+      "git_blob": "5e39acb0f32850c0b26d0edc0059b72289c5c883"
+    },
+    {
+      "path": "rust/test-am007-integrated.cjs",
+      "git_blob": "29b3c1ef5d0f6491faf2042557bc34dbf5785cdb"
+    },
+    {
+      "path": "rust/verify-browser.cjs",
+      "git_blob": "9ee3a9d232e795871a6459d8fb7661ac1771ef55"
+    }
+  ],
+  "measurement": {
+    "scope": "AM-002 only, requested Rust heap not physical memory bound",
+    "samples": 18,
+    "archive_records": [
+      32,
+      1024
+    ],
+    "peak_requested_heap_bytes": 1948,
+    "heap_spread_bytes": 6,
+    "peak_rss_kib": 2272
+  },
+  "portable_identity_capacity": 1024,
+  "deployment": {
+    "previous_success": 46429076194,
+    "subsequent_failure": 46431163781,
+    "failed_gate": "Blocking Chromium acceptance",
+    "deploy": "skipped",
+    "current_freeze_live": "UNVERIFIED"
+  },
+  "reservations": [
+    "No independently trusted external custody, signer roster, revocation or coordinated rollback protection.",
+    "Historical signatures do not attest the suffix; migration bridge unsigned and native validators retain growing maps.",
+    "AM-004 fresh scratch index is not reusable; trusted cooperative filesystem, growing derived disk storage; no measured latency speedup.",
+    "AM-002 measured requested heap for tested fixtures only, not whole-system or universal physical memory.",
+    "AM-006 identity capacity bounded to 1024, no durable WASM archive or hostile host isolation.",
+    "No independent cryptographic review, power-loss qualification, production authority or current freeze deployment.",
+    "Intermittent Chromium artifact digest capture failure remains unresolved; do not weaken gate.",
+    "Historical fixture counts are reported experimental instances, not independent witnesses; reported checkpoints are assertions, not independent experiments."
+  ],
+  "next": "Phase XIV computational economy: paired benchmark of indexed and streaming observers, exact receipt parity, measure time and disk cost before making speedup claims."
+}
