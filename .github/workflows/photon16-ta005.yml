@@ -1,0 +1,21 @@
+name: PHOTON-16 TA-005 temporal amortization policy
+on:
+  push:
+    paths:
+      - 'rust/src/temporal_amortization.rs'
+      - 'rust/src/bin/ta005_policy.rs'
+      - '.github/workflows/photon16-ta005.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --offline --manifest-path rust/Cargo.toml --bin ta005_policy -- --nocapture
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin ta005_policy
+      - run: |
+          rust/target/release/ta005_policy current yes yes 4 256 30 2352 3 2 100000 | grep -Fx 'ROUTE Fresh COST 7680 ESTIMATES_ONLY NO_EXECUTION AUTHORITY_HOLD'
+          rust/target/release/ta005_policy historical yes yes 0 256 30 2352 3 2 100000 | grep -Fx 'ROUTE Reuse COST 768 ESTIMATES_ONLY NO_EXECUTION AUTHORITY_HOLD'
+          rust/target/release/ta005_policy suffix yes yes 4 256 30 2352 3 2 100000 | grep -Fx 'ROUTE Renew COST 770 ESTIMATES_ONLY NO_EXECUTION AUTHORITY_HOLD'
