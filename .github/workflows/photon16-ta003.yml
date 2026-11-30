@@ -1,0 +1,17 @@
+name: PHOTON-16 TA-003 temporal renewal
+on:
+  push:
+    paths:
+      - 'rust/src/bin/ta003_renew.rs'
+      - 'rust/test-ta003-renew.cjs'
+      - '.github/workflows/photon16-ta003.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  renewal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin ta003_renew --bin ce003_compact --bin ce004_pinned --bin si003_epoch
+      - run: node rust/test-ta003-renew.cjs rust/target/release
