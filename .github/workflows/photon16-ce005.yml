@@ -1,0 +1,22 @@
+name: PHOTON-16 CE-005 adaptive economic admission
+on:
+  push:
+    paths:
+      - 'rust/src/economic_admission.rs'
+      - 'rust/src/bin/ce005_admission.rs'
+      - '.github/workflows/photon16-ce005.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --offline --manifest-path rust/Cargo.toml --bin ce005_admission
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin ce005_admission
+      - run: |
+          rust/target/release/ce005_admission historical accepted 35454 1024 256 1024 2000000 | grep -Fx 'ROUTE Pinned SCOPE Historical ESTIMATES_ONLY NO_EXECUTION AUTHORITY_HOLD'
+          rust/target/release/ce005_admission current accepted 35454 1024 256 1024 2000000 | grep -Fx 'ROUTE Indexed SCOPE Current ESTIMATES_ONLY NO_EXECUTION AUTHORITY_HOLD'
+          rust/target/release/ce005_admission current accepted 35454 1024 256 1024 0 | grep -Fx 'ROUTE Hold SCOPE Current ESTIMATES_ONLY NO_EXECUTION AUTHORITY_HOLD'
+          rust/target/release/ce005_admission current absent 0 1024 256 300000 0 | grep -Fx 'ROUTE Streaming SCOPE Current ESTIMATES_ONLY NO_EXECUTION AUTHORITY_HOLD'
