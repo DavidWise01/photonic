@@ -1,0 +1,20 @@
+name: PHOTON-16 CE-006 portable economic admission
+on:
+  push:
+    paths:
+      - 'rust/src/portable_economic_admission.rs'
+      - 'rust/test-ce006-parity.cjs'
+      - '.github/workflows/photon16-ce006.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup target add wasm32-unknown-unknown
+      - run: cargo test --offline --manifest-path rust/Cargo.toml --bin ce005_admission -- --nocapture
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin ce005_admission
+      - run: rustc --edition=2021 --crate-type=cdylib --target wasm32-unknown-unknown -O rust/src/portable_economic_admission.rs -o /tmp/ce006.wasm
+      - run: node rust/test-ce006-parity.cjs /tmp/ce006.wasm rust/target/release/ce005_admission
