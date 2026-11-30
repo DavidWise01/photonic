@@ -1,0 +1,17 @@
+name: PHOTON-16 CE-003 compact persistent index
+on:
+  push:
+    paths:
+      - 'rust/src/bin/ce003_compact.rs'
+      - 'rust/test-ce003-compact.cjs'
+      - '.github/workflows/photon16-ce003.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin ce003_compact --bin si003_epoch
+      - run: node rust/test-ce003-compact.cjs rust/target/release
