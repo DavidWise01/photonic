@@ -1,0 +1,16 @@
+name: PHOTON-16 CE-004Q historical lookup timing
+on:
+  push:
+    paths:
+      - 'rust/test-ce004q-timing.cjs'
+      - '.github/workflows/photon16-ce004q.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  timing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin ce003_compact --bin ce004_pinned --bin am001_lookup --bin am004_index
+      - run: node rust/test-ce004q-timing.cjs rust/target/release
