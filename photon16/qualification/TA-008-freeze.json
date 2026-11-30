@@ -1,0 +1,279 @@
+{
+  "schema": "photon16.phase-xv.freeze/1",
+  "watermark": ".dlw",
+  "phase": "TA-008",
+  "baseline_commit": "c2b7e4e252641491d84e98a02d47145d277e6b8b",
+  "status": "EXPERIMENTAL_PHASE_CLOSED_WITH_RESERVATIONS",
+  "authority": "HOLD",
+  "prior_freeze": {
+    "commit": "e255c9e0cf038f6588749b35ed1a41235517432b",
+    "path": "photon16/qualification/CE-008-freeze.json",
+    "git_blob": "6ff3850ec2872e3f385537fa0d14885b7fbe7b14",
+    "combined_count": 16020
+  },
+  "reported_assertions": 27586,
+  "policy_combinations": 480,
+  "combined_count": 28066,
+  "combined_phase_xiv_xv_count": 44086,
+  "hosted_receipts": [
+    {
+      "phase": "TA-001",
+      "run_id": 46495519726,
+      "head_sha": "ed4046c36d67e35cc1851d4c163dcec124c89de1",
+      "conclusion": "success",
+      "count": 19260,
+      "unit": "reported assertions"
+    },
+    {
+      "phase": "TA-003",
+      "run_id": 46498350761,
+      "head_sha": "f66c8ee840f428235ed85a6844d1aa3c1436703c",
+      "conclusion": "success",
+      "count": 616,
+      "unit": "reported assertions"
+    },
+    {
+      "phase": "TA-004Q",
+      "run_id": 46502307918,
+      "head_sha": "20797a5dafe05bb9c533a463853cf3bcec6fcaed",
+      "conclusion": "success",
+      "count": 952,
+      "unit": "reported assertions"
+    },
+    {
+      "phase": "TA-005",
+      "run_id": 46503763057,
+      "head_sha": "c32bccab81231499ff459441dd8d41645c9acc20",
+      "conclusion": "success",
+      "count": 480,
+      "unit": "policy combinations"
+    },
+    {
+      "phase": "TA-006",
+      "run_id": 46505308246,
+      "head_sha": "f745589ee47658803942821553f14f7b0c19cecf",
+      "conclusion": "success",
+      "count": 6150,
+      "unit": "reported assertions"
+    },
+    {
+      "phase": "TA-007",
+      "run_id": 46511340924,
+      "head_sha": "e64b8fafaf2bb49cc35bb008c1ec0443c9781fc1",
+      "conclusion": "success",
+      "count": 608,
+      "unit": "reported assertions"
+    }
+  ],
+  "derived_qualification": {
+    "phase": "TA-002",
+    "source_run": 46495519726,
+    "path": "photon16/qualification/TA-002-measurements.json",
+    "commit": "25cdff0ae2d4e79c1900aca6e2f3688c74632428",
+    "additional_assertions_counted": 0
+  },
+  "source_pins": [
+    {
+      "path": ".github/workflows/photon16-ta001.yml",
+      "git_blob": "b72a800ca5932e2978db2ea1b12ea7db41b5c1eb"
+    },
+    {
+      "path": ".github/workflows/photon16-ta003.yml",
+      "git_blob": "4a10bd135a5c596ff1d108e80e8077b70e771d2d"
+    },
+    {
+      "path": ".github/workflows/photon16-ta004.yml",
+      "git_blob": "acf5f6759fbc79e2b006ece7b04200b6b6074979"
+    },
+    {
+      "path": ".github/workflows/photon16-ta005.yml",
+      "git_blob": "3a08640c0dc9a1e1478fdc01a41c52ff136d17d1"
+    },
+    {
+      "path": ".github/workflows/photon16-ta006.yml",
+      "git_blob": "b89ec60eb2ecf4ebbf26d9b35957df849760e603"
+    },
+    {
+      "path": ".github/workflows/photon16-ta007.yml",
+      "git_blob": "79c93d4c31d63dfd604279e0c992dc827246cd45"
+    },
+    {
+      "path": "photon16/qualification/CE-008-freeze.json",
+      "git_blob": "6ff3850ec2872e3f385537fa0d14885b7fbe7b14"
+    },
+    {
+      "path": "photon16/qualification/TA-001-lab.html",
+      "git_blob": "5fd074d5fcaf93189722406a9628947d9b9dac03"
+    },
+    {
+      "path": "photon16/qualification/TA-002-lab.html",
+      "git_blob": "d0cbd36e3485ec4aacb19de0c2c708f2a3898a1f"
+    },
+    {
+      "path": "photon16/qualification/TA-002-measurements.json",
+      "git_blob": "04f9597c3466d290001a28b1c7d3c8fadf994b0a"
+    },
+    {
+      "path": "photon16/qualification/TA-003-lab.html",
+      "git_blob": "fb69ba58f8f785c6c065c68d9b12e5c388b7cea9"
+    },
+    {
+      "path": "photon16/qualification/TA-004-lab.html",
+      "git_blob": "f6a5c762481d5e69df1f7a4248f06d9a93f01561"
+    },
+    {
+      "path": "photon16/qualification/TA-005-lab.html",
+      "git_blob": "277b94593dc4f853732482c831ff969cbeb3cc9a"
+    },
+    {
+      "path": "photon16/qualification/TA-006-lab.html",
+      "git_blob": "3f052c574afdc72dcfca35ad1dd5a17557113092"
+    },
+    {
+      "path": "photon16/qualification/TA-007-lab.html",
+      "git_blob": "5c17e53328f7de9ea98689f65da18e6d088d2082"
+    },
+    {
+      "path": "rust/Cargo.toml",
+      "git_blob": "32892fa7f69b0d4f93f2492ea977267a73bd03e3"
+    },
+    {
+      "path": "rust/src/admission_history.rs",
+      "git_blob": "3ac6cbf4f15e947a44635a3604ce4d9936765da3"
+    },
+    {
+      "path": "rust/src/bin/am004_index.rs",
+      "git_blob": "89de74807be163fec801a64a5c93efc6774b5497"
+    },
+    {
+      "path": "rust/src/bin/ce003_compact.rs",
+      "git_blob": "c5278ab52e874d3893dcda8c33cf2f4842da6cb7"
+    },
+    {
+      "path": "rust/src/bin/ce004_pinned.rs",
+      "git_blob": "2b46eb1b33a186f377b0945da7e7074996b4c1e1"
+    },
+    {
+      "path": "rust/src/bin/si003_epoch.rs",
+      "git_blob": "bc5e15e5b36a5cf3e9ffdd4dd514c0abe6c35813"
+    },
+    {
+      "path": "rust/src/bin/ta003_renew.rs",
+      "git_blob": "81b5778a0c8fd09e1f6e8290c228c5708ec00dac"
+    },
+    {
+      "path": "rust/src/bin/ta004_suffix.rs",
+      "git_blob": "dc93dd1ccfb95786829789f550449837322a4f82"
+    },
+    {
+      "path": "rust/src/bin/ta005_policy.rs",
+      "git_blob": "09987842db9997ed5eaca03cc87220d165f24ba8"
+    },
+    {
+      "path": "rust/src/custody_lock.rs",
+      "git_blob": "aaf79ef0bd47eabbb194c634ea48295b65f81c20"
+    },
+    {
+      "path": "rust/src/lib.rs",
+      "git_blob": "2cb0918e6c8119077e79d5cc468896b22cfdfc62"
+    },
+    {
+      "path": "rust/src/multiepoch_request_journal.rs",
+      "git_blob": "7008e9b434f996aeff456ee8c24fdad86cdf7ba0"
+    },
+    {
+      "path": "rust/src/persistent_identity.rs",
+      "git_blob": "f28fb2fe4037d7b4ee6ad55753146aeaa5554cf2"
+    },
+    {
+      "path": "rust/src/portable_sha256.rs",
+      "git_blob": "040c2480df8bdb25ece56bd333da10a874dac2e8"
+    },
+    {
+      "path": "rust/src/portable_temporal_amortization.rs",
+      "git_blob": "670f9e854dfcc67629715f30a1a8af51a372d2bf"
+    },
+    {
+      "path": "rust/src/temporal_amortization.rs",
+      "git_blob": "89399d14b61e30999342230435e78261b532ffdd"
+    },
+    {
+      "path": "rust/test-ta001-amortization.cjs",
+      "git_blob": "3166fa370d040597c7ccfa7b7a5bd6ea08950983"
+    },
+    {
+      "path": "rust/test-ta003-renew.cjs",
+      "git_blob": "c728c2378ac0dcfad24399c56541410ad76a23dc"
+    },
+    {
+      "path": "rust/test-ta004-suffix.cjs",
+      "git_blob": "8347062fe936096ae0f9f1f48277fd534ef63b1f"
+    },
+    {
+      "path": "rust/test-ta006-parity.cjs",
+      "git_blob": "694e833b18459d9f15e70fa4ccdf1bc1d05717b6"
+    },
+    {
+      "path": "rust/test-ta007-integrated.cjs",
+      "git_blob": "db14279a0e98d18d3b22131cfb77f5295be5818e"
+    },
+    {
+      "path": "rust/verify-browser.cjs",
+      "git_blob": "9ee3a9d232e795871a6459d8fb7661ac1771ef55"
+    }
+  ],
+  "measurements": {
+    "trials": 15,
+    "paired_queries": 3840,
+    "horizon": 256,
+    "all_sustained_crossings": true,
+    "median_break_even": 96,
+    "range": [
+      90,
+      114
+    ],
+    "by_records": [
+      {
+        "records": 128,
+        "median_cross": 99,
+        "median_saved_ms": 457.691247
+      },
+      {
+        "records": 512,
+        "median_cross": 96,
+        "median_saved_ms": 1890.308922
+      },
+      {
+        "records": 1024,
+        "median_cross": 92,
+        "median_saved_ms": 4041.933688
+      }
+    ],
+    "incremental": {
+      "renewals": 32,
+      "records": 48,
+      "suffix_reads": 4,
+      "suffix_median_ms": 2.302181,
+      "full_median_ms": 106.1381155,
+      "scope": "unequal historical verification guarantees"
+    }
+  },
+  "deployment": {
+    "prior_success": 46505308229,
+    "latest_examined_failure": 46511341093,
+    "failed_step": "Blocking Chromium acceptance",
+    "assertion": "assert.ok(served.every(h=>h===wasmSha256))",
+    "deploy": "skipped",
+    "new_labs": "source committed; live unverified"
+  },
+  "reservations": [
+    "Counts mix assertions and policy combinations; TA-002 is derived from TA-001 and not double-counted; three TA-005 CLI checks excluded.",
+    "TA-001 includes local pin hashing and fresh cleanup; excludes independent pin acquisition, final compact cleanup and archive generation; uncontrolled cache; fifteen trials, no universal threshold.",
+    "TA-003 create-only protocol is not physical immutable storage, full replay, caller pin provenance unverified.",
+    "TA-004 clean checkpoint only, growing identity set, directory enumeration, unread prefix bytes unverified, no independent rollback protection.",
+    "TA-005/006 cost estimates and flags are caller-supplied; no enforced budget, no authenticated pin or observer execution; native and WASM share implementation.",
+    "TA-007 representative test-only dispatch; renewal returns checkpoint only, not subsequent projected queries; no production authority.",
+    "Canvas labs are illustrative; no physical time dilation or energy claim. Preserve Chromium blocking digest gate; intermittent failure unresolved."
+  ],
+  "next": "Phase XVI: independently anchored checkpoint continuity and renewal economics under authenticated custody."
+}
