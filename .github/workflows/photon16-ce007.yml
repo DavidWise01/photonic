@@ -1,0 +1,16 @@
+name: PHOTON-16 CE-007 integrated economic adversary
+on:
+  push:
+    paths:
+      - 'rust/test-ce007-integrated.cjs'
+      - '.github/workflows/photon16-ce007.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integrated:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin ce005_admission --bin ce004_pinned --bin ce003_compact --bin am001_lookup --bin am004_index --bin si003_epoch
+      - run: node rust/test-ce007-integrated.cjs rust/target/release
