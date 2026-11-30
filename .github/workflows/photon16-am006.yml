@@ -1,0 +1,19 @@
+name: PHOTON-16 AM-006 full envelope WASM
+on:
+  push:
+    paths:
+      - 'rust/src/portable_request_envelope.rs'
+      - 'rust/test-am006-envelope.cjs'
+      - '.github/workflows/photon16-am006.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup target add wasm32-unknown-unknown
+      - run: cargo build --offline --manifest-path rust/Cargo.toml --bin si003_epoch
+      - run: rustc --edition=2021 --crate-type=cdylib --target wasm32-unknown-unknown -O rust/src/portable_request_envelope.rs -o /tmp/am006.wasm
+      - run: node rust/test-am006-envelope.cjs /tmp/am006.wasm rust/target/debug/si003_epoch
