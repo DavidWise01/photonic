@@ -1,0 +1,23 @@
+name: PHOTON-16 TA-001 temporal amortization
+on:
+  push:
+    paths:
+      - 'rust/test-ta001-amortization.cjs'
+      - '.github/workflows/photon16-ta001.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  amortization:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ceee90afaab805b043f9f736214e53cfca264886
+          path: frozen
+      - uses: actions/checkout@v4
+        with:
+          path: harness
+      - run: cargo build --release --offline --manifest-path frozen/rust/Cargo.toml --bin ce003_compact --bin ce004_pinned --bin am004_index
+      - run: node harness/rust/test-ta001-amortization.cjs frozen/rust/target/release
