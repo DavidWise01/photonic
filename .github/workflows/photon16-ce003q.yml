@@ -1,0 +1,16 @@
+name: PHOTON-16 CE-003Q compact footprint
+on:
+  push:
+    paths:
+      - 'rust/test-ce003q-footprint.cjs'
+      - '.github/workflows/photon16-ce003q.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  footprint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin am004_index --bin ce003_compact
+      - run: node rust/test-ce003q-footprint.cjs rust/target/release
