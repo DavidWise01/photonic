@@ -1,0 +1,11 @@
+'use strict';
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto'),{spawnSync}=require('node:child_process');
+const base=fs.mkdtempSync(path.join(os.tmpdir(),'st001-')),bin=path.resolve(process.argv[2]),file=path.join(base,'batch');let checks=0,cases=0;
+const eq=(a,b)=>{assert.equal(a,b);checks++},hash=s=>crypto.createHash('sha256').update(s).digest('hex'),pin=s=>hash('PHOTON16-ST001-BATCH\0'+s),zero='0'.repeat(64);
+try{for(let t=0;t<8;t++){let prev=zero,seq=0;const v=['unavailable','invalid',hash('A'+t),hash('B'+t),hash('C'+t)];for(const x of v)for(const y of v)for(const z of v){let ws=[x,y,z],nonce=hash(t+':'+seq),fields=['PHOTON16-ST001-V1',prev,String(seq+1),nonce,...ws,''],s=fields.join('\n'),p=pin(s);fs.writeFileSync(file,s);let run=(pr=prev,n=nonce,old=seq,c=p)=>spawnSync(bin,[file,pr,n,String(old),c],{encoding:'utf8'});let u=0,i=0,m=0;ws.forEach((w,j)=>{if(w==='unavailable')u|=1<<j;else if(w==='invalid')i|=1<<j;else m|=1<<j});let c=Number(new Set(ws.filter(w=>w.length===64)).size>1),all=Number(m===7&&!c);
+let r=run();eq(r.status,0);eq(r.stdout,'BATCH_MATCH '+(seq+1)+' '+p+' UNAVAILABLE '+u+' INVALID '+i+' MATCHED '+m+' CONFLICT '+c+' UNANIMOUS '+all+' W1 '+x+' W2 '+y+' W3 '+z+' PREDECESSOR_EXISTENCE_UNVERIFIED AUTHORITY_HOLD\n');eq(run(hash('wrong')).status,1);eq(run(prev,hash('wrong')).status,1);eq(run(prev,nonce,seq+1).status,1);eq(run(prev,nonce,seq,hash('wrong')).status,1);
+let f=[...fields];f[4]='malformed';let q=f.join('\n');fs.writeFileSync(file,q);eq(run(prev,nonce,seq,pin(q)).status,1);
+f=[...fields];f[2]='0'+f[2];q=f.join('\n');fs.writeFileSync(file,q);eq(run(prev,nonce,seq,pin(q)).status,1);
+f=[...fields];f[4]=x==='unavailable'?v[2]:'unavailable';q=f.join('\n');fs.writeFileSync(file,q);eq(run().status,1);eq(run(prev,nonce,seq,pin(q)).status,0);
+prev=p;seq++;cases++;
+}}console.log(JSON.stringify({checks,cases,histories:8,scope:'canonical batch commitment and positional classification; caller supplied predecessor, challenge and pin; repinning can pass; no actual predecessor existence, persistent commit, authentication or independent custody',authority:'HOLD'}));}finally{fs.rmSync(base,{recursive:true,force:true})}
