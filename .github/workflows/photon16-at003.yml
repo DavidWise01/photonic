@@ -1,0 +1,17 @@
+name: PHOTON-16 AT-003 local highwater
+on:
+  push:
+    paths:
+      - 'rust/src/bin/at003_highwater.rs'
+      - 'rust/test-at003-highwater.cjs'
+      - '.github/workflows/photon16-at003.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  highwater:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin at003_highwater
+      - run: node rust/test-at003-highwater.cjs rust/target/release/at003_highwater
