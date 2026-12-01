@@ -1,0 +1,17 @@
+name: PHOTON-16 EC-002 issuer provenance
+on:
+  push:
+    paths:
+      - 'rust/src/bin/ec002_issuer.rs'
+      - 'rust/test-ec002-issuer.cjs'
+      - '.github/workflows/photon16-ec002.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  issuer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin ec002_issuer --bin ec001_receipt
+      - run: node rust/test-ec002-issuer.cjs rust/target/release
