@@ -1,0 +1,238 @@
+{
+  "schema": "photon16.phase-xvi.freeze/1",
+  "watermark": ".dlw",
+  "phase": "AT-008",
+  "baseline_commit": "e1f57d48fd8a4de96ffd99b6d90fc42de5b43a68",
+  "status": "EXPERIMENTAL_PHASE_CLOSED_WITH_RESERVATIONS",
+  "authority": "HOLD",
+  "prior_freeze": {
+    "commit": "eeeb4e5d226447a276f6efd4c29811778758af6f",
+    "path": "photon16/qualification/TA-008-freeze.json",
+    "git_blob": "c2fa12027845f8f9a40751918c3e87c529ea951e",
+    "combined_count": 28066
+  },
+  "reported_assertions": 14572,
+  "policy_combinations": 2560,
+  "combined_count": 17132,
+  "combined_phase_xiv_xvi_count": 61218,
+  "hosted_receipts": [
+    {
+      "phase": "AT-001",
+      "run_id": 46539430952,
+      "head_sha": "d769da067a2b7a4c81302a0089fca559bdb6262f",
+      "conclusion": "success",
+      "count": 640,
+      "unit": "reported assertions"
+    },
+    {
+      "phase": "AT-002",
+      "run_id": 46540309842,
+      "head_sha": "59c7032ce180834e71592415d0faea2266207276",
+      "conclusion": "success",
+      "count": 752,
+      "unit": "reported assertions"
+    },
+    {
+      "phase": "AT-003",
+      "run_id": 46541524669,
+      "head_sha": "e38958ab4b3030ff0abbedc0e1e8207bac96a857",
+      "conclusion": "success",
+      "count": 200,
+      "unit": "reported assertions"
+    },
+    {
+      "phase": "AT-004",
+      "run_id": 46542725621,
+      "head_sha": "43ea85e2d2f9871a76dc9d4af8d172642af42a38",
+      "conclusion": "success",
+      "count": 320,
+      "unit": "reported assertions"
+    },
+    {
+      "phase": "AT-005",
+      "run_id": 46544579706,
+      "head_sha": "27baebb33f1c45b4264db539393f88de5d778d62",
+      "conclusion": "success",
+      "count": 2560,
+      "unit": "policy combinations"
+    },
+    {
+      "phase": "AT-006",
+      "run_id": 46547583832,
+      "head_sha": "6366bd85587ee7c4b745bd071a541e4e576daad5",
+      "conclusion": "success",
+      "count": 12300,
+      "unit": "reported assertions"
+    },
+    {
+      "phase": "AT-007",
+      "run_id": 46549032402,
+      "head_sha": "e1f57d48fd8a4de96ffd99b6d90fc42de5b43a68",
+      "conclusion": "success",
+      "count": 360,
+      "unit": "reported assertions"
+    }
+  ],
+  "source_pins": [
+    {
+      "path": ".github/workflows/photon16-at001.yml",
+      "git_blob": "ac7b949a233370eb481209c34a420627676bbf05"
+    },
+    {
+      "path": ".github/workflows/photon16-at002.yml",
+      "git_blob": "3f62f8f9ac6686a6fdac5c52486688fb94928fb1"
+    },
+    {
+      "path": ".github/workflows/photon16-at003.yml",
+      "git_blob": "01177422f636d177120e64d2ddf8d38cb3fd4a72"
+    },
+    {
+      "path": ".github/workflows/photon16-at004.yml",
+      "git_blob": "065393c9e47a74d94996fe2cd48651cb98fd70ca"
+    },
+    {
+      "path": ".github/workflows/photon16-at005.yml",
+      "git_blob": "464ca6ce745f8f8c042ca94bd6e8f721ded80912"
+    },
+    {
+      "path": ".github/workflows/photon16-at006.yml",
+      "git_blob": "2bda2eeee0dd221027b990d8e71d1e3ccc7be6b6"
+    },
+    {
+      "path": ".github/workflows/photon16-at007.yml",
+      "git_blob": "3f316a58c5845f56afc25b8a7cc17c977fa5bad0"
+    },
+    {
+      "path": "photon16/qualification/TA-008-freeze.html",
+      "git_blob": "5cb2cb8dc7652e57ec97e8ea961d857c5363c8df"
+    },
+    {
+      "path": "photon16/qualification/TA-008-freeze.json",
+      "git_blob": "c2fa12027845f8f9a40751918c3e87c529ea951e"
+    },
+    {
+      "path": "rust/Cargo.toml",
+      "git_blob": "32892fa7f69b0d4f93f2492ea977267a73bd03e3"
+    },
+    {
+      "path": "rust/src/admission_history.rs",
+      "git_blob": "3ac6cbf4f15e947a44635a3604ce4d9936765da3"
+    },
+    {
+      "path": "rust/src/anchored_economics.rs",
+      "git_blob": "2d4d40c41588daa1b9b2471e48699e48864a807e"
+    },
+    {
+      "path": "rust/src/bin/at001_anchor.rs",
+      "git_blob": "0409d879e296a7f87fd02a0bfed38187dd479fd1"
+    },
+    {
+      "path": "rust/src/bin/at002_successor.rs",
+      "git_blob": "8f6bbd08f676bc99801e83a9bb2aa8d7925082e2"
+    },
+    {
+      "path": "rust/src/bin/at003_highwater.rs",
+      "git_blob": "6b893516827137b9fed47d486f64bb3c19e4dfe3"
+    },
+    {
+      "path": "rust/src/bin/at004_witness.rs",
+      "git_blob": "6004a88fd87a683d44386d35c4ed8c418423c41b"
+    },
+    {
+      "path": "rust/src/bin/at006_policy.rs",
+      "git_blob": "1e556594a66c4d3b3a3d6b10c0a0fee7a4e5f950"
+    },
+    {
+      "path": "rust/src/bin/si003_epoch.rs",
+      "git_blob": "bc5e15e5b36a5cf3e9ffdd4dd514c0abe6c35813"
+    },
+    {
+      "path": "rust/src/bin/ta004_suffix.rs",
+      "git_blob": "dc93dd1ccfb95786829789f550449837322a4f82"
+    },
+    {
+      "path": "rust/src/custody_lock.rs",
+      "git_blob": "aaf79ef0bd47eabbb194c634ea48295b65f81c20"
+    },
+    {
+      "path": "rust/src/lib.rs",
+      "git_blob": "2cb0918e6c8119077e79d5cc468896b22cfdfc62"
+    },
+    {
+      "path": "rust/src/multiepoch_request_journal.rs",
+      "git_blob": "7008e9b434f996aeff456ee8c24fdad86cdf7ba0"
+    },
+    {
+      "path": "rust/src/persistent_identity.rs",
+      "git_blob": "f28fb2fe4037d7b4ee6ad55753146aeaa5554cf2"
+    },
+    {
+      "path": "rust/src/portable_anchored_economics.rs",
+      "git_blob": "010301ecf415296b3eff981ecfa7f3b64640f178"
+    },
+    {
+      "path": "rust/src/portable_sha256.rs",
+      "git_blob": "040c2480df8bdb25ece56bd333da10a874dac2e8"
+    },
+    {
+      "path": "rust/test-at001-anchor.cjs",
+      "git_blob": "904ca23319b532a3dcbc5b0c6ee0075c7c818b7f"
+    },
+    {
+      "path": "rust/test-at002-successor.cjs",
+      "git_blob": "8f5a6018f244e831b178022f277a61242cabf701"
+    },
+    {
+      "path": "rust/test-at003-highwater.cjs",
+      "git_blob": "e07e35e6f2eb977ef4b4a2ca80b427aafedbf09b"
+    },
+    {
+      "path": "rust/test-at004-witness.cjs",
+      "git_blob": "852c6fc3720d73b11f14957641611059a10af7c1"
+    },
+    {
+      "path": "rust/test-at006-parity.cjs",
+      "git_blob": "05506ef71699a9ee07e45fa86d04d098833c1a9c"
+    },
+    {
+      "path": "rust/test-at007-repinning.cjs",
+      "git_blob": "f35f04d95b8858069a47f243317ce3d360734342"
+    },
+    {
+      "path": "rust/verify-browser.cjs",
+      "git_blob": "9ee3a9d232e795871a6459d8fb7661ac1771ef55"
+    }
+  ],
+  "observations": {
+    "anchor_envelopes": 32,
+    "successor_pairs": 32,
+    "local_advancements": 32,
+    "witness_commitments": 32,
+    "portable_vectors": 3075,
+    "portable_route_counts": [
+      3024,
+      45,
+      3,
+      3
+    ],
+    "integrated_attempts": 48,
+    "independent_custody_domains_qualified": 0
+  },
+  "deployment": {
+    "prior_success": 46547583833,
+    "latest_examined_run": 46549032478,
+    "status_at_observation": "in_progress",
+    "new_dashboard": "unverified"
+  },
+  "reservations": [
+    "Counts mix assertions and policy combinations; AT-005 repeated in AT-006 not counted twice; three explicit AT-005 boundary assertions excluded.",
+    "AT-001 canonical envelope binds caller-provided archive and predecessor; independent pin provenance unverified.",
+    "AT-002 pairwise envelope continuity does not establish actual archive extension.",
+    "AT-003 cooperative local lock and atomic rename; whole-state rollback can succeed; power-loss recovery unqualified.",
+    "AT-004 three distinct Ed25519 keys generated under one test process; no independent custody, key revocation, or hostile filesystem TOCTOU protection.",
+    "AT-005/006 advisory cost policy consumes caller flags, no resource enforcement or signature execution; native and WASM share implementation.",
+    "AT-007 external reference simulated in test memory; replacing reference permits self-consistent fork; fixed historical pair cannot detect latest high-water rollback.",
+    "No production authority, physical time dilation or energy claim. Main WASM blocking acceptance gate retained."
+  ],
+  "next": "Phase XVII: external high-water receipt acquisition, provenance and freshness qualification, fail-closed reconciliation; independent custody remains HOLD."
+}
