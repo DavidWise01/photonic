@@ -1,0 +1,2 @@
+#[path="../portable_continuity.rs"]mod portable_continuity;
+fn main(){let a:Vec<_>=std::env::args().skip(1).collect();if a.len()!=16{std::process::exit(1)}let mut n=[0u64;16];for(i,s)in a.iter().enumerate(){match s.parse::<u64>(){Ok(v) if v.to_string()==*s=>n[i]=v,_=>std::process::exit(1)}}println!("{}",portable_continuity::sc_gate(n[0],n[1],n[2],n[3],n[4],n[5],n[6],n[7],n[8],n[9],n[10],n[11],n[12],n[13],n[14],n[15]));}
