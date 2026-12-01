@@ -1,0 +1,19 @@
+name: PHOTON-16 MH-005 concurrent highwater enforcement
+on:
+  push:
+    paths:
+      - 'rust/test-mh005-concurrent.cjs'
+      - '.github/workflows/photon16-mh005.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contention:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check rust/test-mh005-concurrent.cjs
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin st002_prepare --bin sa001_inventory --bin sa002_reservation --bin sc001_checkpoint --bin sc002_history --bin sc003_successor --bin mh002_commit --bin mh003_inspect
+      - run: node rust/mh004-package.cjs build rust/target/release /tmp/photon16-mh005
+      - run: node rust/mh004-package.cjs verify /tmp/photon16-mh005 "$(sha256sum /tmp/photon16-mh005/manifest.json | cut -d' ' -f1)"
+      - run: node rust/test-mh005-concurrent.cjs /tmp/photon16-mh005
