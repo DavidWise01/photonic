@@ -31,7 +31,7 @@ pub fn scan(root:&Path)->io::Result<Inventory>{
  if previous!=state{return Err(bad())}
  let pending=root.join("intent.pending");let mut staged=0;let mut pending_pin="-".to_string();
  match fs::symlink_metadata(&pending){Ok(_)=>{let s=read(&pending,1280)?;let (_,nonce,_)=parse_intent(&s,&state)?;if expected.contains(&format!("used-{nonce}")){return Err(bad())}staged=s.len() as u64;pending_pin=hash("PHOTON16-ST002-INTENT",&s);expected.insert("intent.pending".to_string());},Err(e) if e.kind()==io::ErrorKind::NotFound=>{},Err(e)=>return Err(e)}
- let mut seen=0usize;for entry in fs::read_dir(root)?{let e=entry?;seen+=1;if seen>expected.len(){return Err(bad())}let name=e.file_name().into_string().map_err(|_|bad())?;if !expected.remove(&name){return Err(bad())}}
+ let limit=expected.len();let mut seen=0usize;for entry in fs::read_dir(root)?{let e=entry?;seen+=1;if seen>limit{return Err(bad())}let name=e.file_name().into_string().map_err(|_|bad())?;if !expected.remove(&name){return Err(bad())}}
  if !expected.is_empty(){return Err(bad())}
  let state_pin=hash("PHOTON16-ST002-STATE",&state);let inventory_pin=hash("PHOTON16-SA001-INVENTORY",&format!("{state_pin}\n{n}\n{retained}\n{staged}\n{pending_pin}\n{commitments}"));
  Ok(Inventory{retained,staged,records:n,state_pin,inventory_pin})
