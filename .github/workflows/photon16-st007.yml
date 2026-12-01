@@ -1,0 +1,17 @@
+name: PHOTON-16 ST-007 integrated transaction adversary
+on:
+  push:
+    paths:
+      - 'rust/test-st007-integrated.cjs'
+      - '.github/workflows/photon16-st007.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transaction:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check rust/test-st007-integrated.cjs
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin st001_batch --bin st002_prepare --bin st003_commit --bin st004_inspect --bin st005_retention
+      - run: node rust/test-st007-integrated.cjs rust/target/release
