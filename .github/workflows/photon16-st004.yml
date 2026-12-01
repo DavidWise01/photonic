@@ -1,0 +1,18 @@
+name: PHOTON-16 ST-004 interruption classification
+on:
+  push:
+    paths:
+      - 'rust/src/bin/st004_inspect.rs'
+      - 'rust/test-st004-inspect.cjs'
+      - '.github/workflows/photon16-st004.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check rust/test-st004-inspect.cjs
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin st004_inspect
+      - run: node rust/test-st004-inspect.cjs rust/target/release/st004_inspect
