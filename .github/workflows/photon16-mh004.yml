@@ -1,0 +1,25 @@
+name: PHOTON-16 MH-004 exclusive admission packaging
+on:
+  push:
+    paths:
+      - 'rust/mh004-package.cjs'
+      - 'rust/test-mh004-package.cjs'
+      - '.github/workflows/photon16-mh004.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check rust/mh004-package.cjs && node --check rust/test-mh004-package.cjs
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin st002_prepare --bin sa001_inventory --bin sa002_reservation --bin sc001_checkpoint --bin sc002_history --bin sc003_successor --bin mh002_commit --bin mh003_inspect --bin st003_commit --bin sa003_commit --bin sc004_commit --bin sc005_highwater --bin mh001_commit
+      - run: node rust/test-mh004-package.cjs rust/target/release
+      - run: node rust/mh004-package.cjs build rust/target/release /tmp/photon16-mh004
+      - run: node rust/mh004-package.cjs verify /tmp/photon16-mh004 "$(sha256sum /tmp/photon16-mh004/manifest.json | cut -d' ' -f1)"
+      - run: tar -C /tmp -czf /tmp/photon16-mh004.tar.gz photon16-mh004
+      - uses: actions/upload-artifact@v4
+        with:
+          name: photon16-mh004-linux
+          path: /tmp/photon16-mh004.tar.gz
