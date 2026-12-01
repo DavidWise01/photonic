@@ -1,0 +1,230 @@
+{
+  "schema": "photon16.phase-xx.freeze/1",
+  "watermark": ".dlw",
+  "phase": "SC-008",
+  "baseline_commit": "ab322de0ce664c562d6e124d5dfb7fc8f49a0b6a",
+  "status": "EXPERIMENTAL_PHASE_CLOSED_WITH_RESERVATIONS",
+  "authority": "HOLD",
+  "prior_freeze": {
+    "commit": "ed1219ee739ed62711c3d0d8e9b1b8834d1ec3fc",
+    "git_blob": "89e7f8e9f0f7554e75c49f69a58cdfc4211a1cbb"
+  },
+  "reported_assertions": 8048,
+  "combined_phase_xiv_xx_count": 96807,
+  "hosted_receipts": [
+    {
+      "phase": "SC-001",
+      "run": 46702171056,
+      "head_sha": "fa770e3147542791a2d78196e4ebc15cd6169aba",
+      "conclusion": "success",
+      "assertions": 728
+    },
+    {
+      "phase": "SC-002",
+      "run": 46703877672,
+      "head_sha": "48773ecd4f0a14f41114d91958731041796128a5",
+      "conclusion": "success",
+      "assertions": 1184
+    },
+    {
+      "phase": "SC-003",
+      "run": 46709345027,
+      "head_sha": "cb516384863e20ee9e5f8c0eb39eb0e5334fcf96",
+      "conclusion": "success",
+      "assertions": 888
+    },
+    {
+      "phase": "SC-004",
+      "run": 46713664523,
+      "head_sha": "19b3c78aed25d1eabc6be648db5c26e5a9f3e628",
+      "conclusion": "success",
+      "assertions": 688
+    },
+    {
+      "phase": "SC-005",
+      "run": 46719226508,
+      "head_sha": "7f4652d5f0ae54f48c89d2e74c318327dd47519f",
+      "conclusion": "success",
+      "assertions": 904
+    },
+    {
+      "phase": "SC-006",
+      "run": 46720227760,
+      "head_sha": "46e565c3022f6bc97070dc2e4c4fd75e2a85ec41",
+      "conclusion": "success",
+      "assertions": 3264
+    },
+    {
+      "phase": "SC-007",
+      "run": 46722701147,
+      "head_sha": "ab322de0ce664c562d6e124d5dfb7fc8f49a0b6a",
+      "conclusion": "success",
+      "assertions": 392
+    }
+  ],
+  "source_pins": [
+    {
+      "path": ".github/workflows/photon16-sc001.yml",
+      "git_blob": "5c742dc7c933fc2f096cb31fb46d74e17e55eef9"
+    },
+    {
+      "path": ".github/workflows/photon16-sc002.yml",
+      "git_blob": "89ff050520e8f20952b5430decd3bb46e51527b1"
+    },
+    {
+      "path": ".github/workflows/photon16-sc003.yml",
+      "git_blob": "db9660017567cc02f0cfc1c6cda5e9dc532c8eef"
+    },
+    {
+      "path": ".github/workflows/photon16-sc004.yml",
+      "git_blob": "7d5927ca833101391006b0d6f9a8cb0678573415"
+    },
+    {
+      "path": ".github/workflows/photon16-sc005.yml",
+      "git_blob": "5f0d2b045486ca4f1f0b2a2482cde29f551b9de3"
+    },
+    {
+      "path": ".github/workflows/photon16-sc006.yml",
+      "git_blob": "e863b00c1de1afd8cfc9ad1f239622d7038be3ef"
+    },
+    {
+      "path": ".github/workflows/photon16-sc007.yml",
+      "git_blob": "1341080afda02cfb54d59858f3c9535a72d1e8eb"
+    },
+    {
+      "path": "photon16/qualification/SA-008-freeze.html",
+      "git_blob": "cf0ad47590d1061c18c963ecac20fb9efe388696"
+    },
+    {
+      "path": "photon16/qualification/SA-008-freeze.json",
+      "git_blob": "89e7f8e9f0f7554e75c49f69a58cdfc4211a1cbb"
+    },
+    {
+      "path": "rust/Cargo.toml",
+      "git_blob": "32892fa7f69b0d4f93f2492ea977267a73bd03e3"
+    },
+    {
+      "path": "rust/src/bin/sa001_inventory.rs",
+      "git_blob": "d63b92de3c02823b9786c662f1bf11c17b30669c"
+    },
+    {
+      "path": "rust/src/bin/sa002_reservation.rs",
+      "git_blob": "c8cd4613a41e7b4f9469f634417b4d9e16353230"
+    },
+    {
+      "path": "rust/src/bin/sa003_commit.rs",
+      "git_blob": "bf132efb4b081da27f4ba46008616f542e8ab110"
+    },
+    {
+      "path": "rust/src/bin/sa006_reconcile.rs",
+      "git_blob": "af6b346bd0eb74892c398cf3c8d8a76ab6f4b01b"
+    },
+    {
+      "path": "rust/src/bin/sc001_checkpoint.rs",
+      "git_blob": "03ae5c0629148724a36a2bdb15508d1991ad60a3"
+    },
+    {
+      "path": "rust/src/bin/sc002_history.rs",
+      "git_blob": "aca49da96e91ae6e1e3bfd0a2114e94a1bd81edb"
+    },
+    {
+      "path": "rust/src/bin/sc003_successor.rs",
+      "git_blob": "7c02f409205c13e9e474df6a0641e59b37b0a517"
+    },
+    {
+      "path": "rust/src/bin/sc004_commit.rs",
+      "git_blob": "1f4cf07cf9caa7f9d3932584ed00e921ca1840c0"
+    },
+    {
+      "path": "rust/src/bin/sc005_highwater.rs",
+      "git_blob": "88250345470b265ec2ea8ee971679e883d5755b0"
+    },
+    {
+      "path": "rust/src/bin/sc006_gate.rs",
+      "git_blob": "2967bc5a8290baccd9f2c48a254915f039ced5de"
+    },
+    {
+      "path": "rust/src/bin/st002_prepare.rs",
+      "git_blob": "9e32fa4491e59b0edac0e7ba88b07f259af093fd"
+    },
+    {
+      "path": "rust/src/custody_lock.rs",
+      "git_blob": "aaf79ef0bd47eabbb194c634ea48295b65f81c20"
+    },
+    {
+      "path": "rust/src/derived_transaction_inventory.rs",
+      "git_blob": "54c7f752e78736c534245920294713d0b3e2acee"
+    },
+    {
+      "path": "rust/src/lib.rs",
+      "git_blob": "2cb0918e6c8119077e79d5cc468896b22cfdfc62"
+    },
+    {
+      "path": "rust/src/portable_continuity.rs",
+      "git_blob": "eea682a01dbee82b8be5f370fdb34e7b4bf835cf"
+    },
+    {
+      "path": "rust/src/portable_sha256.rs",
+      "git_blob": "040c2480df8bdb25ece56bd333da10a874dac2e8"
+    },
+    {
+      "path": "rust/src/transaction_retention.rs",
+      "git_blob": "2bfdb5ec20a06a7761ca590c9c4b9ca5b16aadec"
+    },
+    {
+      "path": "rust/test-sc001-checkpoint.cjs",
+      "git_blob": "ed5588f6c85f73ef917079acff44a76b05873c5e"
+    },
+    {
+      "path": "rust/test-sc002-history.cjs",
+      "git_blob": "f620ad3daad54c5e32afbbdb7b077a0b692cbde1"
+    },
+    {
+      "path": "rust/test-sc003-successor.cjs",
+      "git_blob": "2523ec435cbec2fec71211347e306f7145110df5"
+    },
+    {
+      "path": "rust/test-sc004-commit.cjs",
+      "git_blob": "d04c295ce23880496be106322eb71155c498cab9"
+    },
+    {
+      "path": "rust/test-sc005-highwater.cjs",
+      "git_blob": "3f8def2ab3cf027701a0b3d24c9d91c8838e6f2b"
+    },
+    {
+      "path": "rust/test-sc006-parity.cjs",
+      "git_blob": "0222c24bcfb176c374b99e6f35e5877ee742e840"
+    },
+    {
+      "path": "rust/test-sc007-rollback.cjs",
+      "git_blob": "1518b1d36e29b25937f8725ea875c77b0ceeaf86"
+    }
+  ],
+  "observations": {
+    "checkpoint_cases": 40,
+    "historical_comparisons": 120,
+    "successor_pairs": 200,
+    "anchored_commits": 32,
+    "highwater_advancements": 32,
+    "portable_vectors": 1088,
+    "portable_candidates": 15,
+    "portable_denials": 1073,
+    "rollback_cases": 40
+  },
+  "reservations": [
+    "Fixed checkpoint detects mismatched retained prefix; supplied predecessor and independent custody remain unverified.",
+    "Full current clean inventory replay plus historical prefix replay; no hostile filesystem qualification.",
+    "Strict successor permits nonadjacent linked checkpoints; coordinated repinning can pass.",
+    "SC-004 anchored commit does not consult SC-005 highwater; legacy binaries remain callable.",
+    "SC-005 local highwater restoration revives advancement; separate directory is not independent custody.",
+    "SC-006 advisory gate shares native/WASM implementation; BigInt arithmetic oracle; no evidence authentication.",
+    "SC-007 isolated restoration confirms fixed later pin detects competing history, while coordinated restoration revives local advancement and reservation.",
+    "No physical quota, power-loss recovery, independent custody or repository-wide exclusivity. Counts are reported assertions and inherited mixed checks/cases, not independent proofs."
+  ],
+  "deployment": {
+    "prior_main_run": 46722701162,
+    "conclusion": "success",
+    "new_dashboard": "unverified"
+  },
+  "next": "Phase XXI mandatory highwater admission"
+}
