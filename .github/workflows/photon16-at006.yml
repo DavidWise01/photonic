@@ -1,0 +1,21 @@
+name: PHOTON-16 AT-006 anchored economic parity
+on:
+  push:
+    paths:
+      - 'rust/src/portable_anchored_economics.rs'
+      - 'rust/src/bin/at006_policy.rs'
+      - 'rust/test-at006-parity.cjs'
+      - '.github/workflows/photon16-at006.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup target add wasm32-unknown-unknown
+      - run: rustc --edition=2021 --test rust/src/anchored_economics.rs -o /tmp/at005 && /tmp/at005 --nocapture
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin at006_policy
+      - run: rustc --edition=2021 --crate-type=cdylib --target wasm32-unknown-unknown -O rust/src/portable_anchored_economics.rs -o /tmp/at006.wasm
+      - run: node rust/test-at006-parity.cjs /tmp/at006.wasm rust/target/release/at006_policy
