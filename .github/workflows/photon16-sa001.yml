@@ -1,0 +1,19 @@
+name: PHOTON-16 SA-001 derived inventory
+on:
+  push:
+    paths:
+      - 'rust/src/derived_transaction_inventory.rs'
+      - 'rust/src/bin/sa001_inventory.rs'
+      - 'rust/test-sa001-inventory.cjs'
+      - '.github/workflows/photon16-sa001.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check rust/test-sa001-inventory.cjs
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin st002_prepare --bin st003_commit --bin sa001_inventory
+      - run: node rust/test-sa001-inventory.cjs rust/target/release
