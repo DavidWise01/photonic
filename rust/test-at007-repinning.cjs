@@ -1,0 +1,22 @@
+'use strict';
+// AT-007 coordinated repinning: fixed external reference versus replaceable local evidence. .dlw
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto'),{spawnSync}=require('node:child_process');
+const base=fs.mkdtempSync(path.join(os.tmpdir(),'at007-')),bins=path.resolve(process.argv[2]),roles=['archive','runtime','custody'];
+let checks=0,attempts=0;const eq=(a,b)=>{assert.equal(a,b);checks++},hash=b=>crypto.createHash('sha256').update(b).digest('hex'),pin=b=>crypto.createHash('sha256').update('PHOTON16-AT001-ANCHOR\0').update(b).digest('hex'),run=(b,...args)=>spawnSync(path.join(bins,b),args.map(String),{encoding:'utf8'});
+function makeLineage(t,branch){const root=path.join(base,'a'+t+'-'+branch),state=path.join(base,'s'+t+'-'+branch),wd=path.join(base,'w'+t+'-'+branch);fs.mkdirSync(path.join(root,'requests'),{recursive:true});fs.mkdirSync(state);fs.mkdirSync(wd);let env=[],cp=[],pins=[],prev='0'.repeat(64),archive='archive-'+t;
+for(let e=1;e<=2;e++){let id='r'+branch+'-'+e;eq(run('si003_epoch',root,'A',id,0,256,e).status,0);for(const k of ['C','O','R'])eq(run('si003_epoch',root,k,id).status,0);let c=path.join(base,'cp'+t+'-'+branch+'-'+e),p=path.join(base,'env'+t+'-'+branch+'-'+e);eq(run('ta004_suffix',root,'seal',c).status,0);eq(run('at001_anchor','issue',archive,prev,c,p).status,0);cp.push(c);env.push(p);prev=pin(fs.readFileSync(p));pins.push(prev);}
+let roster='';const keys=roles.map(()=>crypto.generateKeyPairSync('ed25519'));roles.forEach((r,i)=>{let b=keys[i].publicKey.export({type:'spki',format:'der'});fs.writeFileSync(path.join(wd,r+'.der'),b);roster+=r+' '+hash(b)+'\n'});fs.writeFileSync(path.join(wd,'roster'),roster);let rp=hash(roster),msg=path.join(wd,'message'),m=Buffer.from('PHOTON16-AT004-V1\n'+rp+'\n'+pins[1]+'\n');fs.writeFileSync(msg,m);roles.forEach((r,i)=>fs.writeFileSync(path.join(wd,r+'.sig'),crypto.sign(null,m,keys[i].privateKey)));
+return {root,state,wd,archive,env,cp,pins,rp,msg,initial:'AT003-V1\n'+archive+'\n4\n'+pins[0]+'\n',final:'AT003-V1\n'+archive+'\n8\n'+pins[1]+'\n'};}
+function verify(x,ref){attempts++;let a=run('at001_anchor','verify',x.archive,ref.previous,x.cp[1],x.env[1],ref.next).status===0;let p=run('at002_successor',x.env[0],ref.previous,x.env[1],ref.next).status===0;let w=run('at004_witness',x.wd,ref.roster,ref.next,x.msg).status===0;let h=fs.readFileSync(path.join(x.state,'highwater'),'utf8')==='AT003-V1\n'+x.archive+'\n4\n'+ref.previous+'\n';let policy=run('at006_policy',1,w?3:0,w?1:0,a&&p?1:0,h?1:0,96,30,3,2,15,100000);eq(policy.status,0);return {a,p,w,h,decision:policy.stdout};}
+try{for(let t=0;t<8;t++){let x=makeLineage(t,'original'),y=makeLineage(t,'replacement');let ref={previous:x.pins[0],next:x.pins[1],roster:x.rp},rep={previous:y.pins[0],next:y.pins[1],roster:y.rp};eq(ref.previous===rep.previous,false);eq(ref.next===rep.next,false);eq(ref.roster===rep.roster,false);
+for(const z of [x,y])fs.writeFileSync(path.join(z.state,'highwater'),z.initial,{flag:'wx'});
+let original=verify(x,ref);eq(JSON.stringify(original),JSON.stringify({a:true,p:true,w:true,h:true,decision:'2 303\n'}));
+let replaced=verify(y,ref);eq(JSON.stringify(replaced),JSON.stringify({a:false,p:false,w:false,h:false,decision:'0 0\n'}));
+let allReplaced=verify(y,rep);eq(JSON.stringify(allReplaced),JSON.stringify(original));
+let partial=verify(y,{...rep,roster:ref.roster});eq(partial.w,false);eq(partial.decision,'0 0\n');
+eq(run('at003_highwater',x.state,x.env[0],ref.previous,x.env[1],ref.next).status,0);eq(fs.readFileSync(path.join(x.state,'highwater'),'utf8'),x.final);
+let replay=verify(x,ref);eq(replay.h,false);eq(replay.decision,'0 0\n');eq(run('at003_highwater',x.state,x.env[0],ref.previous,x.env[1],ref.next).status,1);
+fs.writeFileSync(path.join(x.state,'highwater'),x.initial);eq(verify(x,ref).decision,'2 303\n'); // fixed anchor pair alone does not retain latest high-water
+eq(fs.readFileSync(path.join(y.state,'highwater'),'utf8'),y.initial);
+}
+console.log(JSON.stringify({checks,histories:8,attempts,scope:'test-only composed native verifiers; fixed original reference rejects coordinated replacement; replacing reference also permits self-consistent fork; fixed historical pair alone cannot detect rolled-back latest high-water; external reference simulated in test memory; advisory policy, no production authority',authority:'HOLD'}));}finally{fs.rmSync(base,{recursive:true,force:true})}
