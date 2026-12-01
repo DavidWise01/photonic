@@ -1,0 +1,12 @@
+'use strict';
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto'),{spawnSync}=require('node:child_process');const base=fs.mkdtempSync(path.join(os.tmpdir(),'at004-')),bin=path.resolve(process.argv[2]);let checks=0;const eq=(a,b)=>{assert.equal(a,b);checks++},hash=b=>crypto.createHash('sha256').update(b).digest('hex'),roles=['archive','runtime','custody'];
+try{for(let t=0;t<8;t++){let d=path.join(base,'w'+t);fs.mkdirSync(d);const file=n=>path.join(d,n),keys=roles.map(()=>crypto.generateKeyPairSync('ed25519'));function provision(ks){let roster='';roles.forEach((r,i)=>{let b=ks[i].publicKey.export({type:'spki',format:'der'});fs.writeFileSync(file(r+'.der'),b);roster+=r+' '+hash(b)+'\n'});fs.writeFileSync(file('roster'),roster);return hash(roster)}
+let roster=provision(keys);function sign(anchor,ks=keys,rp=roster){let msg=Buffer.from('PHOTON16-AT004-V1\n'+rp+'\n'+anchor+'\n');fs.writeFileSync(file('message'),msg);roles.forEach((r,i)=>fs.writeFileSync(file(r+'.sig'),crypto.sign(null,msg,ks[i].privateKey)))}
+const run=(rp,a)=>spawnSync(bin,[d,rp,a,file('message')],{encoding:'utf8'});
+for(let e=0;e<4;e++){let a=hash('anchor-'+t+'-'+e);sign(a);let result=run(roster,a);eq(result.status,0);eq(result.stdout.includes('DISTINCT_KEYS 3 CUSTODY_INDEPENDENCE_UNVERIFIED AUTHORITY_HOLD'),true);eq(run(roster,hash('other')).status,1);eq(run('0'.repeat(64),a).status,1);
+let sig=fs.readFileSync(file('custody.sig'));sig[0]^=1;fs.writeFileSync(file('custody.sig'),sig);eq(run(roster,a).status,1);sign(a);
+let x=fs.readFileSync(file('archive.sig')),y=fs.readFileSync(file('runtime.sig'));fs.writeFileSync(file('archive.sig'),y);fs.writeFileSync(file('runtime.sig'),x);eq(run(roster,a).status,1);sign(a);
+let duplicate=[keys[0],keys[0],keys[2]],dp=provision(duplicate);sign(a,duplicate,dp);eq(run(dp,a).status,1);
+let replacement=roles.map(()=>crypto.generateKeyPairSync('ed25519')),rp=provision(replacement);sign(a,replacement,rp);eq(run(roster,a).status,1);eq(run(rp,a).status,0);eq(provision(keys),roster);
+}}
+console.log(JSON.stringify({checks,histories:8,commitments:32,scope:'three canonical distinct Ed25519 keys and signatures over same roster-bound anchor; caller-pinned roster; coordinated roster replacement can pass; cooperative filesystem only; no independent custody or authority',authority:'HOLD'}));}finally{fs.rmSync(base,{recursive:true,force:true})}
