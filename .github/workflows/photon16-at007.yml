@@ -1,0 +1,16 @@
+name: PHOTON-16 AT-007 coordinated repinning
+on:
+  push:
+    paths:
+      - 'rust/test-at007-repinning.cjs'
+      - '.github/workflows/photon16-at007.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  repinning:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin at001_anchor --bin at002_successor --bin at003_highwater --bin at004_witness --bin at006_policy --bin ta004_suffix --bin si003_epoch
+      - run: node rust/test-at007-repinning.cjs rust/target/release
