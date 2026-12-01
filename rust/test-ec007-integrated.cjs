@@ -23,5 +23,5 @@ eq(reconcile([first[0],first[1],coordinated[2]]).includes('CONFLICT 1 UNANIMOUS 
 reset(x);let f=x.w[2].f;fs.renameSync(f,f+'.absent');let missing=x.w.map((_,i)=>observe(x,r,i,now));eq(missing[2],'unavailable');eq(reconcile(missing).includes('UNAVAILABLE 4 INVALID 0 MATCHED 3 CONFLICT 0 UNANIMOUS 0'),true);fs.renameSync(f+'.absent',f);
 reset(x);let expired=x.w.map((_,i)=>observe(x,r,i,x.issued+61));eq(expired.every(v=>v==='invalid'),true);eq(reconcile(expired).includes('INVALID 7 MATCHED 0'),true);
 let rolled=x.w.map((_,i)=>observe(x,r,i,now));eq(rolled.every(v=>v===r.p),true);eq(reconcile(rolled).includes('UNANIMOUS 1'),true);
-}}
+}
 console.log(JSON.stringify({checks,histories:8,attempts,scope:'test-only sequential native composition, local synthetic sources, per-witness consumption state; fixed pins reject replacement, coordinated repinning and local rollback pass; mixed authenticated commitments preserved; no atomic multi-witness transaction, remote acquisition, independent custody or trusted clock',authority:'HOLD'}));}finally{fs.rmSync(base,{recursive:true,force:true})}
