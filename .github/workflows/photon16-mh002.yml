@@ -1,0 +1,18 @@
+name: PHOTON-16 MH-002 commitment-bound advancement
+on:
+  push:
+    paths:
+      - 'rust/src/bin/mh002_commit.rs'
+      - 'rust/test-mh002-commit.cjs'
+      - '.github/workflows/photon16-mh002.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bound:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check rust/test-mh002-commit.cjs
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin st002_prepare --bin sa001_inventory --bin sa002_reservation --bin sc001_checkpoint --bin sc002_history --bin sc003_successor --bin mh002_commit
+      - run: node rust/test-mh002-commit.cjs rust/target/release
