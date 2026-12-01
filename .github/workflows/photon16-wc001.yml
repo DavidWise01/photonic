@@ -1,0 +1,18 @@
+name: PHOTON-16 WC-001 canonical witness envelope
+on:
+  push:
+    paths:
+      - 'rust/src/bin/wc001_envelope.rs'
+      - 'rust/test-wc001-envelope.cjs'
+      - '.github/workflows/photon16-wc001.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  envelope:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check rust/test-wc001-envelope.cjs
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin wc001_envelope
+      - run: node rust/test-wc001-envelope.cjs rust/target/release/wc001_envelope
