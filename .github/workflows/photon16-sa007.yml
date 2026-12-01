@@ -1,0 +1,17 @@
+name: PHOTON-16 SA-007 concurrent guarded admission
+on:
+  push:
+    paths:
+      - 'rust/test-sa007-concurrent.cjs'
+      - '.github/workflows/photon16-sa007.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contention:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check rust/test-sa007-concurrent.cjs
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin st002_prepare --bin sa001_inventory --bin sa002_reservation --bin sa003_commit --bin sa006_reconcile
+      - run: node rust/test-sa007-concurrent.cjs rust/target/release
