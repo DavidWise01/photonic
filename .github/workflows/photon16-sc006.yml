@@ -1,0 +1,21 @@
+name: PHOTON-16 SC-006 portable continuity
+on:
+  push:
+    paths:
+      - 'rust/src/portable_continuity.rs'
+      - 'rust/src/bin/sc006_gate.rs'
+      - 'rust/test-sc006-parity.cjs'
+      - '.github/workflows/photon16-sc006.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check rust/test-sc006-parity.cjs
+      - run: rustup target add wasm32-unknown-unknown
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin sc006_gate
+      - run: rustc --edition=2021 --crate-type=cdylib --target wasm32-unknown-unknown -O rust/src/portable_continuity.rs -o /tmp/sc006.wasm
+      - run: node rust/test-sc006-parity.cjs /tmp/sc006.wasm rust/target/release/sc006_gate
