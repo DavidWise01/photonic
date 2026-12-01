@@ -1,0 +1,231 @@
+{
+  "schema": "photon16.phase-xvii.freeze/1",
+  "watermark": ".dlw",
+  "phase": "EC-008R",
+  "baseline_commit": "f0468bef21da415b350205cf3d9f37dd07c35df3",
+  "status": "EXPERIMENTAL_PHASE_CLOSED_WITH_RESERVATIONS",
+  "authority": "HOLD",
+  "prior_freeze": {
+    "commit": "726ef154c7237c4dd218c51205a1de942ea367cc",
+    "path": "photon16/qualification/AT-008-freeze.json",
+    "git_blob": "8fed781afa4069a3e2d1da12607fc56560edad7f",
+    "combined_count": 17132
+  },
+  "reported_assertions": 5292,
+  "combined_phase_xiv_xvii_count": 66510,
+  "hosted_receipts": [
+    {
+      "phase": "EC-001",
+      "run_id": 46549845573,
+      "head_sha": "29edbf31aefbd1e11f4c61021959f83cc554dd8b",
+      "conclusion": "success",
+      "count": 544,
+      "unit": "reported assertions"
+    },
+    {
+      "phase": "EC-002",
+      "run_id": 46553800663,
+      "head_sha": "59686195752351f92e322bca7fe049639b8d310a",
+      "conclusion": "success",
+      "count": 448,
+      "unit": "reported assertions"
+    },
+    {
+      "phase": "EC-003",
+      "run_id": 46559532129,
+      "head_sha": "fefb42ce338f0b29595e92d36502a41b514e685a",
+      "conclusion": "success",
+      "count": 512,
+      "unit": "reported assertions"
+    },
+    {
+      "phase": "EC-004",
+      "run_id": 46564767618,
+      "head_sha": "5fac5068e614fe747fe49d36e92dd594aadd3cb7",
+      "conclusion": "success",
+      "count": 448,
+      "unit": "reported assertions"
+    },
+    {
+      "phase": "EC-005",
+      "run_id": 46566210329,
+      "head_sha": "6cd16ccaaa5fd7ab67e2c0df6d38006f24364d0f",
+      "conclusion": "success",
+      "count": 750,
+      "unit": "reported assertions"
+    },
+    {
+      "phase": "EC-006",
+      "run_id": 46567722888,
+      "head_sha": "5cf48ee58549624f8906fed3d2309b1e3cbf3c8d",
+      "conclusion": "success",
+      "count": 2190,
+      "unit": "reported assertions"
+    },
+    {
+      "phase": "EC-007R",
+      "run_id": 46643121870,
+      "head_sha": "ea29eaaf8457f74a5c630bd2a2dc89d2b25b41fd",
+      "conclusion": "success",
+      "count": 400,
+      "unit": "reported assertions"
+    }
+  ],
+  "source_pins": [
+    {
+      "path": ".github/workflows/photon16-ec001.yml",
+      "git_blob": "16b61598a937ab867cc554b94b0f665f88d77948"
+    },
+    {
+      "path": ".github/workflows/photon16-ec002.yml",
+      "git_blob": "ead0a61c23a60aa1f05c36c70b1eb8e9035a9b22"
+    },
+    {
+      "path": ".github/workflows/photon16-ec003.yml",
+      "git_blob": "84dd271903a0b2a7a269234b2cebd80a1320de49"
+    },
+    {
+      "path": ".github/workflows/photon16-ec004.yml",
+      "git_blob": "caac9df38a5efc788222ab94c8310a9b04966adf"
+    },
+    {
+      "path": ".github/workflows/photon16-ec005.yml",
+      "git_blob": "26d7ed1edbab2f7c2ef3207d388e6238badf403e"
+    },
+    {
+      "path": ".github/workflows/photon16-ec006.yml",
+      "git_blob": "a6b5e1115e8ba9c2e52a92b550f4693891bfd29e"
+    },
+    {
+      "path": ".github/workflows/photon16-ec007.yml",
+      "git_blob": "44a7907c9f0e5ef354d35c47f48a75727bd0fd68"
+    },
+    {
+      "path": "photon16/qualification/AT-008-freeze.html",
+      "git_blob": "7a6b52135624999b7594c5c41a14cff66b947da2"
+    },
+    {
+      "path": "photon16/qualification/AT-008-freeze.json",
+      "git_blob": "8fed781afa4069a3e2d1da12607fc56560edad7f"
+    },
+    {
+      "path": "photon16/qualification/EC-008-hold.html",
+      "git_blob": "4dbfd7c6cfbf2a28ddcd032afbce02ff1f02dc23"
+    },
+    {
+      "path": "rust/Cargo.toml",
+      "git_blob": "32892fa7f69b0d4f93f2492ea977267a73bd03e3"
+    },
+    {
+      "path": "rust/src/bin/ec001_receipt.rs",
+      "git_blob": "14c4cb3706aaeb572d9888082e535b789025c0d8"
+    },
+    {
+      "path": "rust/src/bin/ec002_issuer.rs",
+      "git_blob": "c48d8207976273bc50fb4ed78cd03aac8eaefcae"
+    },
+    {
+      "path": "rust/src/bin/ec003_freshness.rs",
+      "git_blob": "de76e06b1e54f78c8b2ff683bc2efc0b0366a4e7"
+    },
+    {
+      "path": "rust/src/bin/ec004_acquire.rs",
+      "git_blob": "c64a78603f63798548a480ee0f9c0cd23929f4d9"
+    },
+    {
+      "path": "rust/src/bin/ec005_reconcile.rs",
+      "git_blob": "585d81d05b03bc1bfc0666a4d585e4ff9eeda685"
+    },
+    {
+      "path": "rust/src/custody_lock.rs",
+      "git_blob": "aaf79ef0bd47eabbb194c634ea48295b65f81c20"
+    },
+    {
+      "path": "rust/src/lib.rs",
+      "git_blob": "2cb0918e6c8119077e79d5cc468896b22cfdfc62"
+    },
+    {
+      "path": "rust/src/portable_receipt_reconciliation.rs",
+      "git_blob": "6cfe934b45a51828cc18853e88106a75380b7b59"
+    },
+    {
+      "path": "rust/src/portable_sha256.rs",
+      "git_blob": "040c2480df8bdb25ece56bd333da10a874dac2e8"
+    },
+    {
+      "path": "rust/src/receipt_reconciliation.rs",
+      "git_blob": "a3143e11156833037b6e38d547a02acc1fa61f53"
+    },
+    {
+      "path": "rust/test-ec001-receipt.cjs",
+      "git_blob": "b89959da01d8c5b9e8fa729fd648f1a988be8944"
+    },
+    {
+      "path": "rust/test-ec002-issuer.cjs",
+      "git_blob": "0f5386a8d6811811ac4ae1d555079398cb8c7023"
+    },
+    {
+      "path": "rust/test-ec003-freshness.cjs",
+      "git_blob": "120ec4e4a731bcc0fc3eb7b6fcf702fc79c638dc"
+    },
+    {
+      "path": "rust/test-ec004-acquire.cjs",
+      "git_blob": "b7a1866323b0eb4de188bfce7213cb7216c180cb"
+    },
+    {
+      "path": "rust/test-ec006-parity.cjs",
+      "git_blob": "a570e105acc79af6d041ca833b48285f1c9f93eb"
+    },
+    {
+      "path": "rust/test-ec007-integrated.cjs",
+      "git_blob": "52f4f7ee0c1bfdf36e1b35c257810b60cb682aef"
+    },
+    {
+      "path": "rust/verify-browser.cjs",
+      "git_blob": "9ee3a9d232e795871a6459d8fb7661ac1771ef55"
+    }
+  ],
+  "corrective_ancestry": {
+    "failed_run": 46568512018,
+    "failed_head": "d2c67089090bdd930d5bea229f6f06164382f762",
+    "failed_stage": "Node regression parse",
+    "failure": "SyntaxError: Missing catch or finally after try",
+    "native_build": "success",
+    "correction": "remove extra closing brace; assertions unchanged",
+    "corrected_commit": "ea29eaaf8457f74a5c630bd2a2dc89d2b25b41fd",
+    "corrected_run": 46643121870,
+    "hold_dashboard_commit": "f0468bef21da415b350205cf3d9f37dd07c35df3",
+    "prior_provisional_count": 392,
+    "actual_assertions": 400
+  },
+  "observations": {
+    "canonical_receipts": 32,
+    "signed_receipts": 32,
+    "freshness_receipts": 32,
+    "acquisition_fixtures": 32,
+    "reconciliation_combinations": 125,
+    "portable_vectors": 729,
+    "integrated_attempts": 192,
+    "integrated_histories": 8,
+    "independent_custody_domains_qualified": 0
+  },
+  "deployment": {
+    "corrected_head_main_wasm": 46643121904,
+    "conclusion": "success",
+    "native_rust": 46643121382,
+    "native_conclusion": "success",
+    "new_freeze_dashboard": "unverified"
+  },
+  "reservations": [
+    "Counts exclude four additional EC-005 CLI checks; cumulative inherited counts mix assertions and policy combinations.",
+    "EC-001 uses synthetic receipts and caller pins; declared time and challenge are not independent.",
+    "EC-002 verifies exact bytes with pinned Ed25519 key via OpenSSL; semantic qualification separate; same-user controller not excluded.",
+    "EC-003 caller clock, mutable clock floor, create-only nonce markers; floor advances before consumption; coordinated rollback succeeds; no trusted time or bounded retention.",
+    "EC-004 local read-only file acquisition, caller labels and pins; remote authenticated transport unimplemented; filesystem races remain.",
+    "EC-005 caller observation reconciliation; no majority override, but no persistent observation storage.",
+    "EC-006 full 256-bit comparison; native/WASM share implementation, separate JS reference; no source authentication.",
+    "EC-007R sequential local synthetic composition, fixed pins reject replacement, coordinated repinning and local rollback pass; mixed commitments preserved; no atomic multi-witness transaction, remote acquisition, independent custody or trusted clock.",
+    "Original failed run retained. No physical time dilation, resource enforcement or operational authority."
+  ],
+  "next": "Phase XVIII: immutable observation-batch receipts and fail-closed transaction qualification before any external custody claims."
+}
