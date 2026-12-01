@@ -1,0 +1,19 @@
+name: PHOTON-16 WC-005 witness conflict reconciliation
+on:
+  push:
+    paths:
+      - 'rust/src/bin/wc005_reconcile.rs'
+      - 'rust/test-wc005-reconcile.cjs'
+      - '.github/workflows/photon16-wc005.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check rust/test-wc005-reconcile.cjs
+      - run: /usr/bin/openssl version
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin wc005_reconcile
+      - run: node rust/test-wc005-reconcile.cjs rust/target/release/wc005_reconcile
