@@ -1,0 +1,17 @@
+name: PHOTON-16 EC-001 external receipt envelope
+on:
+  push:
+    paths:
+      - 'rust/src/bin/ec001_receipt.rs'
+      - 'rust/test-ec001-receipt.cjs'
+      - '.github/workflows/photon16-ec001.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  receipt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin ec001_receipt
+      - run: node rust/test-ec001-receipt.cjs rust/target/release/ec001_receipt
