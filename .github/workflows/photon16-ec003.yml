@@ -1,0 +1,17 @@
+name: PHOTON-16 EC-003 freshness consumption
+on:
+  push:
+    paths:
+      - 'rust/src/bin/ec003_freshness.rs'
+      - 'rust/test-ec003-freshness.cjs'
+      - '.github/workflows/photon16-ec003.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin ec003_freshness
+      - run: node rust/test-ec003-freshness.cjs rust/target/release/ec003_freshness
