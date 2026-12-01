@@ -1,0 +1,18 @@
+name: PHOTON-16 ST-003 local commitment
+on:
+  push:
+    paths:
+      - 'rust/src/bin/st003_commit.rs'
+      - 'rust/test-st003-commit.cjs'
+      - '.github/workflows/photon16-st003.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check rust/test-st003-commit.cjs
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin st002_prepare --bin st003_commit
+      - run: node rust/test-st003-commit.cjs rust/target/release
