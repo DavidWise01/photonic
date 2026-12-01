@@ -1,0 +1,24 @@
+name: PHOTON-16 EC-005 witness reconciliation
+on:
+  push:
+    paths:
+      - 'rust/src/receipt_reconciliation.rs'
+      - 'rust/src/bin/ec005_reconcile.rs'
+      - '.github/workflows/photon16-ec005.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustc --edition=2021 --test rust/src/receipt_reconciliation.rs -o /tmp/ec005 && /tmp/ec005 --nocapture
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin ec005_reconcile
+      - run: |
+          A=$(printf '%064d' 0)
+          B=$(printf '%064d' 1)
+          rust/target/release/ec005_reconcile "$A" "$A" "$A" | grep 'CONFLICT 0 UNANIMOUS 1'
+          rust/target/release/ec005_reconcile "$A" "$A" "$B" | grep 'CONFLICT 1 UNANIMOUS 0'
+          rust/target/release/ec005_reconcile unavailable invalid "$A" | grep 'UNAVAILABLE 1 INVALID 2 MATCHED 4'
+          if rust/target/release/ec005_reconcile bad "$A" "$B"; then exit 1; fi
