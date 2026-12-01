@@ -1,0 +1,19 @@
+name: PHOTON-16 WC-002 pinned witness signatures
+on:
+  push:
+    paths:
+      - 'rust/src/bin/wc002_signatures.rs'
+      - 'rust/test-wc002-signatures.cjs'
+      - '.github/workflows/photon16-wc002.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  signatures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check rust/test-wc002-signatures.cjs
+      - run: /usr/bin/openssl version
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin wc002_signatures
+      - run: node rust/test-wc002-signatures.cjs rust/target/release/wc002_signatures
