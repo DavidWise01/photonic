@@ -1,0 +1,13 @@
+'use strict';
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto'),{spawnSync}=require('node:child_process');
+const base=fs.mkdtempSync(path.join(os.tmpdir(),'st003-')),bins=path.resolve(process.argv[2]);let checks=0,cases=0;
+const eq=(a,b)=>{assert.equal(a,b);checks++},hash=s=>crypto.createHash('sha256').update(s).digest('hex'),pin=(d,s)=>hash(d+'\0'+s),zero='0'.repeat(64),run=(b,...a)=>spawnSync(path.join(bins,b),a,{encoding:'utf8'});
+try{for(let t=0;t<8;t++){let root=path.join(base,String(t));fs.mkdirSync(root);let state='ST002-STATE-V1\n0\n'+zero+'\n',prev=zero,sf=path.join(root,'state');fs.writeFileSync(sf,state);
+for(let seq=1;seq<=4;seq++){let sp=pin('PHOTON16-ST002-STATE',state),nonce=hash('nonce'+t+'-'+seq),batch=['PHOTON16-ST001-V1',prev,seq,nonce,hash('A'+t),'unavailable',hash('B'+t),''].join('\n'),bp=pin('PHOTON16-ST001-BATCH',batch),file=path.join(root,'candidate'),ip=path.join(root,'intent.pending'),ev=path.join(root,'observation-'+String(seq).padStart(20,'0')),used=path.join(root,'used-'+nonce);fs.writeFileSync(file,batch);
+let prepare=run('st002_prepare',root,file,sp,bp,nonce);eq(prepare.status,0);let intent=fs.readFileSync(ip,'utf8'),p=pin('PHOTON16-ST002-INTENT',intent),commit=(s=sp,i=p,n=nonce)=>run('st003_commit',root,s,i,n);
+eq(commit(hash('wrong')).status,1);eq(commit(sp,hash('wrong')).status,1);eq(commit(sp,p,hash('wrong')).status,1);
+fs.writeFileSync(ip,intent.replace('unavailable','invalid'));eq(commit().status,1);fs.writeFileSync(ip,intent);
+fs.writeFileSync(used,'occupied');eq(commit().status,1);fs.unlinkSync(used);
+eq(fs.readFileSync(sf,'utf8'),state);eq(fs.existsSync(ev),false);
+let next='ST002-STATE-V1\n'+seq+'\n'+bp+'\n',r=commit();eq(r.status,0);eq(r.stdout,'COMMITTED '+seq+' '+pin('PHOTON16-ST002-STATE',next)+' EVIDENCE_RETAINED RECOVERY_UNVERIFIED AUTHORITY_HOLD\n');eq(fs.readFileSync(sf,'utf8'),next);eq(fs.readFileSync(ev,'utf8'),intent);eq(fs.readFileSync(used,'utf8'),'ST003-USED-V1\n'+seq+'\n'+p+'\n');eq(fs.existsSync(ip),false);eq(fs.existsSync(path.join(root,'state.pending')),false);eq(commit().status,1);eq(fs.readFileSync(ev,'utf8'),intent);eq(fs.readFileSync(sf,'utf8'),next);state=next;prev=bp;cases++;
+}}console.log(JSON.stringify({checks,cases,histories:8,scope:'cooperative state pointer atomic rename; exact prepared evidence and challenge marker retained; sequential writes before publication, no crash recovery, multi-file atomicity, independent custody or rollback resistance',authority:'HOLD'}));}finally{fs.rmSync(base,{recursive:true,force:true})}
