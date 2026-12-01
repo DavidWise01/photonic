@@ -1,0 +1,17 @@
+name: PHOTON-16 SC-007 integrated rollback adversary
+on:
+  push:
+    paths:
+      - 'rust/test-sc007-rollback.cjs'
+      - '.github/workflows/photon16-sc007.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check rust/test-sc007-rollback.cjs
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin st002_prepare --bin sa001_inventory --bin sa002_reservation --bin sc001_checkpoint --bin sc002_history --bin sc004_commit --bin sc005_highwater
+      - run: node rust/test-sc007-rollback.cjs rust/target/release
