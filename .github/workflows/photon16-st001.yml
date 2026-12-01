@@ -1,0 +1,18 @@
+name: PHOTON-16 ST-001 observation batch
+on:
+  push:
+    paths:
+      - 'rust/src/bin/st001_batch.rs'
+      - 'rust/test-st001-batch.cjs'
+      - '.github/workflows/photon16-st001.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  batch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check rust/test-st001-batch.cjs
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin st001_batch
+      - run: node rust/test-st001-batch.cjs rust/target/release/st001_batch
