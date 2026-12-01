@@ -1,0 +1,21 @@
+name: PHOTON-16 WC-006 portable witness parity
+on:
+  push:
+    paths:
+      - 'rust/src/portable_witness.rs'
+      - 'rust/src/bin/wc006_gate.rs'
+      - 'rust/test-wc006-parity.cjs'
+      - '.github/workflows/photon16-wc006.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check rust/test-wc006-parity.cjs
+      - run: rustup target add wasm32-unknown-unknown
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin wc006_gate
+      - run: rustc --edition=2021 --crate-type=cdylib --target wasm32-unknown-unknown -O rust/src/portable_witness.rs -o /tmp/wc006.wasm
+      - run: node rust/test-wc006-parity.cjs /tmp/wc006.wasm rust/target/release/wc006_gate
