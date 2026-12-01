@@ -1,0 +1,18 @@
+name: PHOTON-16 MH-001 mandatory highwater admission
+on:
+  push:
+    paths:
+      - 'rust/src/bin/mh001_commit.rs'
+      - 'rust/test-mh001-commit.cjs'
+      - '.github/workflows/photon16-mh001.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  admission:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check rust/test-mh001-commit.cjs
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin st002_prepare --bin sa001_inventory --bin sa002_reservation --bin sc001_checkpoint --bin sc005_highwater --bin mh001_commit
+      - run: node rust/test-mh001-commit.cjs rust/target/release
