@@ -18,7 +18,7 @@ fn inspect(root:&Path,old:&str,intent:&str)->io::Result<&'static str>{
  if pending.as_deref().is_some_and(|v|v!=intent)||ev.as_deref().is_some_and(|v|v!=intent)||used.as_deref().is_some_and(|v|v!=marker)||temp.as_deref().is_some_and(|v|v!=next){return Ok("CONTRADICTORY")}
  let flags=(pending.is_some(),ev.is_some(),used.is_some(),temp.is_some());
  if current.as_deref()==Some(old){return Ok(match flags{(false,false,false,false)=>"NOT_PREPARED",(true,false,false,false)=>"PREPARED",(true,true,false,false)=>"EVIDENCE_RETAINED",(true,true,true,false)=>"CHALLENGE_CONSUMED",(true,true,true,true)=>"SUCCESSOR_STAGED",_=>"CONTRADICTORY"})}
- if current.as_deref()==Some(next){return Ok(match flags{(true,true,true,false)=>"PUBLISHED_CLEANUP_PENDING",(false,true,true,false)=>"COMMITTED",_=>"CONTRADICTORY"})}
+ if current.as_deref()==Some(next.as_str()){return Ok(match flags{(true,true,true,false)=>"PUBLISHED_CLEANUP_PENDING",(false,true,true,false)=>"COMMITTED",_=>"CONTRADICTORY"})}
  Ok("CONTRADICTORY")
 }
 fn run()->io::Result<()>{let a:Vec<_>=std::env::args().collect();if a.len()!=6||!digest(&a[4])||!digest(&a[5]){return Err(bad())}let root=Path::new(&a[1]);let _lock=custody_lock::CustodyLock::acquire(root)?;let old=read(Path::new(&a[2]),256)?.ok_or_else(bad)?;let intent=read(Path::new(&a[3]),1280)?.ok_or_else(bad)?;if hash("PHOTON16-ST002-STATE",&old)!=a[4]||hash("PHOTON16-ST002-INTENT",&intent)!=a[5]{return Err(bad())}let result=inspect(root,&old,&intent)?;println!("CLASSIFICATION {result} OBSERVATION_ONLY RECOVERY_AUTHORITY_HOLD");Ok(())}
