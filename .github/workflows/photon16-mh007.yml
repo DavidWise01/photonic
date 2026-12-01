@@ -1,0 +1,19 @@
+name: PHOTON-16 MH-007 mandatory highwater rollback adversary
+on:
+  push:
+    paths:
+      - 'rust/test-mh007-rollback.cjs'
+      - '.github/workflows/photon16-mh007.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check rust/test-mh007-rollback.cjs
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin st002_prepare --bin sa001_inventory --bin sa002_reservation --bin sc001_checkpoint --bin sc002_history --bin sc003_successor --bin mh002_commit --bin mh003_inspect
+      - run: node rust/mh004-package.cjs build rust/target/release /tmp/photon16-mh007
+      - run: node rust/mh004-package.cjs verify /tmp/photon16-mh007 "$(sha256sum /tmp/photon16-mh007/manifest.json | cut -d' ' -f1)"
+      - run: node rust/test-mh007-rollback.cjs /tmp/photon16-mh007
