@@ -1,0 +1,251 @@
+{
+  "schema": "photon16.phase-xxi.freeze/1",
+  "watermark": ".dlw",
+  "phase": "MH-008",
+  "baseline_commit": "d4775471895d010f4e06ae7c902b64a1ea90c798",
+  "status": "EXPERIMENTAL_PHASE_CLOSED_WITH_RESERVATIONS",
+  "authority": "HOLD",
+  "prior_freeze": {
+    "commit": "932a86693b0680349b3eae5b215f7ddd3fad0f05",
+    "git_blob": "c8de0e123e218252e00c2a61fe448dffdc187455"
+  },
+  "reported_assertions": 40612,
+  "combined_phase_xiv_xxi_count": 137419,
+  "hosted_receipts": [
+    {
+      "phase": "MH-001",
+      "run": 46744191565,
+      "head_sha": "360b1b5d74714e61f670f8feb5f9dccf43b1d1e7",
+      "conclusion": "success",
+      "assertions": 856
+    },
+    {
+      "phase": "MH-002",
+      "run": 46745032761,
+      "head_sha": "ef53049533c038c1f536d760e4f20f3af13d544a",
+      "conclusion": "success",
+      "assertions": 1032
+    },
+    {
+      "phase": "MH-003",
+      "run": 46745780568,
+      "head_sha": "c8bed7dca42f16135e39cd48ec6b718995945399",
+      "conclusion": "success",
+      "assertions": 33024
+    },
+    {
+      "phase": "MH-004",
+      "run": 46747648574,
+      "head_sha": "d831969176d40843079567cf3aa6f26195bcb22b",
+      "conclusion": "success",
+      "assertions": 1104
+    },
+    {
+      "phase": "MH-005",
+      "run": 46748234473,
+      "head_sha": "9ba1426dd15cf9b65015d1a5dc728f34d87ec16a",
+      "conclusion": "success",
+      "assertions": 1480
+    },
+    {
+      "phase": "MH-006",
+      "run": 46749391962,
+      "head_sha": "42cb3c93ebf40f95798a1ded9aff7d93e2b58da8",
+      "conclusion": "success",
+      "assertions": 2700
+    },
+    {
+      "phase": "MH-007",
+      "run": 46754500467,
+      "head_sha": "d4775471895d010f4e06ae7c902b64a1ea90c798",
+      "conclusion": "success",
+      "assertions": 416
+    }
+  ],
+  "source_pins": [
+    {
+      "path": ".github/workflows/photon16-mh001.yml",
+      "git_blob": "028155c1bad9d99ab1b71b008081aae5532cbf84"
+    },
+    {
+      "path": ".github/workflows/photon16-mh002.yml",
+      "git_blob": "011bacd54fd8c2b10c643cf0210e6beed64161f2"
+    },
+    {
+      "path": ".github/workflows/photon16-mh003.yml",
+      "git_blob": "bf70ad3afa144c93849a7e356cef32063919d1f3"
+    },
+    {
+      "path": ".github/workflows/photon16-mh004.yml",
+      "git_blob": "014256222b862553f8b2050d4cb555adf610f8a9"
+    },
+    {
+      "path": ".github/workflows/photon16-mh005.yml",
+      "git_blob": "6793a224969a9267a4951bc774ebb44935e30c46"
+    },
+    {
+      "path": ".github/workflows/photon16-mh006.yml",
+      "git_blob": "1c3dfc1cc7cfd9c2a7e0c57432ba440190c4f3b0"
+    },
+    {
+      "path": ".github/workflows/photon16-mh007.yml",
+      "git_blob": "842439af40b377be04765dbacdc3177544c4dfea"
+    },
+    {
+      "path": "photon16/qualification/SC-008-freeze.html",
+      "git_blob": "9f139bdc11dfa795d8511b6adbdd494c9f26c871"
+    },
+    {
+      "path": "photon16/qualification/SC-008-freeze.json",
+      "git_blob": "c8de0e123e218252e00c2a61fe448dffdc187455"
+    },
+    {
+      "path": "rust/Cargo.toml",
+      "git_blob": "32892fa7f69b0d4f93f2492ea977267a73bd03e3"
+    },
+    {
+      "path": "rust/mh004-package.cjs",
+      "git_blob": "8a1e07b8aca103b5a91b92d0fefe06e79f6ccd35"
+    },
+    {
+      "path": "rust/src/bin/mh001_commit.rs",
+      "git_blob": "9689b383c50bb52fdc725d06bc028a6f89c78a39"
+    },
+    {
+      "path": "rust/src/bin/mh002_commit.rs",
+      "git_blob": "9ac2c0b65a382eeecfe841b960ff13cf31bd5779"
+    },
+    {
+      "path": "rust/src/bin/mh003_inspect.rs",
+      "git_blob": "3d0f01d8079396ea7149f57318599249b7329193"
+    },
+    {
+      "path": "rust/src/bin/mh006_gate.rs",
+      "git_blob": "19361d4f63b2a60e1ff9121127456b02e2580251"
+    },
+    {
+      "path": "rust/src/bin/sa001_inventory.rs",
+      "git_blob": "d63b92de3c02823b9786c662f1bf11c17b30669c"
+    },
+    {
+      "path": "rust/src/bin/sa002_reservation.rs",
+      "git_blob": "c8cd4613a41e7b4f9469f634417b4d9e16353230"
+    },
+    {
+      "path": "rust/src/bin/sa003_commit.rs",
+      "git_blob": "bf132efb4b081da27f4ba46008616f542e8ab110"
+    },
+    {
+      "path": "rust/src/bin/sa006_reconcile.rs",
+      "git_blob": "af6b346bd0eb74892c398cf3c8d8a76ab6f4b01b"
+    },
+    {
+      "path": "rust/src/bin/sc001_checkpoint.rs",
+      "git_blob": "03ae5c0629148724a36a2bdb15508d1991ad60a3"
+    },
+    {
+      "path": "rust/src/bin/sc002_history.rs",
+      "git_blob": "aca49da96e91ae6e1e3bfd0a2114e94a1bd81edb"
+    },
+    {
+      "path": "rust/src/bin/sc003_successor.rs",
+      "git_blob": "7c02f409205c13e9e474df6a0641e59b37b0a517"
+    },
+    {
+      "path": "rust/src/bin/sc004_commit.rs",
+      "git_blob": "1f4cf07cf9caa7f9d3932584ed00e921ca1840c0"
+    },
+    {
+      "path": "rust/src/bin/sc005_highwater.rs",
+      "git_blob": "88250345470b265ec2ea8ee971679e883d5755b0"
+    },
+    {
+      "path": "rust/src/bin/sc006_gate.rs",
+      "git_blob": "2967bc5a8290baccd9f2c48a254915f039ced5de"
+    },
+    {
+      "path": "rust/src/bin/st002_prepare.rs",
+      "git_blob": "9e32fa4491e59b0edac0e7ba88b07f259af093fd"
+    },
+    {
+      "path": "rust/src/bin/st003_commit.rs",
+      "git_blob": "1c0ec28c783a055badf17206b44ee7550b4828c5"
+    },
+    {
+      "path": "rust/src/custody_lock.rs",
+      "git_blob": "aaf79ef0bd47eabbb194c634ea48295b65f81c20"
+    },
+    {
+      "path": "rust/src/derived_transaction_inventory.rs",
+      "git_blob": "54c7f752e78736c534245920294713d0b3e2acee"
+    },
+    {
+      "path": "rust/src/lib.rs",
+      "git_blob": "2cb0918e6c8119077e79d5cc468896b22cfdfc62"
+    },
+    {
+      "path": "rust/src/portable_mandatory.rs",
+      "git_blob": "d7f1b05055e3ebf21527ccbc61e90a14bcba0384"
+    },
+    {
+      "path": "rust/src/portable_sha256.rs",
+      "git_blob": "040c2480df8bdb25ece56bd333da10a874dac2e8"
+    },
+    {
+      "path": "rust/src/transaction_retention.rs",
+      "git_blob": "2bfdb5ec20a06a7761ca590c9c4b9ca5b16aadec"
+    },
+    {
+      "path": "rust/test-mh001-commit.cjs",
+      "git_blob": "4cb5c0d350377c8df2b93462d7570c18666c9bd7"
+    },
+    {
+      "path": "rust/test-mh002-commit.cjs",
+      "git_blob": "4155e1169c69c972412f2c5e9926ae6519ad82d9"
+    },
+    {
+      "path": "rust/test-mh003-inspect.cjs",
+      "git_blob": "50f3134fe942a4e9514d40137ff68af9d030a815"
+    },
+    {
+      "path": "rust/test-mh004-package.cjs",
+      "git_blob": "1dff5278f208e962002f664321712d2fe58013d0"
+    },
+    {
+      "path": "rust/test-mh005-concurrent.cjs",
+      "git_blob": "7dfed266b7b08af8b755ee1c22d4043cba4de01f"
+    },
+    {
+      "path": "rust/test-mh006-parity.cjs",
+      "git_blob": "e38ea31c580bf68fa76aacf6ac115376a0a4a547"
+    },
+    {
+      "path": "rust/test-mh007-rollback.cjs",
+      "git_blob": "455a64ed3a16f3506319fc13d1d404d72e95b7be"
+    }
+  ],
+  "distribution": {
+    "run": 46747648574,
+    "artifact_id": 15540087717,
+    "name": "photon16-mh004-linux",
+    "digest": "sha256:b6518c43ac79fe608a252d95cf63dd7cbe136e63299dec7220519d52ff2759d7",
+    "expired": false,
+    "manifest_sha256": "29270d37057184aed7e0e4c231174f49267a358901631ddba9a3cde685aaedff"
+  },
+  "reservations": [
+    "MH-001 requires local highwater; advancement remains separate.",
+    "MH-002 binds both updates with journal; dual-directory transaction not atomic; custody bytes outside observation quota.",
+    "MH-003 synthetic interruption masks, not actual power-loss tests; partial states do not fully verify historical prefix or reservation semantics.",
+    "MH-004 package exclusion is not OS enforcement; manifest pin caller supplied; 1032 assertions are a repeated MH-002 run.",
+    "MH-005 asynchronous launch does not guarantee overlapping lock acquisition.",
+    "MH-006 shared native/WASM advisory gate against separate reference, not filesystem enforcement.",
+    "MH-007 observation-only restoration denied in tested pathway; coordinated restoration revives original or competing reservation; fixed separately retained checkpoint detects divergence.",
+    "Independent custody, crash recovery and hostile filesystem enforcement unqualified. Counts are executed checks and inherited mixed cases, not independent proofs."
+  ],
+  "deployment": {
+    "prior_main_run": 46754500460,
+    "conclusion": "failure",
+    "new_dashboard": "unverified"
+  },
+  "next": "Phase XXII independently witnessed continuity commitments"
+}
