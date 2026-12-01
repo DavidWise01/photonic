@@ -1,0 +1,17 @@
+name: PHOTON-16 SA-005 actual record capacity
+on:
+  push:
+    paths:
+      - 'rust/test-sa005-capacity.cjs'
+      - '.github/workflows/photon16-sa005.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capacity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check rust/test-sa005-capacity.cjs
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin st002_prepare --bin sa001_inventory --bin sa002_reservation --bin sa003_commit
+      - run: node rust/test-sa005-capacity.cjs rust/target/release
