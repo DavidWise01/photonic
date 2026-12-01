@@ -1,0 +1,19 @@
+name: PHOTON-16 WC-003 witness monotonic ancestry
+on:
+  push:
+    paths:
+      - 'rust/src/bin/wc003_highwater.rs'
+      - 'rust/test-wc003-highwater.cjs'
+      - '.github/workflows/photon16-wc003.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ancestry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check rust/test-wc003-highwater.cjs
+      - run: /usr/bin/openssl version
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin wc003_highwater
+      - run: node rust/test-wc003-highwater.cjs rust/target/release/wc003_highwater
