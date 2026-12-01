@@ -1,0 +1,16 @@
+name: PHOTON-16 AT-005 custody economics
+on:
+  push:
+    paths:
+      - 'rust/src/anchored_economics.rs'
+      - '.github/workflows/photon16-at005.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustc --edition=2021 --test rust/src/anchored_economics.rs -o /tmp/at005
+      - run: /tmp/at005 --nocapture
