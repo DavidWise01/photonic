@@ -1,0 +1,17 @@
+name: PHOTON-16 WC-007 coordinated witness rollback adversary
+on:
+  push:
+    paths:
+      - 'rust/test-wc007-rollback.cjs'
+      - '.github/workflows/photon16-wc007.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check rust/test-wc007-rollback.cjs
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin st002_prepare --bin sa001_inventory --bin sa002_reservation --bin sc001_checkpoint --bin sc002_history --bin wc004_commit
+      - run: node rust/test-wc007-rollback.cjs rust/target/release
