@@ -1,0 +1,111 @@
+{
+  "schema": "PHOTON16-DF008-FREEZE-V1",
+  "phase": "XXVI",
+  "previous_freeze": "3ae9194aa663b9d6563addf9ad8f6d3aa295cbae",
+  "observed_tip": "b0757a7f56e880fd6a65fce310b41a815f368cb6",
+  "authority": "HOLD",
+  "design_milestones": 8,
+  "prior_reported_checks": 221365,
+  "new_execution_assertions_verified": 0,
+  "independent_custody_domains_qualified": 0,
+  "model": {
+    "restoration_masks": 512,
+    "lineages": 8,
+    "restoration_scenarios": 4096,
+    "signer_mask_pairs": 64,
+    "equivocation_configurations": 37,
+    "admission_configurations": 54
+  },
+  "thresholds": {
+    "membership": 3,
+    "availability": 2,
+    "finality_candidate": 3,
+    "acknowledgment_identity_distinct": true
+  },
+  "limits": {
+    "frontier_entries": 6144,
+    "sequence": 1024,
+    "archive_bytes": 32768
+  },
+  "commits": [
+    {
+      "milestone": "DF-001",
+      "sha": "2023e451832ecca6c3fec56de5fd3139f8c8435f",
+      "message": "DF-001 distributed finality quorum and competing branch model .dlw"
+    },
+    {
+      "milestone": "DF-001",
+      "sha": "2b91f307ce2bf9007a5679fcc4341eaba2eff88a",
+      "message": "DF-001 neon distributed finality competing quorum chamber .dlw"
+    },
+    {
+      "milestone": "DF-002",
+      "sha": "08c1694b664c9a23a5268766df37184d025d1f77",
+      "message": "DF-002 pinned distributed certificate and equivocation verifier .dlw"
+    },
+    {
+      "milestone": "DF-002",
+      "sha": "bb7cefdcd539b8332dbc34fecae23053e4a438e6",
+      "message": "DF-002 neon equivocation evidence model .dlw"
+    },
+    {
+      "milestone": "DF-003",
+      "sha": "c88f8418934c99711794da3fc69fdd655e76b63b",
+      "message": "DF-003 create-only authenticated equivocation archive .dlw"
+    },
+    {
+      "milestone": "DF-003",
+      "sha": "61c8f69e9351a30fa8019477eea3a34df25ad5ea",
+      "message": "DF-003 neon retained conflict chamber .dlw"
+    },
+    {
+      "milestone": "DF-004",
+      "sha": "9dd2c63f7ed9418ab688e35b2f2adac3f62be10f",
+      "message": "DF-004 authenticated persistent quarantine index and quorum intersection .dlw"
+    },
+    {
+      "milestone": "DF-004",
+      "sha": "ce0a706e2392e2ef3e5e4daef85fd01ed041e121",
+      "message": "DF-004 neon quorum intersection and quarantine chamber .dlw"
+    },
+    {
+      "milestone": "DF-005",
+      "sha": "48b5866e1f21687a5cc2e471f272d319de565651",
+      "message": "DF-005 persistent signing reservations and unanimous candidate observation .dlw"
+    },
+    {
+      "milestone": "DF-005",
+      "sha": "7e585d42de1521c4420833e1046351c8b23e3c7f",
+      "message": "DF-005 neon persistent signing reservation chamber .dlw"
+    },
+    {
+      "milestone": "DF-006",
+      "sha": "b33af8612cecd5f5ec7ce277b2cc899b53b027a6",
+      "message": "DF-006 durable signature release and externally pinned signer frontier .dlw"
+    },
+    {
+      "milestone": "DF-006",
+      "sha": "243c85a3a093290d53f1a09ffe8eabc01bb46252",
+      "message": "DF-006 neon durable signature release chamber .dlw"
+    },
+    {
+      "milestone": "DF-007",
+      "sha": "693ce7411b4e0fea4b8e15536cab36d693064b26",
+      "message": "DF-007 separate preparation and signed acknowledgment-gated release .dlw"
+    },
+    {
+      "milestone": "DF-007",
+      "sha": "b0757a7f56e880fd6a65fce310b41a815f368cb6",
+      "message": "DF-007 neon acknowledgment gated release chamber .dlw"
+    }
+  ],
+  "limitations": [
+    "Native execution and Pages deployment unverified",
+    "Model enumeration is not filesystem restoration qualification",
+    "Caller supplied trust pins and cooperative locks",
+    "Acknowledgment does not prove durable independent retention",
+    "Repeated release and legacy executable bypass remain possible",
+    "Git history is not independently immutable custody"
+  ],
+  "watermark": ".dlw"
+}
