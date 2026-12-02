@@ -1,0 +1,19 @@
+name: PHOTON-16 EA-004 mandatory external admission
+on:
+  push:
+    paths:
+      - 'rust/src/external_admission.rs'
+      - 'rust/src/bin/ea004_commit.rs'
+      - 'rust/test-ea004-commit.cjs'
+      - '.github/workflows/photon16-ea004.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  admission:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check rust/test-ea004-commit.cjs
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin st002_prepare --bin sa001_inventory --bin sa002_reservation --bin sc001_checkpoint --bin ea003_consume --bin ea004_commit
+      - run: node rust/test-ea004-commit.cjs rust/target/release
