@@ -1,0 +1,19 @@
+name: PHOTON-16 EA-002 authenticated acquisition receipt
+on:
+  push:
+    paths:
+      - 'rust/src/bin/ea002_receipt.rs'
+      - 'rust/test-ea002-receipt.cjs'
+      - '.github/workflows/photon16-ea002.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  receipt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check rust/test-ea002-receipt.cjs
+      - run: /usr/bin/openssl version
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin ea002_receipt
+      - run: node rust/test-ea002-receipt.cjs rust/target/release/ea002_receipt
