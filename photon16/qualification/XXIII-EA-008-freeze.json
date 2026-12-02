@@ -1,0 +1,264 @@
+{
+  "schema": "photon16.phase-xxiii.freeze/1",
+  "watermark": ".dlw",
+  "phase": "XXIII-EA-008",
+  "baseline_commit": "114f1c3661fe1aa079ae4840e1ba26ad584bb978",
+  "status": "EXPERIMENTAL_PHASE_CLOSED_WITH_RESERVATIONS",
+  "authority": "HOLD",
+  "prior_freeze": {
+    "commit": "a586dbd80e069a7b98618a8957af854ea4efa54e",
+    "git_blob": "c7d0ca19bd9f1dc76f97d5634f4313697edd86ce"
+  },
+  "reported_assertions": 55010,
+  "combined_phase_xiv_xxiii_count": 218101,
+  "hosted_receipts": [
+    {
+      "phase": "EA-001",
+      "run": 46778099821,
+      "head_sha": "78abeefb56cc9c873e559882020627bc0658896d",
+      "conclusion": "success",
+      "assertions": 1344
+    },
+    {
+      "phase": "EA-002",
+      "run": 46780167926,
+      "head_sha": "bd5458b3b244f7751c98dd82f0377cd6718a4aa5",
+      "conclusion": "success",
+      "assertions": 872
+    },
+    {
+      "phase": "EA-003",
+      "run": 46790980573,
+      "head_sha": "e24a1a761184b84ec5453f1a03b3bb8730ba66bd",
+      "conclusion": "success",
+      "assertions": 864
+    },
+    {
+      "phase": "EA-004",
+      "run": 46792895753,
+      "head_sha": "c410cc1495ae55a9cfee9599ba09a9de74ced634",
+      "conclusion": "success",
+      "assertions": 1416
+    },
+    {
+      "phase": "EA-005",
+      "run": 46887936804,
+      "head_sha": "df7b47879900dcd32a49921eb5c45402a0191585",
+      "conclusion": "success",
+      "assertions": 15552
+    },
+    {
+      "phase": "EA-006",
+      "run": 46890244794,
+      "head_sha": "4fa8025e4cfc62d87759d198b91fabecfac13d2d",
+      "conclusion": "success",
+      "assertions": 30026
+    },
+    {
+      "phase": "EA-007",
+      "run": 46891796034,
+      "head_sha": "114f1c3661fe1aa079ae4840e1ba26ad584bb978",
+      "conclusion": "success",
+      "assertions": 4936
+    }
+  ],
+  "source_pins": [
+    {
+      "path": ".github/workflows/photon16-ea001.yml",
+      "git_blob": "c976dd460700b6ccccecd728a88d1cbb008c6759"
+    },
+    {
+      "path": ".github/workflows/photon16-ea002.yml",
+      "git_blob": "6871c82d997c42cb1ee197186e02e7d4cd263c56"
+    },
+    {
+      "path": ".github/workflows/photon16-ea003.yml",
+      "git_blob": "52e6805171cfd221ff2cf9bd3051b8644497ee34"
+    },
+    {
+      "path": ".github/workflows/photon16-ea004.yml",
+      "git_blob": "07a2c267913c0348c6d7b6fe6335109f0ee1a861"
+    },
+    {
+      "path": ".github/workflows/photon16-ea005.yml",
+      "git_blob": "b368b8d744b754cf0b26d866ed2d988e8f9f417a"
+    },
+    {
+      "path": ".github/workflows/photon16-ea006.yml",
+      "git_blob": "bab1308b6f46f168c0855fa742e7befc0ba70a83"
+    },
+    {
+      "path": ".github/workflows/photon16-ea007.yml",
+      "git_blob": "fd288b82510987584e78edb818b8d045efaeef34"
+    },
+    {
+      "path": "photon16/qualification/WC-008-freeze.html",
+      "git_blob": "3cc3187ea8d7c3b999b3a9e5adbc833396256c13"
+    },
+    {
+      "path": "photon16/qualification/WC-008-freeze.json",
+      "git_blob": "c7d0ca19bd9f1dc76f97d5634f4313697edd86ce"
+    },
+    {
+      "path": "rust/Cargo.toml",
+      "git_blob": "32892fa7f69b0d4f93f2492ea977267a73bd03e3"
+    },
+    {
+      "path": "rust/src/bin/ea001_anchor.rs",
+      "git_blob": "de6a4adcd465775d467bc9b6be41752cb18099ff"
+    },
+    {
+      "path": "rust/src/bin/ea002_receipt.rs",
+      "git_blob": "bb61dead183056d2cab6365785fa66e9428a5c5d"
+    },
+    {
+      "path": "rust/src/bin/ea003_consume.rs",
+      "git_blob": "aee5413cded89cdc148337b0b6a3d0fbf882b5d0"
+    },
+    {
+      "path": "rust/src/bin/ea004_commit.rs",
+      "git_blob": "ea49c3c3ec672189120992bc01978cfd2dd479b8"
+    },
+    {
+      "path": "rust/src/bin/ea005_reconcile.rs",
+      "git_blob": "3615c75a221e37057f5570e1dc6adeae8bdb5de5"
+    },
+    {
+      "path": "rust/src/bin/ea006_gate.rs",
+      "git_blob": "590bc1d4c453ab31a50c523d8066bbd37ec3b9b9"
+    },
+    {
+      "path": "rust/src/bin/mh002_commit.rs",
+      "git_blob": "9ac2c0b65a382eeecfe841b960ff13cf31bd5779"
+    },
+    {
+      "path": "rust/src/bin/sa001_inventory.rs",
+      "git_blob": "d63b92de3c02823b9786c662f1bf11c17b30669c"
+    },
+    {
+      "path": "rust/src/bin/sa002_reservation.rs",
+      "git_blob": "c8cd4613a41e7b4f9469f634417b4d9e16353230"
+    },
+    {
+      "path": "rust/src/bin/sa003_commit.rs",
+      "git_blob": "bf132efb4b081da27f4ba46008616f542e8ab110"
+    },
+    {
+      "path": "rust/src/bin/sa006_reconcile.rs",
+      "git_blob": "af6b346bd0eb74892c398cf3c8d8a76ab6f4b01b"
+    },
+    {
+      "path": "rust/src/bin/sc001_checkpoint.rs",
+      "git_blob": "03ae5c0629148724a36a2bdb15508d1991ad60a3"
+    },
+    {
+      "path": "rust/src/bin/sc002_history.rs",
+      "git_blob": "aca49da96e91ae6e1e3bfd0a2114e94a1bd81edb"
+    },
+    {
+      "path": "rust/src/bin/sc003_successor.rs",
+      "git_blob": "7c02f409205c13e9e474df6a0641e59b37b0a517"
+    },
+    {
+      "path": "rust/src/bin/sc004_commit.rs",
+      "git_blob": "1f4cf07cf9caa7f9d3932584ed00e921ca1840c0"
+    },
+    {
+      "path": "rust/src/bin/sc005_highwater.rs",
+      "git_blob": "88250345470b265ec2ea8ee971679e883d5755b0"
+    },
+    {
+      "path": "rust/src/bin/sc006_gate.rs",
+      "git_blob": "2967bc5a8290baccd9f2c48a254915f039ced5de"
+    },
+    {
+      "path": "rust/src/bin/st002_prepare.rs",
+      "git_blob": "9e32fa4491e59b0edac0e7ba88b07f259af093fd"
+    },
+    {
+      "path": "rust/src/bin/wc004_commit.rs",
+      "git_blob": "dd68a1e3ee7752755132e803b81605bfdfbe9a00"
+    },
+    {
+      "path": "rust/src/custody_lock.rs",
+      "git_blob": "aaf79ef0bd47eabbb194c634ea48295b65f81c20"
+    },
+    {
+      "path": "rust/src/derived_transaction_inventory.rs",
+      "git_blob": "54c7f752e78736c534245920294713d0b3e2acee"
+    },
+    {
+      "path": "rust/src/external_admission.rs",
+      "git_blob": "a62d41143dd4f3d523349dc4fdd9bc1968eb6a85"
+    },
+    {
+      "path": "rust/src/lib.rs",
+      "git_blob": "2cb0918e6c8119077e79d5cc468896b22cfdfc62"
+    },
+    {
+      "path": "rust/src/portable_external.rs",
+      "git_blob": "e6f64d2ac342a44382a854fa5a7cb36a49940c84"
+    },
+    {
+      "path": "rust/src/portable_sha256.rs",
+      "git_blob": "040c2480df8bdb25ece56bd333da10a874dac2e8"
+    },
+    {
+      "path": "rust/src/transaction_retention.rs",
+      "git_blob": "2bfdb5ec20a06a7761ca590c9c4b9ca5b16aadec"
+    },
+    {
+      "path": "rust/src/witness_admission.rs",
+      "git_blob": "3fff1f8c61c9083910b0e29802195e1d25747796"
+    },
+    {
+      "path": "rust/test-ea001-anchor.cjs",
+      "git_blob": "988833fed28c95717c0797c1e8276cad3e62e72e"
+    },
+    {
+      "path": "rust/test-ea002-receipt.cjs",
+      "git_blob": "70d494390a69c9235b6df452a5ca2ade468a6bb5"
+    },
+    {
+      "path": "rust/test-ea003-freshness.cjs",
+      "git_blob": "6b81c01f493366c222eb4ada38684897cc5857fb"
+    },
+    {
+      "path": "rust/test-ea004-commit.cjs",
+      "git_blob": "1d5f1845bcefff1f8bd5b5fad26e485331e94be1"
+    },
+    {
+      "path": "rust/test-ea005-reconcile.cjs",
+      "git_blob": "99b4914a8b9ad8ee07345a88b9307e943728a59f"
+    },
+    {
+      "path": "rust/test-ea006-parity.cjs",
+      "git_blob": "f2e4886959b222660819cd18b5118e83a48f2073"
+    },
+    {
+      "path": "rust/test-ea007-rollback.cjs",
+      "git_blob": "2b8cd8cbfc3393efc4dc88eed1b75e18fdf6db6f"
+    }
+  ],
+  "observations": {
+    "restoration_cases": 2080,
+    "replay_denials": 2016,
+    "retained_external_replays": 32,
+    "complete_restoration_replays": 32
+  },
+  "preserved_phase_iv": {
+    "path": "photon16/qualification/EA-008-freeze.json",
+    "blob": "0ec0c58c388babe39188333b3aa70ec137d77de1"
+  },
+  "reservations": [
+    "EA-001 canonical anchor does not establish independent custody or predecessor existence.",
+    "EA-002 local receipt authentication is not remote acquisition.",
+    "EA-003 caller clock and preprovisioned issuance.",
+    "EA-004 external directory unchanged by publication.",
+    "EA-005 signed statements not archive replay or fresh acquisition.",
+    "EA-006 advisory parity only.",
+    "EA-007 five-directory restoration with retained consumed external reference revives publication; full restoration and reconsumption revives publication.",
+    "Independent custody, trusted time, OS enforcement and actual crash recovery unqualified. Counts are executed checks and mixed cases, not independent proofs."
+  ],
+  "next": "Phase XXIV publication-bound external consumption"
+}
