@@ -1,0 +1,104 @@
+{
+  "schema": "PHOTON16-IF008-FREEZE-V1",
+  "phase": "XXV",
+  "parent": "275aeb9e6ce500f31193082746267ec477d832ab",
+  "previous_freeze": "cbf568f501b8fe88a68e548155a9e092ac9116c1",
+  "authority": "HOLD",
+  "design_milestones": 8,
+  "prior_reported_assertions": 221365,
+  "new_execution_assertions_verified": 0,
+  "model": {
+    "restoration_masks": 128,
+    "lineage_labels": 8,
+    "enumerated_pairs": 1024,
+    "actual_restoration_executions_verified": 0
+  },
+  "independent_custody_domains_qualified": 0,
+  "commits": [
+    {
+      "milestone": "IF-001",
+      "sha": "b5efeaa67cb91543f4fac610a7d7a3c2ec8aa2d8",
+      "message": "IF-001 canonical read-only finality candidate .dlw"
+    },
+    {
+      "milestone": "IF-001",
+      "sha": "17256575833126b1b0cbe44dd85de1d51a5266fc",
+      "message": "IF-001 seven boundary neon finality model .dlw"
+    },
+    {
+      "milestone": "IF-002",
+      "sha": "1cabb0ab5bce76c69f228bee4ac22ba9a707a0c2",
+      "message": "IF-002 pinned Ed25519 finality verifier .dlw"
+    },
+    {
+      "milestone": "IF-002",
+      "sha": "8c56446f540ee090ea2125d57211551715b65b6b",
+      "message": "IF-002 neon distinct signing identity chamber .dlw"
+    },
+    {
+      "milestone": "IF-003",
+      "sha": "4d872afedb6f5e154926afa8de29dd47a05bf6b9",
+      "message": "IF-003 challenge-specific signature domain helper .dlw"
+    },
+    {
+      "milestone": "IF-003",
+      "sha": "c48b2fd61b3114f6d718fdfe8a868dd21eb3ff8e",
+      "message": "IF-003 persistent temporal challenge issuance and consumption .dlw"
+    },
+    {
+      "milestone": "IF-003",
+      "sha": "094eb99c182c582660685d8f2e78d48e4372087b",
+      "message": "IF-003 neon temporal challenge chamber .dlw"
+    },
+    {
+      "milestone": "IF-004",
+      "sha": "a201d9667df34fcd45ef59d942c6ad7295fc2bf7",
+      "message": "IF-004 append-only finality frontier and commitment consumption .dlw"
+    },
+    {
+      "milestone": "IF-004",
+      "sha": "04d7ee11930bf7a6a31503774cf827cadc1d8ec2",
+      "message": "IF-004 neon monotonic finality frontier model .dlw"
+    },
+    {
+      "milestone": "IF-005",
+      "sha": "60c377392f1254df0f28ef2b3c5b744f59f6cbb9",
+      "message": "IF-005 retain original signed challenge bytes and reverify historical prefix .dlw"
+    },
+    {
+      "milestone": "IF-005",
+      "sha": "562e2731ddee7c3668904bb0ebb0732925474fe2",
+      "message": "IF-005 neon original evidence ancestry chamber .dlw"
+    },
+    {
+      "milestone": "IF-006",
+      "sha": "cc81937ef11220701367dad6b3bfc2ece1b0ef7c",
+      "message": "IF-006 externally pinned historical frontier comparison .dlw"
+    },
+    {
+      "milestone": "IF-006",
+      "sha": "857457db7b9c046c5b9f8a594ec33259c13b8472",
+      "message": "IF-006 neon externally pinned frontier comparison .dlw"
+    },
+    {
+      "milestone": "IF-007",
+      "sha": "ba0cd204ea035ec83d39d4eea97ab38508c29ad6",
+      "message": "IF-007 signed frontier advancement candidate and restoration enumeration .dlw"
+    },
+    {
+      "milestone": "IF-007",
+      "sha": "275aeb9e6ce500f31193082746267ec477d832ab",
+      "message": "IF-007 neon signed advancement restoration matrix .dlw"
+    }
+  ],
+  "limitations": [
+    "IF001-IF007 native execution not verified",
+    "Caller clock and trust pins assumed",
+    "IF005 original proof archives required for historical authentication",
+    "IF006 simultaneous restoration of ledger and trust reference undetectable",
+    "IF007 external checkpoint publication not implemented",
+    "Pages deployment unverified",
+    "Git history is not independent immutable custody"
+  ],
+  "watermark": ".dlw"
+}
