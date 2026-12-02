@@ -1,0 +1,262 @@
+{
+  "schema": "photon16.phase-xxii.freeze/1",
+  "watermark": ".dlw",
+  "phase": "WC-008",
+  "baseline_commit": "dfa520f3741b1b022445f0fec4e7ac4e3c69e827",
+  "status": "EXPERIMENTAL_PHASE_CLOSED_WITH_RESERVATIONS",
+  "authority": "HOLD",
+  "prior_freeze": {
+    "commit": "f735c4057bd7e36f4bfb5db5e0a6375bf3ca48c3",
+    "git_blob": "43911c9a1895c038c5a9ed8e3a63c5149da09fb0"
+  },
+  "reported_assertions": 25672,
+  "combined_phase_xiv_xxii_count": 163091,
+  "hosted_receipts": [
+    {
+      "phase": "WC-001",
+      "run": 46756807307,
+      "head_sha": "719dbbbe06a06e185961415c4f5fdbe6b427640f",
+      "conclusion": "success",
+      "assertions": 464
+    },
+    {
+      "phase": "WC-002",
+      "run": 46757452516,
+      "head_sha": "5cbcb393dac943630fd77c1cb45d930d07ad0f91",
+      "conclusion": "success",
+      "assertions": 1488
+    },
+    {
+      "phase": "WC-003",
+      "run": 46762082667,
+      "head_sha": "343842cb7ac4c11d2660230e5f5cd2b4925c2d85",
+      "conclusion": "success",
+      "assertions": 2128
+    },
+    {
+      "phase": "WC-004",
+      "run": 46768078206,
+      "head_sha": "112a32f4ccdb909d1fd4ac1f5e8489f8abb31fb4",
+      "conclusion": "success",
+      "assertions": 1000
+    },
+    {
+      "phase": "WC-005",
+      "run": 46774339194,
+      "head_sha": "a2e00c25b986f38ed2db31bc1d198fdc90ecc1d9",
+      "conclusion": "success",
+      "assertions": 10368
+    },
+    {
+      "phase": "WC-006",
+      "run": 46774935166,
+      "head_sha": "d512bd3ee1b584ed26c66cb655a8b6427bd34688",
+      "conclusion": "success",
+      "assertions": 7400
+    },
+    {
+      "phase": "WC-007",
+      "run": 46775931743,
+      "head_sha": "dfa520f3741b1b022445f0fec4e7ac4e3c69e827",
+      "conclusion": "success",
+      "assertions": 2824
+    }
+  ],
+  "source_pins": [
+    {
+      "path": ".github/workflows/photon16-wc001.yml",
+      "git_blob": "d7018ca38d412f336e152fc93500b9183f917d3d"
+    },
+    {
+      "path": ".github/workflows/photon16-wc002.yml",
+      "git_blob": "e6aab0cdded3ae8bf4f86a0292654c3605755fbe"
+    },
+    {
+      "path": ".github/workflows/photon16-wc003.yml",
+      "git_blob": "61ca1f65c4436a1f69ce47986b2f83ddae7ecf5e"
+    },
+    {
+      "path": ".github/workflows/photon16-wc004.yml",
+      "git_blob": "1ab47971113f927a30f06a07949060030ce4a2fd"
+    },
+    {
+      "path": ".github/workflows/photon16-wc005.yml",
+      "git_blob": "d1bb74565c381cf71f93fabf13632d6a1ee60347"
+    },
+    {
+      "path": ".github/workflows/photon16-wc006.yml",
+      "git_blob": "d62e216faaa3803163e9b9d8eecf17fe8e39ac26"
+    },
+    {
+      "path": ".github/workflows/photon16-wc007.yml",
+      "git_blob": "7cb2fb3bd80862173d51ff504c95c9aa19d93c58"
+    },
+    {
+      "path": "photon16/qualification/MH-008-freeze.html",
+      "git_blob": "90e1190aeeb7bb73439134f56f5158585440cb5b"
+    },
+    {
+      "path": "photon16/qualification/MH-008-freeze.json",
+      "git_blob": "43911c9a1895c038c5a9ed8e3a63c5149da09fb0"
+    },
+    {
+      "path": "rust/Cargo.toml",
+      "git_blob": "32892fa7f69b0d4f93f2492ea977267a73bd03e3"
+    },
+    {
+      "path": "rust/src/bin/mh002_commit.rs",
+      "git_blob": "9ac2c0b65a382eeecfe841b960ff13cf31bd5779"
+    },
+    {
+      "path": "rust/src/bin/sa001_inventory.rs",
+      "git_blob": "d63b92de3c02823b9786c662f1bf11c17b30669c"
+    },
+    {
+      "path": "rust/src/bin/sa002_reservation.rs",
+      "git_blob": "c8cd4613a41e7b4f9469f634417b4d9e16353230"
+    },
+    {
+      "path": "rust/src/bin/sa003_commit.rs",
+      "git_blob": "bf132efb4b081da27f4ba46008616f542e8ab110"
+    },
+    {
+      "path": "rust/src/bin/sa006_reconcile.rs",
+      "git_blob": "af6b346bd0eb74892c398cf3c8d8a76ab6f4b01b"
+    },
+    {
+      "path": "rust/src/bin/sc001_checkpoint.rs",
+      "git_blob": "03ae5c0629148724a36a2bdb15508d1991ad60a3"
+    },
+    {
+      "path": "rust/src/bin/sc002_history.rs",
+      "git_blob": "aca49da96e91ae6e1e3bfd0a2114e94a1bd81edb"
+    },
+    {
+      "path": "rust/src/bin/sc003_successor.rs",
+      "git_blob": "7c02f409205c13e9e474df6a0641e59b37b0a517"
+    },
+    {
+      "path": "rust/src/bin/sc004_commit.rs",
+      "git_blob": "1f4cf07cf9caa7f9d3932584ed00e921ca1840c0"
+    },
+    {
+      "path": "rust/src/bin/sc005_highwater.rs",
+      "git_blob": "88250345470b265ec2ea8ee971679e883d5755b0"
+    },
+    {
+      "path": "rust/src/bin/sc006_gate.rs",
+      "git_blob": "2967bc5a8290baccd9f2c48a254915f039ced5de"
+    },
+    {
+      "path": "rust/src/bin/st002_prepare.rs",
+      "git_blob": "9e32fa4491e59b0edac0e7ba88b07f259af093fd"
+    },
+    {
+      "path": "rust/src/bin/wc001_envelope.rs",
+      "git_blob": "f0361ec651bd3b816ff881d6c33d8dc6d2240cb8"
+    },
+    {
+      "path": "rust/src/bin/wc002_signatures.rs",
+      "git_blob": "ec2e1a4a3f934d6509c219d85d4c4f8467791b9b"
+    },
+    {
+      "path": "rust/src/bin/wc003_highwater.rs",
+      "git_blob": "72645e2b71ab6e7a463176e60a3841bee20b79b5"
+    },
+    {
+      "path": "rust/src/bin/wc004_commit.rs",
+      "git_blob": "dd68a1e3ee7752755132e803b81605bfdfbe9a00"
+    },
+    {
+      "path": "rust/src/bin/wc005_reconcile.rs",
+      "git_blob": "ddfb26cda9064602f24e44b1a69a49b6b81f1182"
+    },
+    {
+      "path": "rust/src/bin/wc006_gate.rs",
+      "git_blob": "4bd3888fc9a121cf89440148d41f1b13279d2e31"
+    },
+    {
+      "path": "rust/src/custody_lock.rs",
+      "git_blob": "aaf79ef0bd47eabbb194c634ea48295b65f81c20"
+    },
+    {
+      "path": "rust/src/derived_transaction_inventory.rs",
+      "git_blob": "54c7f752e78736c534245920294713d0b3e2acee"
+    },
+    {
+      "path": "rust/src/lib.rs",
+      "git_blob": "2cb0918e6c8119077e79d5cc468896b22cfdfc62"
+    },
+    {
+      "path": "rust/src/portable_sha256.rs",
+      "git_blob": "040c2480df8bdb25ece56bd333da10a874dac2e8"
+    },
+    {
+      "path": "rust/src/portable_witness.rs",
+      "git_blob": "6f85c3033650a4902cecd634756003fa9bf6cba0"
+    },
+    {
+      "path": "rust/src/transaction_retention.rs",
+      "git_blob": "2bfdb5ec20a06a7761ca590c9c4b9ca5b16aadec"
+    },
+    {
+      "path": "rust/src/witness_admission.rs",
+      "git_blob": "3fff1f8c61c9083910b0e29802195e1d25747796"
+    },
+    {
+      "path": "rust/test-wc001-envelope.cjs",
+      "git_blob": "7155cb712b299772a350882d5da825417237b838"
+    },
+    {
+      "path": "rust/test-wc002-signatures.cjs",
+      "git_blob": "22c3f6b358717ee97983e3fe3788c82f01a5af65"
+    },
+    {
+      "path": "rust/test-wc003-highwater.cjs",
+      "git_blob": "07b663987c013c5a375a064375287219f968f747"
+    },
+    {
+      "path": "rust/test-wc004-commit.cjs",
+      "git_blob": "7731cdefbc472d4ee98ad98b50ecc90e976f0a38"
+    },
+    {
+      "path": "rust/test-wc005-reconcile.cjs",
+      "git_blob": "d8c5f71b143fff689d14d9b1b0e6a8703e1778f3"
+    },
+    {
+      "path": "rust/test-wc006-parity.cjs",
+      "git_blob": "c1b11bad57c5fd5b6086a4e039f329cf08fcf893"
+    },
+    {
+      "path": "rust/test-wc007-rollback.cjs",
+      "git_blob": "d049825b3412979176cd3f0887880104842502cb"
+    }
+  ],
+  "observations": {
+    "envelope_cases": 224,
+    "signature_cases": 184,
+    "witness_advances": 32,
+    "witnessed_commits": 32,
+    "reconciliation_cases": 3456,
+    "reconciliation_conflicts": 2112,
+    "portable_vectors": 3699,
+    "partial_restoration_denials": 960,
+    "complete_restoration_revivals": 32
+  },
+  "reservations": [
+    "WC-001 canonical declarations and fixed caller pin do not authenticate origin.",
+    "WC-002 verifies exact pinned Ed25519 keys with Linux OpenSSL; coordinated repinning and resigning can pass.",
+    "WC-003 strict adjacent ancestry and common prior envelope, separate local directories, no historical replay or cross-directory atomicity.",
+    "WC-004 predicted checkpoint, intent, reservation and prior-envelope binding under five cooperative locks; proof archived; legacy bypass and auxiliary storage limits unqualified.",
+    "WC-005 separately signed observation statements, not WC-004 archive replay; caller-supplied local reference; no atomic acquisition or freshness challenge.",
+    "WC-006 shared native/WASM advisory gate versus separate BigInt oracle, not cryptographic authentication.",
+    "WC-007 all 30 proper nonempty restoration subsets denied across 32 transactions; complete restoration revives original signed commitment; no competing fully re-signed branch test.",
+    "Independent custody, hostile filesystem and OS enforcement, power-loss recovery unqualified. Counts are executed assertions and inherited mixed checks/cases, not independent proofs."
+  ],
+  "deployment": {
+    "previous_pass": 46774935496,
+    "latest_prior_run": 46775931791,
+    "new_dashboard": "unverified"
+  },
+  "next": "Phase XXIII externally retained witness commitments and acquisition"
+}
