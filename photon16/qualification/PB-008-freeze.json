@@ -1,0 +1,121 @@
+{
+  "schema": "PHOTON16-PB008-FREEZE-V1",
+  "phase": "XXIV",
+  "parent": "dd7ec8be6df4320073369fe0aa584ee8a204af9b",
+  "authority": "HOLD",
+  "design_milestones": 8,
+  "prior_reported_assertions": {
+    "pb001": 2336,
+    "pb002": 928,
+    "cumulative": 221365,
+    "independently_rechecked": false
+  },
+  "model": {
+    "restoration_masks": 64,
+    "lineage_labels": 8,
+    "enumerated_pairs": 512,
+    "actual_restoration_executions_verified": 0
+  },
+  "independent_custody_domains_qualified": 0,
+  "commits": [
+    {
+      "milestone": "PB-001",
+      "sha": "cd8785a9b34f1d37bd0c15d3884a9d6b7887a89f",
+      "message": "PB-001 canonical publication receipt .dlw"
+    },
+    {
+      "milestone": "PB-001",
+      "sha": "f748f50f8e43d801302954a266b08af5f4b6c5b9",
+      "message": "PB-001 canonical publication receipt .dlw"
+    },
+    {
+      "milestone": "PB-001",
+      "sha": "4084f1f6ca0c677725523c764d4fdd8fe6f1bf7a",
+      "message": "PB-001 canonical publication receipt .dlw"
+    },
+    {
+      "milestone": "PB-002",
+      "sha": "6dbcfb785bdd714e4a20a48f18b2026e5344d9b8",
+      "message": "PB-002 create-only publication reservation .dlw"
+    },
+    {
+      "milestone": "PB-002",
+      "sha": "1e3c65223739deb6c5dbea54fe77295c0fe0d344",
+      "message": "PB-002 create-only publication reservation .dlw"
+    },
+    {
+      "milestone": "PB-002",
+      "sha": "f7dec1a1cc403087b90b68337937179f952eb840",
+      "message": "PB-002 create-only publication reservation .dlw"
+    },
+    {
+      "milestone": "PB-003",
+      "sha": "a9a7a3a353ca078ec53c12160fdc6842ab6cf9fb",
+      "message": "PB-003 mandatory publication consumption before local writes .dlw"
+    },
+    {
+      "milestone": "PB-003",
+      "sha": "74444ef50fe9ef5b79cd6c1f26a93cc767a33be7",
+      "message": "PB-003 mandatory publication consumption before local writes .dlw"
+    },
+    {
+      "milestone": "PB-003",
+      "sha": "ce9a592f89488d819b124565931ee4bd63566cf3",
+      "message": "PB-003 mandatory publication consumption before local writes .dlw"
+    },
+    {
+      "milestone": "PB-004",
+      "sha": "af3230dbd79ec025f9cdca95944278dd78080def",
+      "message": "PB-004 bound publication acknowledgment and monotonic highwater .dlw"
+    },
+    {
+      "milestone": "PB-004",
+      "sha": "e14bf4c1a8718a0ff72a22d284d5258e5d6030d8",
+      "message": "PB-004 bound publication acknowledgment and monotonic highwater .dlw"
+    },
+    {
+      "milestone": "PB-004",
+      "sha": "33a5357a9e7a11fabc7737a3489ee0dbf9b53899",
+      "message": "PB-004 bound publication acknowledgment and monotonic highwater .dlw"
+    },
+    {
+      "milestone": "PB-005",
+      "sha": "0ddbdf2f3212b08c4ae6441366ee8bb4434c4e51",
+      "message": "PB-005 observation-only evidence mask classifier .dlw"
+    },
+    {
+      "milestone": "PB-005",
+      "sha": "d880211e6e67b5f2080b9695af68a7131339b7ac",
+      "message": "PB-005 neon observation-only recovery chamber .dlw"
+    },
+    {
+      "milestone": "PB-006",
+      "sha": "2d1b509d670f2ccc21c5c54228e35979edcff07e",
+      "message": "PB-006 bounded retained byte evidence probe .dlw"
+    },
+    {
+      "milestone": "PB-006",
+      "sha": "cc9aa2de24bdff8040d2849bee371b2d85fe9016",
+      "message": "PB-006 six directory restoration model .dlw"
+    },
+    {
+      "milestone": "PB-007",
+      "sha": "78241bef22a93facc7f1362440b6f3d87d5d78b7",
+      "message": "PB-007 six-directory retained witness comparison .dlw"
+    },
+    {
+      "milestone": "PB-007",
+      "sha": "dd7ec8be6df4320073369fe0aa584ee8a204af9b",
+      "message": "PB-007 512-case neon restoration matrix .dlw"
+    }
+  ],
+  "limitations": [
+    "PB003-PB007 native execution not verified in this freeze",
+    "PB005 uses supplied flags",
+    "PB006 reads three directories",
+    "PB007 compares six directories but does not reverify signatures or establish coherent snapshot",
+    "Pages deployment unverified",
+    "Git history is not independent immutable custody"
+  ],
+  "watermark": ".dlw"
+}
