@@ -1,0 +1,18 @@
+name: PHOTON-16 PB-003 mandatory publication consumption
+on:
+  push:
+    paths:
+      - 'rust/src/bin/pb003_commit.rs'
+      - 'rust/test-pb003-commit.cjs'
+      - '.github/workflows/photon16-pb003.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  publication:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check rust/test-pb003-commit.cjs
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin st002_prepare --bin sa001_inventory --bin sa002_reservation --bin sc001_checkpoint --bin ea003_consume --bin pb002_reserve --bin pb003_commit
+      - run: node rust/test-pb003-commit.cjs rust/target/release
