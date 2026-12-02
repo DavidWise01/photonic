@@ -1,0 +1,18 @@
+name: PHOTON-16 EA-003 challenge freshness
+on:
+  push:
+    paths:
+      - 'rust/src/bin/ea003_consume.rs'
+      - 'rust/test-ea003-freshness.cjs'
+      - '.github/workflows/photon16-ea003.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check rust/test-ea003-freshness.cjs
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin ea003_consume
+      - run: node rust/test-ea003-freshness.cjs rust/target/release/ea003_consume
