@@ -1,0 +1,18 @@
+name: PHOTON-16 EA-001 canonical external anchor
+on:
+  push:
+    paths:
+      - 'rust/src/bin/ea001_anchor.rs'
+      - 'rust/test-ea001-anchor.cjs'
+      - '.github/workflows/photon16-ea001.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  anchor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check rust/test-ea001-anchor.cjs
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin ea001_anchor
+      - run: node rust/test-ea001-anchor.cjs rust/target/release/ea001_anchor
