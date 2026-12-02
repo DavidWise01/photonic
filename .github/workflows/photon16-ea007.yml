@@ -1,0 +1,17 @@
+name: PHOTON-16 EA-007 coordinated external restoration
+on:
+  push:
+    paths:
+      - 'rust/test-ea007-rollback.cjs'
+      - '.github/workflows/photon16-ea007.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check rust/test-ea007-rollback.cjs
+      - run: cargo build --release --offline --manifest-path rust/Cargo.toml --bin st002_prepare --bin sa001_inventory --bin sa002_reservation --bin sc001_checkpoint --bin sc002_history --bin ea003_consume --bin ea004_commit
+      - run: node rust/test-ea007-rollback.cjs rust/target/release
