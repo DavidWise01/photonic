@@ -1,0 +1,24 @@
+name: SQ-005 historical restoration qualification
+on:
+  push:
+    paths:
+      - 'qualification/sq005.py'
+      - '.github/workflows/sq005-restoration.yml'
+      - 'photon16/qualification/SQ-005.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  restoration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build frozen native interfaces
+        run: |
+          git fetch --depth=1 origin f09ee048224c69219122298656e65d39d323b14c
+          mkdir -p /tmp/sq005
+          git archive FETCH_HEAD rust | tar -x -C /tmp/sq005
+          cargo generate-lockfile --manifest-path /tmp/sq005/rust/Cargo.toml --offline
+          cargo build --manifest-path /tmp/sq005/rust/Cargo.toml --locked --offline --bin tc001_consumed_release --bin tc002_frontier
+      - name: Execute restoration matrix
+        run: python3 qualification/sq005.py /tmp/sq005/rust/target/debug/tc001_consumed_release /tmp/sq005/rust/target/debug/tc002_frontier
