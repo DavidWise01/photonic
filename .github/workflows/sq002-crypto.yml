@@ -1,0 +1,28 @@
+name: SQ-002 real Ed25519 qualification
+on:
+  push:
+    paths:
+      - '.github/workflows/sq002-crypto.yml'
+      - 'qualification/sq002.rs'
+      - 'photon16/qualification/SQ-002.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  crypto:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract exact frozen implementation
+        run: |
+          git fetch --depth=1 origin f09ee048224c69219122298656e65d39d323b14c
+          mkdir -p /tmp/sq002/src/bin
+          for p in portable_sha256.rs custody_lock.rs bin/tc007_succession.rs; do
+            git show FETCH_HEAD:rust/src/$p > /tmp/sq002/src/$p
+          done
+          sha256sum /tmp/sq002/src/bin/tc007_succession.rs
+          cp qualification/sq002.rs /tmp/sq002/src/bin/harness.rs
+          # Include the exact frozen source in a module; expose only private verifier wrappers.
+          printf '\n#[cfg(test)] pub fn sq_verify(c:&[u8],i:usize,k:&[u8],s:&[u8],p:&str)->std::io::Result<()>{verify(c,i,k,s,p)}\n#[cfg(test)] pub fn sq_ack(c:&[u8],k:&[u8],s:&[u8],p:&str)->std::io::Result<()>{ack_verify(c,k,s,p)}\n' >> /tmp/sq002/src/bin/tc007_succession.rs
+          rustc --edition=2021 --test /tmp/sq002/src/bin/harness.rs -o /tmp/sq002/test
+          /tmp/sq002/test --test-threads=1 --nocapture
