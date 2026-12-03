@@ -1,0 +1,21 @@
+name: ITA-002 persistent registry adversarial qualification
+on:
+  push:
+    paths:
+      - 'qualification/ita002.py'
+      - '.github/workflows/ita002-replay.yml'
+      - 'photon16/qualification/ITA-002.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build native registry and original terminal interfaces
+        run: |
+          cargo generate-lockfile --manifest-path rust/Cargo.toml --offline
+          cargo build --manifest-path rust/Cargo.toml --locked --offline --bin tc004_transition_archive --bin tc005_terminal --bin tc006_terminal_frontier --bin ita001_registry
+      - name: Execute persistent registry scenarios
+        run: python3 qualification/ita002.py rust/target/debug/tc004_transition_archive rust/target/debug/tc005_terminal rust/target/debug/tc006_terminal_frontier rust/target/debug/ita001_registry
