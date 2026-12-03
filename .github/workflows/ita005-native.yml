@@ -1,0 +1,24 @@
+name: ITA-005 gated registry native qualification
+on:
+  push:
+    paths:
+      - 'rust/src/bin/ita005_gated_registry.rs'
+      - '.github/workflows/ita005-native.yml'
+      - 'photon16/qualification/ITA-005.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile gated registry
+        run: |
+          sha256sum rust/src/bin/ita005_gated_registry.rs
+          cargo generate-lockfile --manifest-path rust/Cargo.toml --offline
+          cargo build --manifest-path rust/Cargo.toml --locked --offline --bin ita005_gated_registry
+      - name: Missing arguments fail closed
+        run: |
+          if rust/target/debug/ita005_gated_registry > output.txt 2>&1; then exit 1; fi
+          grep AUTHORITY_HOLD output.txt
