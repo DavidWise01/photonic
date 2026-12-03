@@ -1,0 +1,57 @@
+name: SQ-001R frozen native offline lock qualification
+on:
+  push:
+    paths:
+      - '.github/workflows/sq001r-native.yml'
+      - 'photon16/qualification/SQ-001.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  frozen-native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f09ee048224c69219122298656e65d39d323b14c
+      - name: Record frozen source and toolchain
+        run: |
+          git rev-parse HEAD
+          rustc --version
+          cargo --version
+          /usr/bin/openssl version
+          sha256sum rust/src/bin/tc00*.rs
+      - name: Generate dependency-free lockfile offline
+        run: |
+          cargo generate-lockfile --manifest-path rust/Cargo.toml --offline
+          cat rust/Cargo.lock
+          sha256sum rust/Cargo.lock
+      - name: Compile each frozen interface independently
+        shell: bash
+        run: |
+          set -uo pipefail
+          failures=0
+          for bin in tc001_consumed_release tc002_frontier tc003_advancement tc004_transition_archive tc005_terminal tc006_terminal_frontier tc007_succession; do
+            if cargo build --manifest-path rust/Cargo.toml --locked --offline --bin "$bin"; then
+              echo "BUILD_PASS $bin"
+            else
+              echo "BUILD_FAIL $bin"
+              failures=$((failures+1))
+            fi
+          done
+          test "$failures" -eq 0
+      - name: Execute monotonic preservation unit test
+        if: always()
+        run: cargo test --manifest-path rust/Cargo.toml --locked --offline --bin tc007_succession -- --nocapture
+      - name: Reject missing arguments on all seven binaries
+        if: always()
+        shell: bash
+        run: |
+          set -eu
+          for bin in tc001_consumed_release tc002_frontier tc003_advancement tc004_transition_archive tc005_terminal tc006_terminal_frontier tc007_succession; do
+            if rust/target/debug/"$bin" >sq001-output.txt 2>&1; then
+              echo "UNEXPECTED_SUCCESS $bin"; exit 1
+            fi
+            grep -q AUTHORITY_HOLD sq001-output.txt
+            echo "MISSING_ARGUMENTS_DENIED $bin"
+          done
