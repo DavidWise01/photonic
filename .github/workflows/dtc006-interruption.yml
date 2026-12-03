@@ -1,0 +1,33 @@
+name: DTC-006 controlled signing adversarial qualification
+on:
+  push:
+    paths:
+      - 'qualification/dtc006.py'
+      - '.github/workflows/dtc006-interruption.yml'
+      - 'photon16/qualification/DTC-006.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  signer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build native custody interfaces
+        run: |
+          cargo generate-lockfile --manifest-path rust/Cargo.toml --offline
+          cargo build --manifest-path rust/Cargo.toml --locked --offline --bin tc004_transition_archive --bin tc005_terminal --bin tc006_terminal_frontier --bin ita001_registry --bin dtc001_constitution --bin dtc002_reservation --bin dtc003_quarantine --bin dtc005_controlled_signer
+      - name: Instrument isolated interruption fixture
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('rust/src/bin/dtc005_controlled_signer.rs')
+          s=p.read_text()
+          needle='reserve_before_sign(&roots[2],&rn,body.as_bytes())?;'
+          assert s.count(needle)==1
+          s=s.replace(needle,needle+'\n let _=Command::new("/bin/kill").args(["-KILL",&std::process::id().to_string()]).status();return Err(bad());')
+          Path('rust/src/bin/dtc006_instrumented.rs').write_text(s)
+          PY
+          cargo build --manifest-path rust/Cargo.toml --locked --offline --bin dtc006_instrumented
+      - name: Execute signing adversarial fixtures
+        run: python3 qualification/dtc006.py rust/target/debug/tc004_transition_archive rust/target/debug/tc005_terminal rust/target/debug/tc006_terminal_frontier rust/target/debug/ita001_registry rust/target/debug/dtc001_constitution rust/target/debug/dtc002_reservation rust/target/debug/dtc003_quarantine rust/target/debug/dtc005_controlled_signer rust/target/debug/dtc006_instrumented
