@@ -1,0 +1,25 @@
+name: DTC-003 native quarantine qualification
+on:
+  push:
+    paths:
+      - 'rust/src/bin/dtc003_quarantine.rs'
+      - '.github/workflows/dtc003-native.yml'
+      - 'photon16/qualification/DTC-003.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quarantine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile authenticated quarantine
+        run: |
+          cargo generate-lockfile --manifest-path rust/Cargo.toml --offline
+          cargo build --manifest-path rust/Cargo.toml --locked --offline --bin dtc003_quarantine
+      - name: Enumerate eligibility masks
+        run: cargo test --manifest-path rust/Cargo.toml --locked --offline --bin dtc003_quarantine
+      - name: Missing arguments fail closed
+        run: |
+          if rust/target/debug/dtc003_quarantine > output.txt 2>&1; then exit 1; fi
+          grep AUTHORITY_HOLD output.txt
