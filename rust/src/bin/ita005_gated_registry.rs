@@ -1,0 +1,262 @@
+//! TC-007 signed monotonic terminal succession; observation only. .dlw
+#[path="../portable_sha256.rs"]mod sha;
+#[path="../custody_lock.rs"]mod custody_lock;
+use std::{fs,io::{self,Read,Write},path::Path,process::{Command,Stdio},collections::{BTreeSet,BTreeMap}};
+fn bad()->io::Error{io::Error::new(io::ErrorKind::InvalidData,"certificate denied")}
+fn digest(s:&str)->bool{s.len()==64&&s.bytes().all(|b|b.is_ascii_digit()||matches!(b,b'a'..=b'f'))}
+fn hex(b:&[u8])->String{b.iter().map(|x|format!("{x:02x}")).collect()}
+fn read(p:&Path,cap:u64)->io::Result<Vec<u8>>{let m=fs::symlink_metadata(p)?;if !m.is_file()||m.len()>cap{return Err(bad())}let mut b=Vec::new();fs::File::open(p)?.take(cap+1).read_to_end(&mut b)?;if b.len() as u64!=m.len(){return Err(bad())}Ok(b)}
+fn parse(s:&str)->io::Result<Vec<&str>>{let p:Vec<_>=s.split('\n').collect();if p.len()!=6||p[0]!="DF002-CERTIFICATE-V1"||!digest(p[1])||!digest(p[3])||!digest(p[4])||!p[5].is_empty(){return Err(bad())}let n:u64=p[2].parse().map_err(|_|bad())?;if n==0||n>1024||p[2]!=n.to_string(){return Err(bad())}Ok(p)}
+fn verify(c:&[u8],i:usize,key:&[u8],sig:&[u8],pin:&str)->io::Result<()>{
+ if key.len()!=44||key[..12]!=[0x30,0x2a,0x30,0x05,0x06,0x03,0x2b,0x65,0x70,0x03,0x21,0x00]||sig.len()!=64||hex(&sha::sha256(key))!=pin{return Err(bad())}
+ use std::os::unix::fs::DirBuilderExt;
+ let d=std::env::temp_dir().join(format!("photon16-df002-{}",std::process::id()));fs::DirBuilder::new().mode(0o700).create(&d)?;
+ let result=(||{let k=d.join("key");let s=d.join("sig");let m=d.join("msg");let mut msg=format!("PHOTON16-DF002-SIGNATURE-V1\nF{}\n",i+1).into_bytes();msg.extend_from_slice(c);
+ for (p,b) in [(&k,key),(&s,sig),(&m,msg.as_slice())]{fs::OpenOptions::new().create_new(true).write(true).open(p)?.write_all(b)?;}
+ if !Command::new("/usr/bin/openssl").args(["pkeyutl","-verify","-pubin","-keyform","DER","-inkey"]).arg(k).args(["-rawin","-in"]).arg(m).arg("-sigfile").arg(s).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).status()?.success(){return Err(bad())}Ok(())})();
+ let cleanup=fs::remove_dir_all(&d);result?;cleanup
+}
+fn unhex(s:&str)->io::Result<Vec<u8>>{if s.len()%2!=0||!s.bytes().all(|b|b.is_ascii_digit()||matches!(b,b'a'..=b'f')){return Err(bad())}s.as_bytes().chunks_exact(2).map(|v|u8::from_str_radix(std::str::from_utf8(v).map_err(|_|bad())?,16).map_err(|_|bad())).collect()}
+fn branch<'a>(lines:&mut std::iter::Peekable<std::str::Lines<'a>>,pins:&[String])->io::Result<(String,u8)>{
+ let c=unhex(lines.next().ok_or_else(bad)?)?;let text=String::from_utf8(c).map_err(|_|bad())?;parse(&text)?;
+ let mut m=0u8;let mut last=0usize;
+ while let Some(line)=lines.peek(){if !line.starts_with('F'){break}
+ let p:Vec<_>=lines.next().ok_or_else(bad)?.split(' ').collect();if p.len()!=3{return Err(bad())}
+ let i=match p[0]{"F1"=>1,"F2"=>2,"F3"=>3,_=>return Err(bad())};if i<=last{return Err(bad())}last=i;
+ verify(text.as_bytes(),i-1,&unhex(p[1])?,&unhex(p[2])?,&pins[i-1])?;m|=1<<(i-1);
+ }Ok((text,m))
+}
+fn archive(body:&str,pins:&[String])->io::Result<((String,u64),u8)>{
+ if !body.ends_with('\n'){return Err(bad())}
+ let mut l=body.lines().peekable();if l.next()!=Some("DF003-EVIDENCE-V1"){return Err(bad())}
+ for pin in pins{if l.next()!=Some(pin.as_str()){return Err(bad())}}
+ let (a,x)=branch(&mut l,pins)?;if l.next()!=Some(""){return Err(bad())}let (b,y)=branch(&mut l,pins)?;
+ if l.next().is_some()||a>=b||x&y==0{return Err(bad())}
+ let p=parse(&a)?;let q=parse(&b)?;
+ if p[1..3]!=q[1..3]||p[3..5]==q[3..5]{return Err(bad())}
+ Ok(((p[1].to_string(),p[2].parse().map_err(|_|bad())?),x&y))
+}
+fn index(root:&Path,pins:&[String])->io::Result<BTreeMap<(String,u64),u8>>{
+ let mut out=BTreeMap::new();let mut count=0usize;
+ for entry in fs::read_dir(root)?{let e=entry?;let name=e.file_name();let name=name.to_str().ok_or_else(bad)?;
+ if name=="custody.lock"{continue}let id=name.strip_prefix("conflict-").ok_or_else(bad)?;if !digest(id){return Err(bad())}
+ count+=1;if count>1024{return Err(bad())}
+ let b=read(&e.path(),32768)?;let body=std::str::from_utf8(&b).map_err(|_|bad())?;
+ if hex(&sha::sha256(format!("PHOTON16-DF003-EVIDENCE\0{body}").as_bytes()))!=id{return Err(bad())}
+ let (k,m)=archive(body,pins)?;*out.entry(k).or_insert(0)|=m;
+ }Ok(out)
+}
+fn intersection(n:u32,q:u32,f:u32)->bool{q<=n&&n>0&&q.saturating_mul(2)>n.saturating_add(f)}
+fn reserve(root:&Path,c:&[u8],i:usize,pin:&str)->io::Result<()>{
+ let p=parse(std::str::from_utf8(c).map_err(|_|bad())?)?;
+ let name=format!("reservation-{}-{}-{}",pin,p[1],p[2]);
+ let record=format!("DF005-RESERVATION-V1\nF{}\n{pin}\n{}\n",i+1,hex(c));
+ let path=root.join(name);
+ match fs::OpenOptions::new().write(true).create_new(true).open(&path){
+ Ok(mut f)=>{f.write_all(record.as_bytes())?;f.sync_all()?;fs::File::open(root)?.sync_all()?;},
+ Err(e) if e.kind()==io::ErrorKind::AlreadyExists=>{if read(&path,8192)?!=record.as_bytes(){return Err(bad())}fs::File::open(&path)?.sync_all()?;fs::File::open(root)?.sync_all()?;},
+ Err(e)=>return Err(e)
+ }Ok(())
+}
+fn frontier(root:&Path)->io::Result<String>{
+ let mut entries=BTreeMap::new();
+ for e in fs::read_dir(root)?{let e=e?;let name=e.file_name();let name=name.to_str().ok_or_else(bad)?;
+ if name=="custody.lock"{continue}
+ if !name.starts_with("reservation-")&&!name.starts_with("signature-"){return Err(bad())}
+ if entries.len()>=6144{return Err(bad())}
+ let bytes=read(&e.path(),8192)?;entries.insert(name.to_string(),hex(&sha::sha256(&bytes)));
+ }
+ let mut body=String::from("DF006-SIGNER-FRONTIER-V1\n");for (n,h) in entries{body.push_str(&format!("{n} {h}\n"));}
+ Ok(hex(&sha::sha256(body.as_bytes())))
+}
+fn sign(c:&[u8],i:usize,private:&Path)->io::Result<Vec<u8>>{
+ use std::os::unix::fs::DirBuilderExt;
+ let d=std::env::temp_dir().join(format!("photon16-df006-{}",std::process::id()));fs::DirBuilder::new().mode(0o700).create(&d)?;
+ let result=(||{let m=d.join("msg");let s=d.join("sig");let mut msg=format!("PHOTON16-DF002-SIGNATURE-V1\nF{}\n",i+1).into_bytes();msg.extend_from_slice(c);
+ fs::OpenOptions::new().create_new(true).write(true).open(&m)?.write_all(&msg)?;
+ if !Command::new("/usr/bin/openssl").args(["pkeyutl","-sign","-inkey"]).arg(private).args(["-rawin","-in"]).arg(m).arg("-out").arg(&s).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).status()?.success(){return Err(bad())}
+ read(&s,64)})();
+ let cleanup=fs::remove_dir_all(&d);let bytes=result?;cleanup?;Ok(bytes)
+}
+fn ack_verify(msg:&[u8],key:&[u8],sig:&[u8],pin:&str)->io::Result<()>{
+ if key.len()!=44||key[..12]!=[0x30,0x2a,0x30,0x05,0x06,0x03,0x2b,0x65,0x70,0x03,0x21,0x00]||sig.len()!=64||hex(&sha::sha256(key))!=pin{return Err(bad())}
+ use std::os::unix::fs::DirBuilderExt;
+ let d=std::env::temp_dir().join(format!("photon16-df007-{}",std::process::id()));fs::DirBuilder::new().mode(0o700).create(&d)?;
+ let result=(||{let k=d.join("key");let s=d.join("sig");let m=d.join("msg");
+ for (p,b) in [(&k,key),(&s,sig),(&m,msg)]{fs::OpenOptions::new().create_new(true).write(true).open(p)?.write_all(b)?;}
+ if !Command::new("/usr/bin/openssl").args(["pkeyutl","-verify","-pubin","-keyform","DER","-inkey"]).arg(k).args(["-rawin","-in"]).arg(m).arg("-sigfile").arg(s).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).status()?.success(){return Err(bad())}Ok(())})();
+ let cleanup=fs::remove_dir_all(&d);result?;cleanup
+}
+fn acknowledgment(c:&[u8],i:usize,pin:&str,sig:&[u8],next:&str)->String{
+ format!("PHOTON16-DF007-ACK-V1\nF{}\n{pin}\n{}\n{}\n{next}\n",i+1,hex(&sha::sha256(c)),hex(&sha::sha256(sig)))
+}
+fn consumption_frontier(cr:&Path,sr:&Path,pins:&[String],ack_pin:&str,keys:&[Vec<u8>],addition:Option<(&str,&[u8])>)->io::Result<(usize,String)>{
+ let mut entries=BTreeMap::new();
+ for e in fs::read_dir(cr)?{let e=e?;let name=e.file_name();let name=name.to_str().ok_or_else(bad)?;
+ if name=="custody.lock"{continue}
+ let id=name.strip_prefix("consumed-").ok_or_else(bad)?;if !digest(id)||entries.len()>=3072{return Err(bad())}
+ let bytes=read(&e.path(),16384)?;let text=std::str::from_utf8(&bytes).map_err(|_|bad())?;let v:Vec<_>=text.split('\n').collect();
+ if v.len()!=8||v[0]!="TC001-CONSUMED-V1"||v[1]!=id||!v[7].is_empty(){return Err(bad())}
+ let c=unhex(v[2])?;let sig=unhex(v[3])?;let msg=unhex(v[4])?;let ak=unhex(v[5])?;let asig=unhex(v[6])?;
+ let p=parse(std::str::from_utf8(&c).map_err(|_|bad())?)?;
+ let m:Vec<_>=std::str::from_utf8(&msg).map_err(|_|bad())?.split('\n').collect();
+ if m.len()!=7||m[0]!="PHOTON16-DF007-ACK-V1"||!digest(m[5])||!m[6].is_empty(){return Err(bad())}
+ let i=match m[1]{"F1"=>0,"F2"=>1,"F3"=>2,_=>return Err(bad())};
+ let logical=format!("PHOTON16-TC001-LOGICAL-V1\n{}\n{}\n{}\n",pins[i],p[1],p[2]);
+ if hex(&sha::sha256(logical.as_bytes()))!=id||acknowledgment(&c,i,&pins[i],&sig,m[5]).as_bytes()!=msg{return Err(bad())}
+ verify(&c,i,&keys[i],&sig,&pins[i])?;ack_verify(&msg,&ak,&asig,ack_pin)?;
+ let reservation=format!("DF005-RESERVATION-V1\nF{}\n{}\n{}\n",i+1,pins[i],hex(&c));
+ if read(&sr.join(format!("reservation-{}-{}-{}",pins[i],p[1],p[2])),8192)?!=reservation.as_bytes()||read(&sr.join(format!("signature-{}-{}-{}",pins[i],p[1],p[2])),64)?!=sig{return Err(bad())}
+ entries.insert(id.to_string(),hex(&sha::sha256(&bytes)));
+ }
+ if let Some((id,bytes))=addition{if entries.len()>=3072||entries.insert(id.to_string(),hex(&sha::sha256(bytes))).is_some(){return Err(bad())}}
+ let n=entries.len();let mut body=format!("TC002-CONSUMPTION-FRONTIER-V1\n{n}\n{}\n{}\n{}\n{ack_pin}\n",pins[0],pins[1],pins[2]);
+ for (id,h) in entries{body.push_str(&format!("{id} {h}\n"));}
+ Ok((n,hex(&sha::sha256(body.as_bytes()))))
+}
+fn inventory_hash(entries:&BTreeMap<String,String>,pins:&[String],ack:&str)->String{
+ let mut body=format!("TC002-CONSUMPTION-FRONTIER-V1\n{}\n{}\n{}\n{}\n{ack}\n",entries.len(),pins[0],pins[1],pins[2]);
+ for (id,h) in entries{body.push_str(&format!("{id} {h}\n"));}hex(&sha::sha256(body.as_bytes()))
+}
+fn replay(ar:&Path,cr:&Path,pins:&[String],ack:&str)->io::Result<(usize,String)>{
+ let mut records=BTreeMap::new();
+ for e in fs::read_dir(ar)?{let e=e?;let name=e.file_name();let name=name.to_str().ok_or_else(bad)?;if name=="custody.lock"{continue}
+ let id=name.strip_prefix("advance-").ok_or_else(bad)?;if !digest(id)||records.len()>=3072{return Err(bad())}
+ let b=read(&e.path(),8192)?;let v:Vec<_>=std::str::from_utf8(&b).map_err(|_|bad())?.split('\n').collect();
+ if v.len()!=5||v[0]!="TC004-ADVANCE-V1"||!v[4].is_empty(){return Err(bad())}
+ let msg=unhex(v[1])?;let key=unhex(v[2])?;let sig=unhex(v[3])?;ack_verify(&msg,&key,&sig,ack)?;
+ let t:Vec<_>=std::str::from_utf8(&msg).map_err(|_|bad())?.split('\n').collect();
+ if t.len()!=8||t[0]!="PHOTON16-TC003-ADVANCE-V1"||t[5]!=id||!t[7].is_empty()||![t[1],t[2],t[6]].iter().all(|x|digest(x)){return Err(bad())}
+ let n:usize=t[3].parse().map_err(|_|bad())?;if n>=3072||t[3]!=n.to_string()||t[4]!=(n+1).to_string(){return Err(bad())}
+ if records.insert(n,(t[1].to_string(),t[2].to_string(),id.to_string(),t[6].to_string())).is_some(){eprintln!("COMPETING_SUCCESSORS_HOLD");return Err(bad())}
+ }
+ let mut entries=BTreeMap::new();for (n,(old,new,id,h)) in records{
+ if n!=entries.len()||old!=inventory_hash(&entries,pins,ack){eprintln!("MISSING_ADVANCEMENT_ANCESTRY_HOLD");return Err(bad())}
+ let bytes=read(&cr.join(format!("consumed-{id}")),16384).map_err(|e|{eprintln!("INTERRUPTED_OR_MISSING_CONSUMPTION_HOLD");e})?;
+ if hex(&sha::sha256(&bytes))!=h||entries.insert(id,h).is_some()||new!=inventory_hash(&entries,pins,ack){return Err(bad())}
+ }Ok((entries.len(),inventory_hash(&entries,pins,ack)))
+}
+fn signed_record(b:&[u8],tag:&str,msg:&str,pin:&str)->io::Result<()>{
+ let v:Vec<_>=std::str::from_utf8(b).map_err(|_|bad())?.split('\n').collect();
+ if v.len()!=5||v[0]!=tag||!v[4].is_empty()||unhex(v[1])?!=msg.as_bytes(){return Err(bad())}
+ ack_verify(msg.as_bytes(),&unhex(v[2])?,&unhex(v[3])?,pin)
+}
+fn optional(root:&Path,name:&str)->io::Result<Option<Vec<u8>>>{
+ let p=root.join(name);match fs::symlink_metadata(&p){Ok(_)=>Ok(Some(read(&p,8192)?)),Err(e) if e.kind()==io::ErrorKind::NotFound=>Ok(None),Err(e)=>Err(e)}
+}
+fn terminal(sr:&Path,cr:&Path,ar:&Path,tr:&Path,pins:&[String],ack:&str,recipient:&str,keys:&[Vec<u8>])->io::Result<([usize;3],String,String)>{
+ let (n,h)=consumption_frontier(cr,sr,pins,ack,keys,None)?;
+ if replay(ar,cr,pins,ack)?!=(n,h.clone()){return Err(bad())}
+ let mut records=BTreeMap::new();let mut expected=BTreeSet::new();let mut counts=[0usize;3];
+ for e in fs::read_dir(cr)?{let e=e?;let name=e.file_name();let name=name.to_str().ok_or_else(bad)?;if name=="custody.lock"{continue}
+ let id=name.strip_prefix("consumed-").ok_or_else(bad)?;if !digest(id){return Err(bad())}
+ let c=read(&e.path(),16384)?;let p=read(&ar.join(format!("advance-{id}")),8192)?;
+ let v:Vec<_>=std::str::from_utf8(&p).map_err(|_|bad())?.split('\n').collect();
+ let msg=unhex(v[1])?;let t:Vec<_>=std::str::from_utf8(&msg).map_err(|_|bad())?.split('\n').collect();
+ let ch=hex(&sha::sha256(&c));let ph=hex(&sha::sha256(&p));
+ let post=format!("PHOTON16-TC005-POST-V1\n{id}\n{}\n{ch}\n{ph}\n",t[2]);
+ let pn=format!("post-{id}");let dn=format!("delivery-{id}");
+ let pb=optional(tr,&pn)?;let db=optional(tr,&dn)?;
+ let (ah,dh,state)=match (pb,db){
+ (None,None)=>("-".to_string(),"-".to_string(),0),
+ (None,Some(_))=>return Err(bad()),
+ (Some(b),d)=>{signed_record(&b,"TC005-POST-V1",&post,ack)?;expected.insert(pn);
+ let ah=hex(&sha::sha256(&b));
+ match d{None=>(ah,"-".to_string(),1),Some(bd)=>{
+ let rv:Vec<_>=std::str::from_utf8(&c).map_err(|_|bad())?.split('\n').collect();
+ let delivery=format!("PHOTON16-TC005-DELIVERY-V1\n{id}\n{ah}\n{}\n",hex(&sha::sha256(&unhex(rv[3])?)));
+ signed_record(&bd,"TC005-DELIVERY-V1",&delivery,recipient)?;expected.insert(dn);
+ (ah,hex(&sha::sha256(&bd)),2)}}}
+ };
+ counts[state]+=1;records.insert(id.to_string(),format!("{ch} {ph} {ah} {dh}"));
+ }
+ let mut seen=0usize;for e in fs::read_dir(tr)?{let e=e?;let name=e.file_name();let name=name.to_str().ok_or_else(bad)?;if name=="custody.lock"{continue}
+ seen+=1;if seen>6144||!expected.remove(name){return Err(bad())}}
+ if !expected.is_empty()||records.len()!=n{return Err(bad())}
+ let mut body=format!("TC006-TERMINAL-FRONTIER-V1\n{n}\n{h}\n{}\n{}\n{}\n{ack}\n{recipient}\n",pins[0],pins[1],pins[2]);
+ for (id,row) in records{body.push_str(&format!("{id} {row}\n"));}
+ Ok((counts,hex(&sha::sha256(body.as_bytes())),body))
+}
+fn snapshot(body:&str,pins:&[String],ack:&str,recipient:&str)->io::Result<BTreeMap<String,[String;4]>>{
+ let mut l=body.split('\n');if l.next()!=Some("TC006-TERMINAL-FRONTIER-V1"){return Err(bad())}
+ let ns=l.next().ok_or_else(bad)?;let n:usize=ns.parse().map_err(|_|bad())?;
+ if n>3072||ns!=n.to_string()||!l.next().is_some_and(digest){return Err(bad())}
+ for p in pins.iter().map(String::as_str).chain([ack,recipient]){if l.next()!=Some(p){return Err(bad())}}
+ let mut rows=BTreeMap::new();let mut prev=String::new();
+ for _ in 0..n{let v:Vec<_>=l.next().ok_or_else(bad)?.split(' ').collect();
+ if v.len()!=5||!v[..3].iter().all(|p|digest(p))||v[0]<=prev.as_str()||!v[3..].iter().all(|p|*p=="-"||digest(p))||v[3]=="-"&&v[4]!="-"{return Err(bad())}
+ prev=v[0].to_string();rows.insert(prev.clone(),[v[1].into(),v[2].into(),v[3].into(),v[4].into()]);}
+ if l.next()!=Some("")||l.next().is_some(){return Err(bad())}Ok(rows)
+}
+fn monotonic(old:&BTreeMap<String,[String;4]>,new:&BTreeMap<String,[String;4]>)->bool{
+ old.iter().all(|(id,a)|new.get(id).is_some_and(|b|a.iter().zip(b).all(|(x,y)|x=="-"||x==y)))
+}
+fn hash(b:&[u8])->String{hex(&sha::sha256(b))}
+fn registry(root:&Path,genesis:&str,pins:&[String],ack:&str,recipient:&str,pin:&str)->io::Result<(usize,String,String)>{
+ let mut n=0;for e in fs::read_dir(root)?{let e=e?;if e.file_name()=="custody.lock"{continue}n+=1;if n>1024{return Err(bad())}}
+ let mut head=genesis.to_string();let mut prev="0".repeat(64);
+ for seq in 1..=n{
+ let b=read(&root.join(format!("succession-{seq}")),4400000)?;
+ let v:Vec<_>=std::str::from_utf8(&b).map_err(|_|bad())?.split('\n').collect();
+ if v.len()!=9||v[0]!="ITA001-REGISTRY-V1"||v[1]!=seq.to_string()||v[2]!=prev||!v[8].is_empty(){return Err(bad())}
+ let old=unhex(v[3])?;let new=unhex(v[4])?;let m=unhex(v[5])?;let k=unhex(v[6])?;let sig=unhex(v[7])?;
+ let h=hash(&new);if hash(&old)!=head||h==head{return Err(bad())}
+ let o=snapshot(std::str::from_utf8(&old).map_err(|_|bad())?,pins,ack,recipient)?;
+ let x=snapshot(std::str::from_utf8(&new).map_err(|_|bad())?,pins,ack,recipient)?;
+ if !monotonic(&o,&x)||m!=format!("PHOTON16-TC007-SUCCESSION-V1\n{head}\n{h}\n{}\n{}\n",o.len(),x.len()).as_bytes(){return Err(bad())}
+ ack_verify(&m,&k,&sig,pin)?;head=h;prev=hash(&b);
+ }Ok((n,head,prev))
+}
+fn witness_message(genesis:&str,n:usize,head:&str,record:&str,prev:&str,ids:&str)->String{
+ format!("PHOTON16-ITA003-HIGHWATER-V1\n{genesis}\n{n}\n{head}\n{record}\n{prev}\n{ids}\n")
+}
+fn witness_gate(r:&Path,w:&Path,genesis:&str,n:usize,ids:&str,external:&str,expected:&str)->io::Result<()>{
+ let mut count=0usize;
+ for e in fs::read_dir(w)?{let e=e?;if e.file_name()=="custody.lock"{continue}count+=1;if count>1024{return Err(bad())}}
+ if count!=n{return Err(bad())}
+ let mut prev="0".repeat(64);
+ for seq in 1..=count{
+ let b=read(&w.join(format!("witness-{seq}")),8192)?;
+ let v:Vec<_>=std::str::from_utf8(&b).map_err(|_|bad())?.split('\n').collect();
+ if v.len()!=5||v[0]!="ITA003-WITNESS-V1"||!v[4].is_empty(){return Err(bad())}
+ let rb=read(&r.join(format!("succession-{seq}")),4400000)?;
+ let rv:Vec<_>=std::str::from_utf8(&rb).map_err(|_|bad())?.split('\n').collect();
+ if rv.len()!=9{return Err(bad())}
+ let m=witness_message(genesis,seq,&hash(&unhex(rv[4])?),&hash(&rb),&prev,ids);
+ if unhex(v[1])?!=m.as_bytes(){return Err(bad())}
+ ack_verify(m.as_bytes(),&unhex(v[2])?,&unhex(v[3])?,external)?;
+ prev=hash(&b);
+ }
+ if prev!=expected{return Err(bad())}Ok(())
+}
+fn run()->io::Result<()>{
+ // ITA001 arguments plus witness directory, external key pin, expected witness digest
+ let a:Vec<_>=std::env::args().collect();if a.len()!=25{return Err(bad())}
+ let pins=&a[6..9];let ack=&a[9];let recipient=&a[10];let pin=&a[15];
+ if !a[5..11].iter().all(|p|digest(p))||a[6..11].iter().collect::<BTreeSet<_>>().len()!=5||!digest(pin)||a[6..11].contains(pin)||!digest(&a[20])||!digest(&a[21]){return Err(bad())}
+ let mut roots:Vec<_>=a[1..5].iter().map(fs::canonicalize).collect::<io::Result<_>>()?;roots.push(fs::canonicalize(&a[19])?);roots.push(fs::canonicalize(&a[22])?);
+ for i in 0..6{for j in i+1..6{if roots[i].starts_with(&roots[j])||roots[j].starts_with(&roots[i]){return Err(bad())}}}
+ let _s=custody_lock::CustodyLock::acquire(&roots[0])?;let _c=custody_lock::CustodyLock::acquire(&roots[1])?;let _a=custody_lock::CustodyLock::acquire(&roots[2])?;let _t=custody_lock::CustodyLock::acquire(&roots[3])?;let _r=custody_lock::CustodyLock::acquire(&roots[4])?;
+ let _w=custody_lock::CustodyLock::acquire(&roots[5])?;
+ if !digest(&a[23])||!digest(&a[24])||a[6..11].contains(&a[23])||pin==&a[23]{return Err(bad())}
+ let ids=hash(a[6..11].iter().chain([pin,&a[23]]).cloned().collect::<Vec<_>>().join("\n").as_bytes());
+ let (n,head,prev)=registry(&roots[4],&a[20],pins,ack,recipient,pin)?;
+ if prev!=a[21]||head!=a[5]{return Err(bad())}
+ witness_gate(&roots[4],&roots[5],&a[20],n,&ids,&a[23],&a[24])?;
+ let keys:Vec<Vec<u8>>=a[11..14].iter().map(|p|read(Path::new(p),44)).collect::<io::Result<_>>()?;
+ for (i,k) in keys.iter().enumerate(){if k.len()!=44||hash(k)!=pins[i]{return Err(bad())}}
+ let (_,h,body)=terminal(&roots[0],&roots[1],&roots[2],&roots[3],pins,ack,recipient,&keys)?;
+ if a[18]=="audit"{if h!=head{return Err(bad())}println!("REGISTRY {n} {head} {prev} AUTHORITY_HOLD");return Ok(())}
+ let old=read(Path::new(&a[14]),1100000)?;if hash(&old)!=head||h==head||n>=1024{return Err(bad())}
+ let o=snapshot(std::str::from_utf8(&old).map_err(|_|bad())?,pins,ack,recipient)?;let x=snapshot(&body,pins,ack,recipient)?;
+ if !monotonic(&o,&x){return Err(bad())}
+ let m=format!("PHOTON16-TC007-SUCCESSION-V1\n{head}\n{h}\n{}\n{}\n",o.len(),x.len());
+ if a[18]=="propose"{print!("{m}");return Ok(())}if a[18]!="retain"{return Err(bad())}
+ let k=read(Path::new(&a[16]),44)?;let sig=read(Path::new(&a[17]),64)?;ack_verify(m.as_bytes(),&k,&sig,pin)?;
+ let b=format!("ITA001-REGISTRY-V1\n{}\n{prev}\n{}\n{}\n{}\n{}\n{}\n",n+1,hex(&old),hex(body.as_bytes()),hex(m.as_bytes()),hex(&k),hex(&sig));
+ if b.len()>4400000{return Err(bad())}let path=roots[4].join(format!("succession-{}",n+1));
+ let mut f=fs::OpenOptions::new().create_new(true).write(true).open(&path)?;f.write_all(b.as_bytes())?;f.sync_all()?;fs::File::open(&roots[4])?.sync_all()?;
+ if read(&path,4400000)?!=b.as_bytes()||registry(&roots[4],&a[20],pins,ack,recipient,pin)?!=(n+1,h.clone(),hash(b.as_bytes())){return Err(bad())}
+ println!("RETAINED {} {h} {} AUTHORITY_HOLD",n+1,hash(b.as_bytes()));Ok(())
+}
+fn main(){if let Err(e)=run(){eprintln!("{e} AUTHORITY_HOLD");std::process::exit(1)}}
