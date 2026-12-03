@@ -1,0 +1,24 @@
+name: SQ-003 persistent consumption replay
+on:
+  push:
+    paths:
+      - 'qualification/sq003.py'
+      - '.github/workflows/sq003-replay.yml'
+      - 'photon16/qualification/SQ-003.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build exact frozen source
+        run: |
+          git fetch --depth=1 origin f09ee048224c69219122298656e65d39d323b14c
+          mkdir -p /tmp/sq003
+          git archive FETCH_HEAD rust | tar -x -C /tmp/sq003
+          cargo generate-lockfile --manifest-path /tmp/sq003/rust/Cargo.toml --offline
+          cargo build --manifest-path /tmp/sq003/rust/Cargo.toml --locked --offline --bin tc001_consumed_release
+      - name: Execute persistent subprocess fixtures
+        run: python3 qualification/sq003.py /tmp/sq003/rust/target/debug/tc001_consumed_release
