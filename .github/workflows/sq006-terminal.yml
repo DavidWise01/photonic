@@ -1,0 +1,24 @@
+name: SQ-006 terminal evidence qualification
+on:
+  push:
+    paths:
+      - 'qualification/sq006.py'
+      - '.github/workflows/sq006-terminal.yml'
+      - 'photon16/qualification/SQ-006.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  terminal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build frozen terminal interfaces
+        run: |
+          git fetch --depth=1 origin f09ee048224c69219122298656e65d39d323b14c
+          mkdir -p /tmp/sq006
+          git archive FETCH_HEAD rust | tar -x -C /tmp/sq006
+          cargo generate-lockfile --manifest-path /tmp/sq006/rust/Cargo.toml --offline
+          cargo build --manifest-path /tmp/sq006/rust/Cargo.toml --locked --offline --bin tc004_transition_archive --bin tc005_terminal --bin tc006_terminal_frontier
+      - name: Execute signed terminal fixtures
+        run: python3 qualification/sq006.py /tmp/sq006/rust/target/debug/tc004_transition_archive /tmp/sq006/rust/target/debug/tc005_terminal /tmp/sq006/rust/target/debug/tc006_terminal_frontier
