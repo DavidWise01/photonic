@@ -1,0 +1,21 @@
+name: ITA-006 mandatory witness adversarial qualification
+on:
+  push:
+    paths:
+      - 'qualification/ita006.py'
+      - '.github/workflows/ita006-gate.yml'
+      - 'photon16/qualification/ITA-006.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build native admission interfaces
+        run: |
+          cargo generate-lockfile --manifest-path rust/Cargo.toml --offline
+          cargo build --manifest-path rust/Cargo.toml --locked --offline --bin tc004_transition_archive --bin tc005_terminal --bin tc006_terminal_frontier --bin ita001_registry --bin ita003_witness --bin ita005_gated_registry
+      - name: Execute multi epoch gate and legacy fixtures
+        run: python3 qualification/ita006.py rust/target/debug/tc004_transition_archive rust/target/debug/tc005_terminal rust/target/debug/tc006_terminal_frontier rust/target/debug/ita001_registry rust/target/debug/ita003_witness rust/target/debug/ita005_gated_registry
