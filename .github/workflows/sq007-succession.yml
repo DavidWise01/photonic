@@ -1,0 +1,24 @@
+name: SQ-007 signed succession qualification
+on:
+  push:
+    paths:
+      - 'qualification/sq007.py'
+      - '.github/workflows/sq007-succession.yml'
+      - 'photon16/qualification/SQ-007.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  succession:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build frozen succession interfaces
+        run: |
+          git fetch --depth=1 origin f09ee048224c69219122298656e65d39d323b14c
+          mkdir -p /tmp/sq007
+          git archive FETCH_HEAD rust | tar -x -C /tmp/sq007
+          cargo generate-lockfile --manifest-path /tmp/sq007/rust/Cargo.toml --offline
+          cargo build --manifest-path /tmp/sq007/rust/Cargo.toml --locked --offline --bin tc004_transition_archive --bin tc005_terminal --bin tc006_terminal_frontier --bin tc007_succession
+      - name: Execute signed succession fixtures
+        run: python3 qualification/sq007.py /tmp/sq007/rust/target/debug/tc004_transition_archive /tmp/sq007/rust/target/debug/tc005_terminal /tmp/sq007/rust/target/debug/tc006_terminal_frontier /tmp/sq007/rust/target/debug/tc007_succession
