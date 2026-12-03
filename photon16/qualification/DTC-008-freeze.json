@@ -1,0 +1,105 @@
+{
+  "schema": "PHOTON16-DTC008-FREEZE-V1",
+  "phase": "XXX",
+  "previous_freeze": "a0cbe117530c1e4fd4b4fe18f6437b1abfa7045e",
+  "authority": "HOLD",
+  "prior_reported_checks": 221365,
+  "prior_mixed_targets": 129,
+  "phase_mixed_targets": 49,
+  "combined_mixed_targets": 178,
+  "additional_inherited_unit_test_invocations": 4,
+  "counting": "one build, one test step, one smoke per DTC001/002/003/005; inherited SHA tests not counted separately; DTC004/006 scenario markers exclude setup; DTC007 build and smoke only",
+  "identities": 9,
+  "independent_custody_domains_qualified": 0,
+  "evidence": [
+    {
+      "milestone": "DTC-001",
+      "path": "rust/src/bin/dtc001_constitution.rs",
+      "commit": "798e4a2bef0fccdd291b242ed5457971f171af5a",
+      "run": 47155556345,
+      "job": 144428465327,
+      "targets": 3,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "DTC-002",
+      "path": "rust/src/bin/dtc002_reservation.rs",
+      "commit": "e1cd129ea5c5206416ae75acb1712445d1619537",
+      "run": 47158459782,
+      "job": 144438910547,
+      "targets": 3,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "DTC-003",
+      "path": "rust/src/bin/dtc003_quarantine.rs",
+      "commit": "6224b077b7de22beed9d64d805e7d10ceda9ed4a",
+      "run": 47159527138,
+      "job": 144442802212,
+      "targets": 3,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "DTC-004",
+      "path": "qualification/dtc004.py",
+      "commit": "f5b6d4e94e17cfe8766cfe42967f3646f64a8ef4",
+      "run": 47170437783,
+      "job": 144481988203,
+      "targets": 18,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "DTC-005",
+      "path": "rust/src/bin/dtc005_controlled_signer.rs",
+      "commit": "6748e77675124b2117a59cf479a6ab19f0362093",
+      "run": 47197325411,
+      "job": 144578958680,
+      "targets": 3,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "DTC-006",
+      "path": "qualification/dtc006.py",
+      "commit": "a08b9807d0b3bf1f4ea722ec8459f36860d9a787",
+      "run": 47201158345,
+      "job": 144592852849,
+      "targets": 17,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "DTC-007",
+      "path": "rust/src/bin/dtc007_certificate_registry.rs",
+      "commit": "21f2773bb059b56afee0ba6f907e780bc224baf5",
+      "run": 47203568143,
+      "job": 144601498173,
+      "targets": 2,
+      "conclusion": "success",
+      "log_observed": true
+    }
+  ],
+  "failures": [
+    {
+      "run": 47158459717,
+      "classification": "Chromium acceptance failed; deployment skipped",
+      "later_success": 47159527111
+    }
+  ],
+  "limits": [
+    "DTC007 authentic positive retention and multi-epoch replay unexecuted",
+    "joint evidence and pin rollback demonstrated",
+    "direct signing-key access outside controlled interface",
+    "one instrumented SIGKILL boundary, not power-loss qualification",
+    "caller supplied previous distributed commitment and external pin",
+    "historical interfaces can bypass newer gates",
+    "no independent administration established",
+    "selected milestone evidence, not exhaustive history",
+    "freeze deployment unverified"
+  ],
+  "watermark": ".dlw"
+}
