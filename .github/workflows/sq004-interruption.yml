@@ -1,0 +1,27 @@
+name: SQ-004 forced process interruption
+on:
+  push:
+    paths:
+      - '.github/workflows/sq004-interruption.yml'
+      - 'qualification/sq004*.py'
+      - 'photon16/qualification/SQ-004.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  interruption:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract frozen source and instrument temporary copy
+        run: |
+          git fetch --depth=1 origin f09ee048224c69219122298656e65d39d323b14c
+          mkdir -p /tmp/sq004
+          git archive FETCH_HEAD rust | tar -x -C /tmp/sq004
+          sha256sum /tmp/sq004/rust/src/bin/tc001_consumed_release.rs
+          python3 qualification/sq004_instrument.py /tmp/sq004/rust/src/bin/tc001_consumed_release.rs
+          sha256sum /tmp/sq004/rust/src/bin/tc001_consumed_release.rs
+          cargo generate-lockfile --manifest-path /tmp/sq004/rust/Cargo.toml --offline
+          cargo build --manifest-path /tmp/sq004/rust/Cargo.toml --locked --offline --bin tc001_consumed_release
+      - name: Execute forced SIGKILL fixtures
+        run: python3 qualification/sq004.py /tmp/sq004/rust/target/debug/tc001_consumed_release
