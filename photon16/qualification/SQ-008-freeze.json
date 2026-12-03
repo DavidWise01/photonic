@@ -1,0 +1,164 @@
+{
+  "schema": "PHOTON16-SQ008-FREEZE-V1",
+  "phase": "XXVIII",
+  "frozen_source": "f09ee048224c69219122298656e65d39d323b14c",
+  "authority": "HOLD",
+  "prior_reported_checks": 221365,
+  "successful_qualification_targets": 77,
+  "counts_are_mixed_build_smoke_and_scenario_targets": true,
+  "observed_runs": [
+    {
+      "milestone": "SQ-001R",
+      "run_id": 47024364260,
+      "job_id": 143973503662,
+      "targets": 15,
+      "conclusion": "success",
+      "log_marker_observed": true
+    },
+    {
+      "milestone": "SQ-002",
+      "run_id": 47028295994,
+      "job_id": 143986585480,
+      "targets": 12,
+      "conclusion": "success",
+      "log_marker_observed": true
+    },
+    {
+      "milestone": "SQ-003",
+      "run_id": 47032477122,
+      "job_id": 144000453885,
+      "targets": 8,
+      "conclusion": "success",
+      "log_marker_observed": true
+    },
+    {
+      "milestone": "SQ-004",
+      "run_id": 47110028460,
+      "job_id": 144266005561,
+      "targets": 8,
+      "conclusion": "success",
+      "log_marker_observed": true
+    },
+    {
+      "milestone": "SQ-005",
+      "run_id": 47116250407,
+      "job_id": 144287934030,
+      "targets": 11,
+      "conclusion": "success",
+      "log_marker_observed": true
+    },
+    {
+      "milestone": "SQ-006",
+      "run_id": 47121470220,
+      "job_id": 144306345338,
+      "targets": 12,
+      "conclusion": "success",
+      "log_marker_observed": true
+    },
+    {
+      "milestone": "SQ-007",
+      "run_id": 47122816551,
+      "job_id": 144311040337,
+      "targets": 11,
+      "conclusion": "success",
+      "log_marker_observed": true
+    }
+  ],
+  "original_failure": {
+    "run_id": 47024247772,
+    "job_id": 143973142335,
+    "reason": "Missing Cargo.lock with --locked; compilation blocked"
+  },
+  "commits": [
+    {
+      "sha": "34685082dbe45dc863d2f66053bb757fdc39c385",
+      "message": "SQ-001R append-only offline lockfile prerequisite correction .dlw"
+    },
+    {
+      "sha": "f656062e9ea829215b6eae25b2dd5d29a7358e6d",
+      "message": "SQ-002 genuine Ed25519 positive and adversarial fixtures .dlw"
+    },
+    {
+      "sha": "c570eb9ceef8bea1da0371124cf4ab03addaf5b2",
+      "message": "SQ-002 frozen verifier cryptographic execution workflow .dlw"
+    },
+    {
+      "sha": "99a2c81a4cda98924cad091abc9b8137e6154bed",
+      "message": "SQ-002 neon cryptographic qualification chamber .dlw"
+    },
+    {
+      "sha": "9a23cea988ee79162343ec25f8539d413e7f1f43",
+      "message": "SQ-003 genuine native subprocess consumption replay fixtures .dlw"
+    },
+    {
+      "sha": "cc31059d32f6248242087c7440669190fa2b9847",
+      "message": "SQ-003 frozen native subprocess replay qualification .dlw"
+    },
+    {
+      "sha": "488438b1a856f17f92e68ef787a58ce0241b1b68",
+      "message": "SQ-003 neon persistent replay qualification chamber .dlw"
+    },
+    {
+      "sha": "5d72023d29f4c6d893931007be817e02b17e7db1",
+      "message": "SQ-004 eight actual SIGKILL subprocess fixtures .dlw"
+    },
+    {
+      "sha": "1504f70d040cefc005c124fb6af3913cadf32ab5",
+      "message": "SQ-004 temporary frozen source interruption instrumentation .dlw"
+    },
+    {
+      "sha": "846c12bb5d381dc9f567fd8787ec94c1a6109af8",
+      "message": "SQ-004 hosted instrumented interruption qualification .dlw"
+    },
+    {
+      "sha": "73427520a0413a5739857f6dd8c465f52b3e3797",
+      "message": "SQ-004 neon forced interruption qualification chamber .dlw"
+    },
+    {
+      "sha": "c134d81ad4a386424e63e7a6e7f1f00c59b8de9d",
+      "message": "SQ-005 actual directory restoration matrix and external pin survival fixtures .dlw"
+    },
+    {
+      "sha": "574e86e4bf528c916709b01c1c74a6fe5ea3bbed",
+      "message": "SQ-005 frozen native restoration qualification workflow .dlw"
+    },
+    {
+      "sha": "08ed9b44d5dd45a2057bb2c60b7e2fc3c2c1940a",
+      "message": "SQ-005 neon historical restoration matrix .dlw"
+    },
+    {
+      "sha": "6c43d48b3c706d2fa897cf41072992b4fb3cf395",
+      "message": "SQ-006 genuine terminal evidence substitution and ancestry fixtures .dlw"
+    },
+    {
+      "sha": "a008538bab2d0cd386c0f0ee7171ada0707840c9",
+      "message": "SQ-006 frozen native terminal ancestry qualification workflow .dlw"
+    },
+    {
+      "sha": "6dd1267508328e6deb606194031d24619e461ea5",
+      "message": "SQ-006 neon terminal substitution qualification chamber .dlw"
+    },
+    {
+      "sha": "1a91c99ff2ebfeeb848cfe979c75451794675ce5",
+      "message": "SQ-007 native signed monotonic succession adversarial fixtures .dlw"
+    },
+    {
+      "sha": "c03d6b4239240e1db90011612d91c9f4b4af9653",
+      "message": "SQ-007 frozen native signed succession workflow .dlw"
+    },
+    {
+      "sha": "ec514cdd021501db750e6d8a92f15541cead4a1f",
+      "message": "SQ-007 neon signed succession qualification chamber .dlw"
+    }
+  ],
+  "limitations": [
+    "Joint evidence and pin restoration can conceal rollback",
+    "Recipient signature is a claim, not proof of physical delivery",
+    "SIGKILL instrumentation tests a temporary source copy, not power loss",
+    "No independent custody domain established",
+    "Legacy release interfaces remain",
+    "Succession certificates not persistently archived",
+    "Hosted success is not independent operational authority"
+  ],
+  "watermark": ".dlw"
+}
