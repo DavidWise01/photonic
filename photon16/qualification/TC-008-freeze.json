@@ -1,0 +1,107 @@
+{
+  "schema": "PHOTON16-TC008-FREEZE-V1",
+  "phase": "XXVII",
+  "previous_freeze": "00df038fe7246d356d7d8f54766726b952ce2977",
+  "observed_tip": "7d5a4c5a5e3a6d98d917e7a150ec5b1270e975ee",
+  "commits": [
+    {
+      "milestone": "TC-001",
+      "sha": "c73784e03d915193bc5121c12ee301ab6b408f69",
+      "message": "TC-001 durable create-only logical release consumption before output .dlw"
+    },
+    {
+      "milestone": "TC-001",
+      "sha": "af0e76cac616340ffb08ac940019d8d3602a0fe5",
+      "message": "TC-001 neon temporal consumption chamber .dlw"
+    },
+    {
+      "milestone": "TC-002",
+      "sha": "8b8ec0148bfa613b2a53bfd01c418c33c09661b1",
+      "message": "TC-002 cryptographic consumption inventory and externally pinned frontier .dlw"
+    },
+    {
+      "milestone": "TC-002",
+      "sha": "bca3eac4f0a9232e8b4261a4667f3d26c1d50018",
+      "message": "TC-002 neon authenticated consumption frontier chamber .dlw"
+    },
+    {
+      "milestone": "TC-003",
+      "sha": "e3fb553aba46a78d6a26a53e252e139dd33396f2",
+      "message": "TC-003 unified authenticated consumption preflight and signed successor authorization .dlw"
+    },
+    {
+      "milestone": "TC-003",
+      "sha": "4c84e47237843573916e76f7f7c2e9517cc541bf",
+      "message": "TC-003 neon signed consumption advancement chamber .dlw"
+    },
+    {
+      "milestone": "TC-004",
+      "sha": "b3b84920dfe66a256291ea707a3f0590544331de",
+      "message": "TC-004 persistent signed advancement archive and genesis replay reconciliation .dlw"
+    },
+    {
+      "milestone": "TC-004",
+      "sha": "b4ecaac9d909b89e41ccddf4eba8fde4d8747073",
+      "message": "TC-004 neon transition archive and reconciliation chamber .dlw"
+    },
+    {
+      "milestone": "TC-005",
+      "sha": "5e00d1012f7918faa4c7577c3ea6d77920713d33",
+      "message": "TC-005 authenticated post-consumption and recipient delivery claims .dlw"
+    },
+    {
+      "milestone": "TC-005",
+      "sha": "3d25027d2a555a22c7564ff3c746154f9ebb1235",
+      "message": "TC-005 neon terminal delivery reconciliation chamber .dlw"
+    },
+    {
+      "milestone": "TC-006",
+      "sha": "89fcc0f889d2fe5df6e659d1b60d43282ac6d41e",
+      "message": "TC-006 unified authenticated terminal frontier and external pin reconciliation .dlw"
+    },
+    {
+      "milestone": "TC-006",
+      "sha": "7ee2ee57058e2eae768a92d653fed8b5568bd473",
+      "message": "TC-006 neon unified terminal frontier chamber .dlw"
+    },
+    {
+      "milestone": "TC-007",
+      "sha": "4d1464b6277924af4ee8a0acba48e543b7f73d03",
+      "message": "TC-007 signed monotonic terminal frontier succession observer .dlw"
+    },
+    {
+      "milestone": "TC-007",
+      "sha": "7d5a4c5a5e3a6d98d917e7a150ec5b1270e975ee",
+      "message": "TC-007 neon monotonic terminal succession chamber .dlw"
+    }
+  ],
+  "design_milestones": 8,
+  "authority": "HOLD",
+  "prior_reported_checks": 221365,
+  "new_execution_assertions_verified": 0,
+  "independent_custody_domains_qualified": 0,
+  "limits": {
+    "consumption": 3072,
+    "advancement": 3072,
+    "post_ack": 3072,
+    "delivery": 3072,
+    "total_records": 12288,
+    "theoretical_corpus_bytes": 125829120
+  },
+  "model": {
+    "terminal_states": 8,
+    "terminal_comparison": 18,
+    "succession": 36,
+    "eligible_succession": 3
+  },
+  "distinct_pinned_identities": 6,
+  "limitations": [
+    "Native execution and Pages deployment unverified",
+    "No independent durable anchor proven",
+    "Recipient signatures authenticate claims not physical delivery",
+    "Legacy interfaces remain available",
+    "Succession certificates not persistently archived",
+    "Git retention is not independent immutable custody"
+  ],
+  "watermark": ".dlw"
+}
