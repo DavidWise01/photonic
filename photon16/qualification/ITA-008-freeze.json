@@ -1,0 +1,108 @@
+{
+  "schema": "PHOTON16-ITA008-FREEZE-V1",
+  "phase": "XXIX",
+  "previous_freeze": "559c16fa8a04385deea9283e2c3823cc7e6a21d2",
+  "authority": "HOLD",
+  "prior_reported_checks": 221365,
+  "prior_phase_targets": 77,
+  "phase_targets": 52,
+  "combined_targets": 129,
+  "counts": "mixed build, smoke and scenario targets; repeated setup excluded",
+  "evidence": [
+    {
+      "milestone": "ITA-001",
+      "path": "rust/src/bin/ita001_registry.rs",
+      "commit": "f5190a887d88ab29054140e2a3f1914b2aef246d",
+      "run": 47129954876,
+      "job": 144336620282,
+      "targets": 2,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "ITA-002",
+      "path": "qualification/ita002.py",
+      "commit": "b2e5949a379b0daffc3acdcd2fbdcf14577b0cd0",
+      "run": 47133254984,
+      "job": 144348399689,
+      "targets": 10,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "ITA-003",
+      "path": "rust/src/bin/ita003_witness.rs",
+      "commit": "5930ff8ab19c94b6f8eb6534591c14d64b52a180",
+      "run": 47135823564,
+      "job": 144357509943,
+      "targets": 2,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "ITA-004",
+      "path": "qualification/ita004.py",
+      "commit": "25fc7bcf217cafe5b9a0305aa4746f991596d602",
+      "run": 47139279009,
+      "job": 144369996591,
+      "targets": 15,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "ITA-005",
+      "path": "rust/src/bin/ita005_gated_registry.rs",
+      "commit": "f14a4fdb5bc3f3a0490554a7d41a2682803f80f3",
+      "run": 47145240156,
+      "job": 144391378078,
+      "targets": 2,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "ITA-006",
+      "path": "qualification/ita006.py",
+      "commit": "f97cf43d19f1c52dfa92d1c623c127c84f3f6f61",
+      "run": 47147970026,
+      "job": 144401170888,
+      "targets": 12,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "ITA-007R",
+      "path": "qualification/ita007r.py",
+      "commit": "391c37e2574030c5148bdfc1a53090bdf1b63074",
+      "run": 47149726749,
+      "job": 144407515347,
+      "targets": 9,
+      "conclusion": "success",
+      "log_observed": true
+    }
+  ],
+  "failures": [
+    {
+      "run": 47129954850,
+      "classification": "Chromium acceptance failed; deployment skipped"
+    },
+    {
+      "run": 47145240486,
+      "classification": "Chromium acceptance failed; deployment skipped"
+    },
+    {
+      "run": 47149589674,
+      "classification": "unprivileged executable launch blocked by runner path permissions",
+      "correction": 47149726749
+    }
+  ],
+  "limits": [
+    "joint registry witness and reference rollback undetected",
+    "legacy executable bypass demonstrated with shared write access",
+    "Linux fixture separates root writer from nobody observer; root remains able to bypass permissions",
+    "no independent administration or physical custody established",
+    "browser failures root cause unresolved",
+    "live deployment of freeze not verified",
+    "historical source inventory is selected, not exhaustive"
+  ],
+  "watermark": ".dlw"
+}
