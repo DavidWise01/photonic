@@ -1,0 +1,21 @@
+name: DTC-004 signed equivocation qualification
+on:
+  push:
+    paths:
+      - 'qualification/dtc004.py'
+      - '.github/workflows/dtc004-equivocation.yml'
+      - 'photon16/qualification/DTC-004.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  equivocation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build native custody interfaces
+        run: |
+          cargo generate-lockfile --manifest-path rust/Cargo.toml --offline
+          cargo build --manifest-path rust/Cargo.toml --locked --offline --bin tc004_transition_archive --bin tc005_terminal --bin tc006_terminal_frontier --bin ita001_registry --bin dtc001_constitution --bin dtc002_reservation --bin dtc003_quarantine
+      - name: Execute signed conflict fixtures
+        run: python3 qualification/dtc004.py rust/target/debug/tc004_transition_archive rust/target/debug/tc005_terminal rust/target/debug/tc006_terminal_frontier rust/target/debug/ita001_registry rust/target/debug/dtc001_constitution rust/target/debug/dtc002_reservation rust/target/debug/dtc003_quarantine
