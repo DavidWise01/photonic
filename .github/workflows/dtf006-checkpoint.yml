@@ -1,0 +1,21 @@
+name: DTF-006 distributed restoration matrix
+on:
+  push:
+    paths:
+      - 'qualification/dtf006.py'
+      - '.github/workflows/dtf006-checkpoint.yml'
+      - 'photon16/qualification/DTF-006.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ancestry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build native custody interfaces
+        run: |
+          cargo generate-lockfile --manifest-path rust/Cargo.toml --offline
+          cargo build --manifest-path rust/Cargo.toml --locked --offline --bin tc004_transition_archive --bin tc005_terminal --bin tc006_terminal_frontier --bin ita001_registry --bin dtc001_constitution --bin dtc002_reservation --bin dtc003_quarantine --bin dtc005_controlled_signer --bin dtc007_certificate_registry --bin dtf003_complete_inventory --bin dtf005_checkpoint
+      - name: Execute coordinated restoration matrix
+        run: python3 qualification/dtf006.py rust/target/debug/tc004_transition_archive rust/target/debug/tc005_terminal rust/target/debug/tc006_terminal_frontier rust/target/debug/ita001_registry rust/target/debug/dtc001_constitution rust/target/debug/dtc002_reservation rust/target/debug/dtc003_quarantine rust/target/debug/dtc005_controlled_signer rust/target/debug/dtc007_certificate_registry rust/target/debug/dtf003_complete_inventory rust/target/debug/dtf005_checkpoint
