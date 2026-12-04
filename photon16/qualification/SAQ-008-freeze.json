@@ -1,0 +1,112 @@
+{
+  "schema": "PHOTON16-SAQ008-FREEZE-V1",
+  "phase": "XXXII",
+  "previous_freeze": "ae9742d76a9d13ae8e2149f79f57aa96725bf664",
+  "authority": "HOLD",
+  "prior_reported_checks": 221365,
+  "prior_mixed_targets": 347,
+  "phase_mixed_targets": 83,
+  "combined_mixed_targets": 430,
+  "scenario_targets": 77,
+  "build_test_smoke_targets": 6,
+  "counting": "exclude repeated setup; SAQ003/005 each build, unit-test step, missing-arguments smoke",
+  "crypto_test_identities": 10,
+  "os_fixture_identities": 4,
+  "independent_custody_domains_qualified": 0,
+  "evidence": [
+    {
+      "milestone": "SAQ-001",
+      "path": "qualification/saq001.py",
+      "commit": "f2bc966afcb5534417908478ec9daea7620041c3",
+      "run": 47258175215,
+      "job": 144790693691,
+      "targets": 14,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "SAQ-002",
+      "path": "qualification/saq002.py",
+      "commit": "5e21bc94870fbab799981ea6d967525782433187",
+      "run": 47263983404,
+      "job": 144810019383,
+      "targets": 14,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "SAQ-003",
+      "path": "rust/src/bin/saq003_broker.rs",
+      "commit": "808b45fd4e90374ceaa51448658fa5b1b01dcdb4",
+      "run": 47336890944,
+      "job": 145054449349,
+      "targets": 3,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "SAQ-004",
+      "path": "qualification/saq004.py",
+      "commit": "b32f028edd8bc335cef485a059cd6feb7f70104d",
+      "run": 47347962433,
+      "job": 145092531058,
+      "targets": 23,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "SAQ-005",
+      "path": "rust/src/bin/saq005_service.rs",
+      "commit": "e9dadade3dec994466dabdc6d688c9e858ca1124",
+      "run": 47353666722,
+      "job": 145112394415,
+      "targets": 3,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "SAQ-006R",
+      "path": "qualification/saq006r.py",
+      "commit": "b171a4c034eb7b1b1c3720b3617101ea3416f4a0",
+      "run": 47373154568,
+      "job": 145181138093,
+      "targets": 14,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "SAQ-007",
+      "path": "qualification/saq007.py",
+      "commit": "3f677d18942b5d6e4088e4bec55d0f2642a31cda",
+      "run": 47388210944,
+      "job": 145234183903,
+      "targets": 12,
+      "conclusion": "success",
+      "log_observed": true
+    }
+  ],
+  "conserved_failure": {
+    "run": 47364095264,
+    "source_commit": "9d4474b9af904ba70955930841736d5ed14dafc7",
+    "classification": "unauthorized peer connection reset prevented original fixture parity assertion",
+    "reconciliation_run": 47373154568
+  },
+  "wasm_failures": [
+    47336891025,
+    47353666700
+  ],
+  "last_wasm_success": 47388210928,
+  "confirmed_limitations": [
+    "historical executable bypass under same writer identity",
+    "complete coordinated rollback of all references",
+    "original response delivery not implied by retention"
+  ],
+  "unqualified": [
+    "power loss durability",
+    "exclusive production executable authority",
+    "trusted launcher hardening",
+    "independently administered custody",
+    "freeze deployment"
+  ],
+  "watermark": ".dlw"
+}
