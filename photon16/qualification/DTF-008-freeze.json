@@ -1,0 +1,128 @@
+{
+  "schema": "PHOTON16-DTF008-FREEZE-V1",
+  "phase": "XXXI",
+  "previous_freeze": "65648535e1542e2f90f5b81e3d75870e70522c1e",
+  "authority": "HOLD",
+  "prior_reported_checks": 221365,
+  "prior_mixed_targets": 178,
+  "phase_mixed_targets": 169,
+  "combined_mixed_targets": 347,
+  "counting": "scenario targets exclude repeated setup; DTF003/005/007 each build plus missing arguments denial smoke",
+  "identities": 10,
+  "logical_custody_directories": 9,
+  "independent_custody_domains_qualified": 0,
+  "evidence": [
+    {
+      "milestone": "DTF-001",
+      "path": "qualification/dtf001.py",
+      "commit": "a8c2dfe9dc3b733408328c30132a42359431fe71",
+      "run": 47215572567,
+      "job": 144644064273,
+      "targets": 15,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "DTF-002",
+      "path": "qualification/dtf002.py",
+      "commit": "a3f5924c6da73004b97d3719d00452b31540f676",
+      "run": 47216891970,
+      "job": 144648654642,
+      "targets": 33,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "DTF-003",
+      "path": "rust/src/bin/dtf003_complete_inventory.rs",
+      "commit": "8b7f0277f2b42d24b5a21ee8c0e2267f9d507163",
+      "run": 47221706189,
+      "job": 144665353978,
+      "targets": 2,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "DTF-004",
+      "path": "qualification/dtf004.py",
+      "commit": "f56bea88fdba0b6f4cd64d4636089c2d1610febd",
+      "run": 47236019471,
+      "job": 144715226834,
+      "targets": 39,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "DTF-005",
+      "path": "rust/src/bin/dtf005_checkpoint.rs",
+      "commit": "db3d9634689a00dd2514a76146d3629223d00bc7",
+      "run": 47246973805,
+      "job": 144752607430,
+      "targets": 2,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "DTF-006",
+      "path": "qualification/dtf006.py",
+      "commit": "1f7467377ce1bbefd7edb5630af07dfd6ab5906d",
+      "run": 47250228185,
+      "job": 144763767484,
+      "targets": 76,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "DTF-007",
+      "path": "rust/src/bin/dtf007_gated_succession.rs",
+      "commit": "f3f791244ac884024a89e98f2bd00045f9621607",
+      "run": 47252046444,
+      "job": 144769995988,
+      "targets": 2,
+      "conclusion": "success",
+      "log_observed": true
+    }
+  ],
+  "restoration": [
+    {
+      "milestone": "DTF-002",
+      "masks": 32,
+      "accepted": [
+        0,
+        27,
+        31
+      ]
+    },
+    {
+      "milestone": "DTF-004",
+      "masks": 32,
+      "accepted": [
+        0,
+        31
+      ]
+    },
+    {
+      "milestone": "DTF-006",
+      "masks": 64,
+      "accepted": [
+        0,
+        63
+      ]
+    }
+  ],
+  "wasm_failures": [
+    47236019417,
+    47246973743,
+    47252046402
+  ],
+  "limits": [
+    "DTF007 positive gated succession and adversarial bypass tests unexecuted",
+    "complete coordinated rollback remains demonstrated",
+    "historical checkpoint inventory digests authenticated but not independently reconstructed",
+    "older interfaces and privileged storage access outside gate",
+    "no independent administration established",
+    "selected milestone evidence not exhaustive history",
+    "freeze deployment unverified"
+  ],
+  "watermark": ".dlw"
+}
