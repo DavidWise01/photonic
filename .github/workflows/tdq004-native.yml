@@ -1,0 +1,25 @@
+name: TDQ-004 persistent quarantine evidence
+on:
+  push:
+    paths:
+      - 'rust/src/bin/tdq004_quarantine.rs'
+      - '.github/workflows/tdq004-native.yml'
+      - 'photon16/qualification/TDQ-004.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile native certificate registry
+        run: |
+          cargo generate-lockfile --manifest-path rust/Cargo.toml --offline
+          cargo build --manifest-path rust/Cargo.toml --locked --offline --bin tdq004_quarantine
+      - name: Quarantine digest integrity
+        run: cargo test --manifest-path rust/Cargo.toml --locked --offline --bin tdq004_quarantine quarantine_tests
+      - name: Missing arguments fail closed
+        run: |
+          if rust/target/debug/tdq004_quarantine > output.txt 2>&1; then exit 1; fi
+          grep AUTHORITY_HOLD output.txt
