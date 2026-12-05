@@ -1,0 +1,25 @@
+name: RAS-002 checkpoint bound recovery authorization
+on:
+  push:
+    paths:
+      - 'rust/src/bin/ras002_bound_recovery.rs'
+      - '.github/workflows/ras002-native.yml'
+      - 'photon16/qualification/RAS-002.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile native certificate registry
+        run: |
+          cargo generate-lockfile --manifest-path rust/Cargo.toml --offline
+          cargo build --manifest-path rust/Cargo.toml --locked --offline --bin ras002_bound_recovery
+      - name: Monotonic inventory digest
+        run: cargo test --manifest-path rust/Cargo.toml --locked --offline --bin ras002_bound_recovery gate_tests
+      - name: Missing arguments fail closed
+        run: |
+          if rust/target/debug/ras002_bound_recovery > output.txt 2>&1; then exit 1; fi
+          grep AUTHORITY_HOLD output.txt
