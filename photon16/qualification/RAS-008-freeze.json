@@ -1,0 +1,125 @@
+{
+  "schema": "PHOTON16-RAS008-FREEZE-V1",
+  "phase": "XXXV",
+  "previous_freeze": "48f77258f05b1dffde9f233fd499e5e8ed0fbefc",
+  "authority": "HOLD",
+  "prior_reported_checks": 221365,
+  "prior_mixed_targets": 603,
+  "phase_mixed_targets": 127,
+  "combined_mixed_targets": 730,
+  "scenario_targets": 118,
+  "build_unit_smoke_targets": 9,
+  "counting": "Exclude nine repeated setup markers in each scenario job and eighteen successful targets from original failed RAS003; scenario totals include inherited setup of recovery epochs, not independent unique security properties.",
+  "crypto_fixture_identities": 13,
+  "independent_custody_domains_qualified": 0,
+  "persistent_archives": 5,
+  "archive_record_cap_total": 3074,
+  "theoretical_corpus_bytes": 285229056,
+  "authorization_split_lines": [
+    9,
+    11,
+    13
+  ],
+  "signed_governance_records": 2,
+  "evidence": [
+    {
+      "milestone": "RAS-001",
+      "path": "qualification/ras001.py",
+      "commit": "d9806be3db43c212506d946a5777f5bfd33e74ae",
+      "run": 47544565536,
+      "job": 145750166914,
+      "targets": 21,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "RAS-002",
+      "path": "rust/src/bin/ras002_bound_recovery.rs",
+      "commit": "23316474d65482ad185ae23601a60d9ed3d859e9",
+      "run": 47545624821,
+      "job": 145753473041,
+      "targets": 3,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "RAS-003R",
+      "path": "qualification/ras003r.py",
+      "commit": "04b1a6840bcb4d04ffdf5a232a36ba2c66a2afb7",
+      "run": 47547769281,
+      "job": 145760192695,
+      "targets": 23,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "RAS-004",
+      "path": "rust/src/bin/ras004_migration.rs",
+      "commit": "57f7716eee4fc5f3442e702f8049f06237836e7e",
+      "run": 47548268907,
+      "job": 145761781515,
+      "targets": 3,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "RAS-005",
+      "path": "qualification/ras005.py",
+      "commit": "f655ab8484a630f660b871e6e4f14046c9c46c74",
+      "run": 47549058200,
+      "job": 145764292950,
+      "targets": 34,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "RAS-006",
+      "path": "rust/src/bin/ras006_migration_bound.rs",
+      "commit": "f4da6071fbf075c1a57c33b48f58bbb255532f97",
+      "run": 47550974124,
+      "job": 145770379063,
+      "targets": 3,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "RAS-007",
+      "path": "qualification/ras007.py",
+      "commit": "19c311a3013b028e9a660e3c83761cb641c3a7ed",
+      "run": 47553260042,
+      "job": 145777520558,
+      "targets": 40,
+      "conclusion": "success",
+      "log_observed": true
+    }
+  ],
+  "corrected_native": {
+    "original_run": 47546594838,
+    "original_successful_scenarios": 18,
+    "original_outcome": "failure",
+    "cause": "checkpoint replay accepted nine lines only; rejected eleven-line bound envelope",
+    "corrected_source": "e529b2e90587a42b8a574dd95dcda418d3c91bba",
+    "corrected_run": 47547769281
+  },
+  "wasm_failures": [
+    47544565552,
+    47545624828,
+    47546594873,
+    47547769228,
+    47548268856,
+    47549058174,
+    47550974104,
+    47553260027
+  ],
+  "demonstrated_gap": "RAS001 historical executable bypass",
+  "unqualified": [
+    "direct authorization signature binding to exact upgrade record digest",
+    "exclusive filesystem write authority",
+    "independent administrative custody",
+    "coordinated rollback resistance",
+    "cross-directory atomicity",
+    "physical power loss",
+    "freeze deployment"
+  ],
+  "watermark": ".dlw"
+}
