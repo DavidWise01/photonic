@@ -1,0 +1,25 @@
+name: TDQ-006R externally referenced quarantine inventory
+on:
+  push:
+    paths:
+      - 'rust/src/bin/tdq006r_frontier.rs'
+      - '.github/workflows/tdq006r-native.yml'
+      - 'photon16/qualification/TDQ-006R.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile native certificate registry
+        run: |
+          cargo generate-lockfile --manifest-path rust/Cargo.toml --offline
+          cargo build --manifest-path rust/Cargo.toml --locked --offline --bin tdq006r_frontier
+      - name: Monotonic inventory digest
+        run: cargo test --manifest-path rust/Cargo.toml --locked --offline --bin tdq006r_frontier frontier_tests
+      - name: Missing arguments fail closed
+        run: |
+          if rust/target/debug/tdq006r_frontier > output.txt 2>&1; then exit 1; fi
+          grep AUTHORITY_HOLD output.txt
