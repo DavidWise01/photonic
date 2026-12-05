@@ -1,0 +1,25 @@
+name: IRC-003 persistent signed recovery ancestry
+on:
+  push:
+    paths:
+      - 'rust/src/bin/irc003_authorization_archive.rs'
+      - '.github/workflows/irc003-native.yml'
+      - 'photon16/qualification/IRC-003.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile native certificate registry
+        run: |
+          cargo generate-lockfile --manifest-path rust/Cargo.toml --offline
+          cargo build --manifest-path rust/Cargo.toml --locked --offline --bin irc003_authorization_archive
+      - name: Monotonic inventory digest
+        run: cargo test --manifest-path rust/Cargo.toml --locked --offline --bin irc003_authorization_archive ancestry_tests
+      - name: Missing arguments fail closed
+        run: |
+          if rust/target/debug/irc003_authorization_archive > output.txt 2>&1; then exit 1; fi
+          grep AUTHORITY_HOLD output.txt
