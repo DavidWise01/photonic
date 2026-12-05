@@ -1,0 +1,146 @@
+{
+  "schema": "PHOTON16-EAC008-FREEZE-V1",
+  "phase": "XXXVII",
+  "previous_freeze": "ed7dfb631dcbca3eb12544737cb97d975cdf5264",
+  "authority": "HOLD",
+  "prior_reported_checks": 221365,
+  "prior_mixed_targets": 969,
+  "phase_incremental_mixed_targets": 115,
+  "combined_mixed_targets": 1084,
+  "scenario_targets": 100,
+  "build_unit_smoke_targets": 15,
+  "successful_native_targets_including_inherited_scenarios": 726,
+  "excluded_inherited_scenarios": 611,
+  "counting": "Exclude nine repeated setup markers per scenario job and inherited scenario targets (78+106+125+139+163). Mixed build/unit/smoke targets are counted per milestone, not as unique security properties.",
+  "crypto_fixture_identities": 14,
+  "os_fixture_identities": 3,
+  "independent_custody_domains_qualified": 0,
+  "persistent_archives": 7,
+  "record_ceiling": 4099,
+  "theoretical_corpus_bytes": 293625856,
+  "authorization_split_lines": [
+    9,
+    11,
+    13,
+    15
+  ],
+  "fixture_epochs": 9,
+  "frontier_anchors": 6,
+  "evidence": [
+    {
+      "milestone": "EAC-001",
+      "path": "rust/src/bin/eac001_broker.rs",
+      "commit": "75608b644b1a4157bfb9400f7b9b56e5f7ebf1ea",
+      "run": 47567024722,
+      "job": 145820993259,
+      "executed": 5,
+      "credited": 5,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "EAC-002",
+      "path": "qualification/eac002.py",
+      "commit": "3314d461038d1894a7689a6ac09b67cfb1207a55",
+      "run": 47567408346,
+      "job": 145822202308,
+      "executed": 106,
+      "credited": 28,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "EAC-003",
+      "path": "rust/src/bin/eac003_service.rs",
+      "commit": "d4ceed4f7a1f711905de51e9ba1447ac18b84500",
+      "run": 47572329164,
+      "job": 145837755272,
+      "executed": 10,
+      "credited": 10,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "EAC-004",
+      "path": "qualification/eac004.py",
+      "commit": "9f32113af1656aeaa2fb0fd79309b0cac2c57693",
+      "run": 47575435617,
+      "job": 145847554811,
+      "executed": 125,
+      "credited": 19,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "EAC-005",
+      "path": "qualification/eac005.py",
+      "commit": "af1d2d6a59f713bb34c6781de34a165cbf378445",
+      "run": 47577237827,
+      "job": 145853271510,
+      "executed": 139,
+      "credited": 14,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "EAC-006",
+      "path": "qualification/eac006.py",
+      "commit": "f2ea8f76cb9d7f28eaf6af7ffeffb508a4bb35dc",
+      "run": 47577703007,
+      "job": 145854736116,
+      "executed": 163,
+      "credited": 24,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "EAC-007",
+      "path": "qualification/eac007.py",
+      "commit": "6d206c9ca865e5a3fb8c710cff5eb0b646e1274b",
+      "run": 47580793448,
+      "job": 145864530369,
+      "executed": 178,
+      "credited": 15,
+      "conclusion": "success",
+      "log_observed": true
+    }
+  ],
+  "wasm_failures": [
+    47567024711,
+    47567408320,
+    47572329213,
+    47575435623,
+    47577237831,
+    47577702965,
+    47580793488
+  ],
+  "response_loss": {
+    "complete_request_then_close_without_read": true,
+    "retention_stages": [
+      "authorization",
+      "checkpoint",
+      "frontier"
+    ],
+    "exact_record_parity": true,
+    "writer_ownership": true,
+    "stale_retry_denial": true,
+    "duplicate_frontier_denial": true,
+    "restart_audit": true,
+    "physical_power_loss_tested": false,
+    "server_termination_during_persistence_tested": false
+  },
+  "unqualified": [
+    "exclusive executable authority",
+    "independent administrative custody",
+    "production launcher hardening",
+    "production service deployment",
+    "direct frontier digest binding in recovery authorization signature",
+    "coordinated rollback resistance",
+    "physical power loss",
+    "server interruption during persistence",
+    "unauthorized connection exhaustion",
+    "end-to-end execution deadline",
+    "latest Pages deployment"
+  ],
+  "watermark": ".dlw"
+}
