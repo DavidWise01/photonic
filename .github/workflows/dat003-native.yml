@@ -1,0 +1,25 @@
+name: DAT-003 signed transaction enrollment qualification
+on:
+  push:
+    paths:
+      - 'rust/src/bin/dat003_enrolled_service.rs'
+      - '.github/workflows/dat003-native.yml'
+      - 'photon16/qualification/DAT-003.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile native certificate registry
+        run: |
+          cargo generate-lockfile --manifest-path rust/Cargo.toml --offline
+          cargo build --manifest-path rust/Cargo.toml --locked --offline --bin dat003_enrolled_service
+      - name: Monotonic inventory digest
+        run: cargo test --manifest-path rust/Cargo.toml --locked --offline --bin dat003_enrolled_service gate_tests
+      - name: Missing arguments fail closed
+        run: |
+          if rust/target/debug/dat003_enrolled_service > output.txt 2>&1; then exit 1; fi
+          grep AUTHORITY_HOLD output.txt
