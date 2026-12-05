@@ -1,0 +1,121 @@
+{
+  "schema": "PHOTON16-TDQ008-FREEZE-V1",
+  "phase": "XXXIII",
+  "previous_freeze": "ef90a0e74e94d5c95137b5d5c5adb28efd6af3ec",
+  "authority": "HOLD",
+  "prior_reported_checks": 221365,
+  "prior_mixed_targets": 430,
+  "phase_mixed_targets": 81,
+  "combined_mixed_targets": 511,
+  "scenario_targets": 72,
+  "build_test_smoke_targets": 9,
+  "counting": "exclude repeated setup; three native build/unit-test/smoke milestones; three explicit gap demonstrations included in scenarios",
+  "crypto_test_identities": 10,
+  "independent_custody_domains_qualified": 0,
+  "process_interruption_boundaries": 5,
+  "quarantine_record_cap": 1024,
+  "quarantine_record_bytes": 262144,
+  "theoretical_corpus_bytes": 268435456,
+  "evidence": [
+    {
+      "milestone": "TDQ-001R",
+      "path": "qualification/tdq001r.py",
+      "commit": "f78f41caff4276fb0a73fee291369350ac47fac6",
+      "run": 47421647411,
+      "job": 145351438881,
+      "targets": 22,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "TDQ-002",
+      "path": "rust/src/bin/tdq002_observer.rs",
+      "commit": "e5b82f18b72389377c800a55a90f247d2ce2e23d",
+      "run": 47432920600,
+      "job": 145390583302,
+      "targets": 3,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "TDQ-003",
+      "path": "qualification/tdq003.py",
+      "commit": "0f026d861be4d2f294c0133cbe6151ef2c25d723",
+      "run": 47452858960,
+      "job": 145458817718,
+      "targets": 17,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "TDQ-004",
+      "path": "rust/src/bin/tdq004_quarantine.rs",
+      "commit": "f98573ff208b7cbd526ab1264f12c2baf0c761e4",
+      "run": 47456625110,
+      "job": 145471598013,
+      "targets": 3,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "TDQ-005",
+      "path": "qualification/tdq005.py",
+      "commit": "52c40fbc3d9d2d015442d892478448fbeca159b1",
+      "run": 47463061322,
+      "job": 145493035806,
+      "targets": 16,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "TDQ-006R",
+      "path": "rust/src/bin/tdq006r_frontier.rs",
+      "commit": "f0c82833780163ac3afc95e684831da8b1588f04",
+      "run": 47466015436,
+      "job": 145502884351,
+      "targets": 3,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "TDQ-007",
+      "path": "qualification/tdq007.py",
+      "commit": "6303a1b9de0c27a5a998cbaf1d87f436f908b9",
+      "run": 47468053933,
+      "job": 145509635923,
+      "targets": 17,
+      "conclusion": "success",
+      "log_observed": true
+    }
+  ],
+  "conserved_failures": [
+    {
+      "run": 47403953147,
+      "classification": "sudo rustup context resolution failed",
+      "reconciled_by": 47421647411
+    },
+    {
+      "run": 47465953872,
+      "classification": "duplicate inherited frontier function",
+      "reconciled_by": 47466015436
+    }
+  ],
+  "wasm_failures": [
+    47466015206,
+    47468053872
+  ],
+  "unqualified_source_variant": "3fa7e11f8f1afc0001880e1e97b35ac0299afddc",
+  "demonstrated_gaps": [
+    "whole archive deletion under unanchored interface",
+    "coordinated archive and expected reference rollback",
+    "replay after coordinated rollback"
+  ],
+  "unqualified": [
+    "physical power loss",
+    "independent observer signature and custody",
+    "atomic source snapshot",
+    "exclusive executable authority",
+    "freeze deployment"
+  ],
+  "watermark": ".dlw"
+}
