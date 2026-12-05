@@ -1,0 +1,143 @@
+{
+  "schema": "PHOTON16-GCS008-FREEZE-V1",
+  "phase": "XXXVI",
+  "previous_freeze": "910b1676ad340c521e97064211689705e2ab6a29",
+  "authority": "HOLD",
+  "prior_reported_checks": 221365,
+  "prior_mixed_targets": 730,
+  "phase_incremental_mixed_targets": 239,
+  "combined_mixed_targets": 969,
+  "scenario_targets": 229,
+  "build_unit_smoke_targets": 10,
+  "successful_native_targets_including_007r_reexecution": 317,
+  "counting": "Exclude nine repeated setup markers per scenario job and 78 inherited GCS006 scenarios from GCS007R incremental credit. Earlier phase scenario counts include repeated historical construction; not unique security properties. Failed original job earns zero incremental credit.",
+  "crypto_fixture_identities": 14,
+  "os_fixture_identities": 3,
+  "independent_custody_domains_qualified": 0,
+  "persistent_archives": 7,
+  "record_ceiling": 4099,
+  "theoretical_corpus_bytes": 293625856,
+  "authorization_split_lines": [
+    9,
+    11,
+    13,
+    15
+  ],
+  "governance_constitutions": 3,
+  "evidence": [
+    {
+      "milestone": "GCS-001",
+      "path": "rust/src/bin/gcs001_governance_bound.rs",
+      "commit": "8b7e5d78213df404debce49933cbbaa5508d0f90",
+      "run": 47554973355,
+      "job": 145783008427,
+      "executed": 3,
+      "credited": 3,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "GCS-002",
+      "path": "qualification/gcs002.py",
+      "commit": "8a014ad58be4eca575f08f88c2242a416e91b83b",
+      "run": 47557618897,
+      "job": 145791358347,
+      "executed": 55,
+      "credited": 55,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "GCS-003",
+      "path": "rust/src/bin/gcs003_frontier.rs",
+      "commit": "204c46bbf1481e32dd0f863af2c208055e494a76",
+      "run": 47561362200,
+      "job": 145803155035,
+      "executed": 3,
+      "credited": 3,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "GCS-004",
+      "path": "qualification/gcs004.py",
+      "commit": "08ba8e97dbf8dedbd0fac4b3d199abc7d0058d34",
+      "run": 47561778838,
+      "job": 145804463361,
+      "executed": 73,
+      "credited": 73,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "GCS-005",
+      "path": "rust/src/bin/gcs005_frontier_admission.rs",
+      "commit": "1f5a83c04427ab2cc377b7ae93774171eaf75e88",
+      "run": 47562629657,
+      "job": 145807183150,
+      "executed": 4,
+      "credited": 4,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "GCS-006",
+      "path": "qualification/gcs006.py",
+      "commit": "f232353f269fbfbe675f93723d754bde89e0c20b",
+      "run": 47563937307,
+      "job": 145811308955,
+      "executed": 78,
+      "credited": 78,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "GCS-007R",
+      "path": "qualification/gcs007r.py",
+      "commit": "2cc87359d2ee02e8b8946914a511caa2c57da4bd",
+      "run": 47565521708,
+      "job": 145816279953,
+      "executed": 101,
+      "credited": 23,
+      "conclusion": "success",
+      "log_observed": true
+    }
+  ],
+  "corrected_native": {
+    "original_run": 47564580860,
+    "job": 145813330885,
+    "original_outcome": "failure",
+    "inherited_successful": 78,
+    "new_successful": 18,
+    "failed_assertion": "observer_interface_denied",
+    "unexecuted": 4,
+    "cause": "Original assertion did not expose subprocess diagnostics; checkout traversal suspected, not proven.",
+    "correction": "Stage executable copies in traversable root-owned disposable fixture and expose denial diagnostics.",
+    "corrected_run": 47565521708
+  },
+  "wasm_failures": [
+    47554973287,
+    47557618942,
+    47561362211,
+    47561778789,
+    47562629656,
+    47563937299,
+    47564580990,
+    47565521661
+  ],
+  "gap_evidence": [
+    "GCS006 historical_executable_bypass_gap",
+    "GCS007R same_writer_legacy_proposal_gap",
+    "GCS007R same_writer_legacy_retention_gap"
+  ],
+  "unqualified": [
+    "exclusive executable authority",
+    "dedicated deployed service",
+    "direct frontier digest binding in recovery authorization signature",
+    "independent administrative custody",
+    "coordinated rollback resistance",
+    "physical power loss",
+    "freeze deployment"
+  ],
+  "watermark": ".dlw"
+}
