@@ -1,0 +1,115 @@
+{
+  "schema": "PHOTON16-IRC008-FREEZE-V1",
+  "phase": "XXXIV",
+  "previous_freeze": "e80e044411a120a0b0818f9df1cfb382fe1535fa",
+  "authority": "HOLD",
+  "prior_reported_checks": 221365,
+  "prior_mixed_targets": 511,
+  "phase_mixed_targets": 92,
+  "combined_mixed_targets": 603,
+  "scenario_targets": 80,
+  "build_test_smoke_targets": 12,
+  "counting": "exclude repeated setup; four build/unit-test/smoke milestones; six gap demonstrations counted as experiments not defenses",
+  "crypto_fixture_identities": 12,
+  "independent_custody_domains_qualified": 0,
+  "archive_record_cap_each": 1024,
+  "archive_record_cap_total": 3072,
+  "theoretical_corpus_bytes": 285212672,
+  "evidence": [
+    {
+      "milestone": "IRC-001",
+      "path": "rust/src/bin/irc001_signed_advancement.rs",
+      "commit": "b802ca804750304eb93831ddf828d8a4356e0fe2",
+      "run": 47471908811,
+      "job": 145522227175,
+      "targets": 3,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "IRC-002",
+      "path": "qualification/irc002.py",
+      "commit": "4479f139fabdc2acc49d2921e20226e41ca2f8c4",
+      "run": 47476571115,
+      "job": 145537313157,
+      "targets": 25,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "IRC-003",
+      "path": "rust/src/bin/irc003_authorization_archive.rs",
+      "commit": "663b789164866d602a00014a324fa257af3eb453",
+      "run": 47481840286,
+      "job": 145554341614,
+      "targets": 3,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "IRC-004",
+      "path": "qualification/irc004.py",
+      "commit": "856409a46e7447410e36e39e5b6860185300c13d",
+      "run": 47526531388,
+      "job": 145694199540,
+      "targets": 20,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "IRC-005",
+      "path": "rust/src/bin/irc005_recovery_checkpoint.rs",
+      "commit": "d2feb6986639cd837d916254a0b232e70475a144",
+      "run": 47528405845,
+      "job": 145699971807,
+      "targets": 3,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "IRC-006",
+      "path": "qualification/irc006.py",
+      "commit": "b2f3bde3f04e77ab2e34f7a3ce797faebf9e300f",
+      "run": 47529833683,
+      "job": 145704319078,
+      "targets": 35,
+      "conclusion": "success",
+      "log_observed": true
+    },
+    {
+      "milestone": "IRC-007",
+      "path": "rust/src/bin/irc007_gated_recovery.rs",
+      "commit": "5e08735b083545144a0001cdf069ca35da33f297",
+      "run": 47536324493,
+      "job": 145724483024,
+      "targets": 3,
+      "conclusion": "success",
+      "log_observed": true
+    }
+  ],
+  "wasm_failures": [
+    47471908777,
+    47476571096,
+    47481840290,
+    47526531411,
+    47528405773,
+    47529833669,
+    47536324512
+  ],
+  "gaps": [
+    "IRC002 coordinated rollback audit and signed replay",
+    "IRC004 coordinated rollback and replay of authorization and quarantine archives",
+    "IRC006 coordinated checkpoint rollback and replay"
+  ],
+  "unqualified": [
+    "IRC007 end-to-end admission",
+    "direct advancement signature binding to checkpoint head",
+    "historical executable bypass",
+    "independent administrative custody",
+    "physical power loss",
+    "cross-directory atomicity",
+    "coordinated rollback resistance",
+    "freeze deployment"
+  ],
+  "watermark": ".dlw"
+}
