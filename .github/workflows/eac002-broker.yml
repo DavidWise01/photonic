@@ -1,0 +1,21 @@
+name: EAC-002 restricted broker request qualification
+on:
+  push:
+    paths:
+      - 'qualification/eac002.py'
+      - '.github/workflows/eac002-broker.yml'
+      - 'photon16/qualification/EAC-002.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ancestry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build native custody interfaces
+        run: |
+          cargo generate-lockfile --manifest-path rust/Cargo.toml --offline
+          cargo build --manifest-path rust/Cargo.toml --locked --offline --bin tc004_transition_archive --bin tc005_terminal --bin tc006_terminal_frontier --bin ita001_registry --bin dtc001_constitution --bin dtc002_reservation --bin dtc003_quarantine --bin dtc005_controlled_signer --bin dtc007_certificate_registry --bin dtf003_complete_inventory --bin dtf005_checkpoint --bin dtf007_gated_succession --bin saq003_broker --bin tdq002_observer --bin tdq004_quarantine --bin tdq006r_frontier --bin irc001_signed_advancement --bin irc003_authorization_archive --bin irc005_recovery_checkpoint --bin irc007_gated_recovery --bin ras002r_bound_recovery --bin ras004_migration --bin ras006_migration_bound --bin gcs001_governance_bound --bin gcs003_frontier --bin gcs005_frontier_admission --bin eac001_broker
+      - name: Execute coordinated restoration matrix
+        run: python3 qualification/eac002.py rust/target/debug/tc004_transition_archive rust/target/debug/tc005_terminal rust/target/debug/tc006_terminal_frontier rust/target/debug/ita001_registry rust/target/debug/dtc001_constitution rust/target/debug/dtc002_reservation rust/target/debug/dtc003_quarantine rust/target/debug/dtc005_controlled_signer rust/target/debug/dtc007_certificate_registry rust/target/debug/dtf003_complete_inventory rust/target/debug/dtf005_checkpoint rust/target/debug/dtf007_gated_succession rust/target/debug/saq003_broker rust/target/debug/tdq002_observer rust/target/debug/tdq004_quarantine rust/target/debug/tdq006r_frontier rust/target/debug/irc001_signed_advancement rust/target/debug/irc003_authorization_archive rust/target/debug/irc005_recovery_checkpoint rust/target/debug/irc007_gated_recovery rust/target/debug/ras002r_bound_recovery rust/target/debug/ras004_migration rust/target/debug/ras006_migration_bound rust/target/debug/gcs001_governance_bound rust/target/debug/gcs003_frontier rust/target/debug/gcs005_frontier_admission rust/target/debug/eac001_broker
