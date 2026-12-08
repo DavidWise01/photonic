@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DAT-005 · 99 · Six-partition conservation</title>
+<style>
+body{background:#020b04;color:#39ff14;font:16px ui-monospace,monospace;margin:4vw}
+h1{letter-spacing:.08em}canvas{width:min(94vw,720px);height:auto;border:1px solid #184b21;border-radius:12px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.4}
+a{color:#8eff81}.panel{border:1px solid #246b2b;border-radius:10px;padding:14px;margin:14px 0}
+</style>
+<h1>PHOTON-16 · DAT-005 · 99</h1><h2>Ninety-ninefold six-partition conservation</h2>
+<canvas id="v" width="720" height="360"></canvas>
+<div class="panel"><strong>14 / 14 ARITHMETIC ASSERTIONS PASS</strong><pre>
+Ordered positions: 99
+Coefficients: 100
+Classification bits: 230
+Representation bits: 298
+Classification sequences: 1577721810442023610823457130565572459346412870218046009540557861328125
+Representations: 254629497041810760783555711051172270131433549208242031329517556169297662470417088272924672
+Partition sizes: 12, 11, 11, 11, 11, 11, 11, 11, 11
+Distinct recombination orders: 362880
+Classification permutations: exact parity PASS
+Weighted permutations: exact parity PASS
+Carry totals across permutations: classification 1451520; weighted 3265920
+</pre></div>
+<table><thead><tr><th>Partition</th><th>Coefficient indices</th></tr></thead><tbody>
+<tr><td>A</td><td>0–11</td></tr><tr><td>B</td><td>12–22</td></tr><tr><td>C</td><td>23–33</td></tr><tr><td>D</td><td>34–44</td></tr><tr><td>E</td><td>45–55</td></tr><tr><td>F</td><td>56–66</td></tr><tr><td>G</td><td>67–77</td></tr><tr><td>H</td><td>78–88</td></tr><tr><td>I</td><td>89–99</td></tr>
+</tbody></table>
+<p>Peak coefficient index: 59. Peak population: 128141216485809645219146828393513219852501764604415994298058191929344.</p>
+<p><b>Qualification scope:</b> exact BigInt arithmetic and all 362,880 partition permutations were executed in the authoring runtime. The visualization is illustrative; this is not exhaustive enumeration of all underlying binary records, native Rust qualification, independent custody, or live Pages deployment. AUTHORITY HOLD.</p>
+<a href="DAT-005-92.html">Previous chamber · 92</a>
+<script>
+const g=document.getElementById('v').getContext('2d');g.translate(360,180);g.strokeStyle='#39ff14';g.globalAlpha=.24;
+for(let i=0;i<288;i++){g.rotate(Math.PI/288);g.beginPath();g.ellipse(0,0,300,95,0,0,Math.PI*2);g.stroke()}
+g.globalAlpha=1;for(let i=0;i<9;i++){g.fillStyle='#39ff14';g.beginPath();g.arc(245*Math.cos(i*2*Math.PI/9),150*Math.sin(i*2*Math.PI/9),7,0,Math.PI*2);g.fill()}
+g.textAlign='center';g.fillStyle='#39ff14';g.font='20px monospace';g.fillText('DAT-005 · 99',0,-5);g.font='12px monospace';g.fillText('9 DISJOINT PARTITIONS · 362880 ORDERS',0,18);
+</script></html>
