@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DAT-005 · Ninety-twofold partitioned conservation</title>
+<style>
+:root{color-scheme:dark}body{background:#020b04;color:#39ff14;font:16px ui-monospace,monospace;margin:4vw}
+h1{letter-spacing:.08em}canvas{width:min(94vw,720px);height:auto;border:1px solid #184b21;border-radius:12px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}a{color:#8eff81}
+.panel{border:1px solid #246b2b;border-radius:10px;padding:14px;margin:12px 0}
+.pass{color:#8eff81}.hold{color:#ffca70}
+</style>
+<h1>PHOTON-16 · DAT-005</h1>
+<h2>Ninety-twofold conservation · six partitions</h2>
+<canvas id="v" width="720" height="360"></canvas>
+<div class="panel"><strong id="status">COMPUTING EXACT BIGINT QUALIFICATION…</strong><pre id="out"></pre></div>
+<p>Six disjoint coefficient partitions cover indices 0–92 exactly once. All 720 partition orders are checked for both classification and weighted sums using three 128-bit limbs. This is arithmetic qualification, not native Rust or independent-custody qualification.</p>
+<p><a href="DAT-005-81.html">Previous chamber · 81</a> · <a href="DAT-006-86.html">Three-limb succession · 86</a> · <a href="https://github.com/DavidWise01/photonic">Git repository</a></p>
+<script>
+const N=92,B=1n<<128n,M=B-1n,U=B**3n-1n;
+function coefficients(n){let c=[1n];for(let i=0;i<n;i++){let d=Array(c.length+1).fill(0n);c.forEach((x,k)=>{d[k]+=2n*x;d[k+1]+=3n*x});c=d}return c}
+function enc(x){if(x<0n||x>U)throw Error("384-bit operand overflow");return [x&M,(x>>128n)&M,x>>256n]}
+function dec(v){return v[0]+(v[1]<<128n)+(v[2]<<256n)}
+function add(a,b){let out=[],carry=0n,events=0;for(let i=0;i<3;i++){let z=a[i]+b[i]+carry;carry=z>>128n;events+=Number(carry);out.push(z&M)}return {out,carry,events}}
+function accumulate(xs){let v=[0n,0n,0n],events=0;for(const x of xs){let z=add(v,enc(x));events+=z.events;if(z.carry) return {ok:false,value:v,events};v=z.out}return {ok:true,value:v,events}}
+function allPermutations(fn){let a=[0,1,2,3,4,5],count=0;function go(i){if(i===a.length){fn(a);count++;return}for(let j=i;j<a.length;j++){[a[i],a[j]]=[a[j],a[i]];go(i+1);[a[i],a[j]]=[a[j],a[i]]}}go(0);return count}
+const c=coefficients(N),w=c.map((x,k)=>x<<BigInt(k)),S=c.reduce((a,b)=>a+b,0n),T=w.reduce((a,b)=>a+b,0n);
+const sizes=[16,16,16,15,15,15],parts=[];let at=0;
+for(const size of sizes){parts.push({start:at,end:at+size-1,c:c.slice(at,at+size).reduce((a,b)=>a+b,0n),w:w.slice(at,at+size).reduce((a,b)=>a+b,0n)});at+=size}
+let permCount=0,permClassCarry=0,permWeightedCarry=0;
+permCount=allPermutations(order=>{
+ const x=accumulate(order.map(i=>parts[i].c)),y=accumulate(order.map(i=>parts[i].w));
+ if(!x.ok||dec(x.value)!==S||!y.ok||dec(y.value)!==T)throw Error("partition permutation mismatch");
+ permClassCarry+=x.events;permWeightedCarry+=y.events;
+});
+const f=accumulate(c),r=accumulate([...c].reverse()),fw=accumulate(w),rw=accumulate([...w].reverse());
+const checks=[
+ ["Exact classification total",S===5n**92n],
+ ["Exact weighted representation total",T===8n**92n],
+ ["All 92 recurrence relations",c.every((x,k)=>k===N||x*3n*BigInt(N-k)===c[k+1]*2n*BigInt(k+1))],
+ ["All coefficient limb reconstructions",c.every(x=>dec(enc(x))===x)],
+ ["All weighted limb reconstructions",w.every(x=>dec(enc(x))===x)],
+ ["Forward classification accumulation",f.ok&&dec(f.value)===S],
+ ["Reverse classification accumulation",r.ok&&dec(r.value)===S],
+ ["Forward weighted accumulation",fw.ok&&dec(fw.value)===T],
+ ["Reverse weighted accumulation",rw.ok&&dec(rw.value)===T],
+ ["All 720 classification partition orders",permCount===720],
+ ["Classification partition total",parts.reduce((a,b)=>a+b.c,0n)===S],
+ ["Weighted partition total",parts.reduce((a,b)=>a+b.w,0n)===T],
+ ["All six partition operands fit three limbs",parts.every(x=>x.c<=U&&x.w<=U)]
+];
+const pass=checks.every(x=>x[1]),limbs=enc(T),peak=c.reduce((a,b)=>a>b?a:b),pk=c.indexOf(peak);
+document.getElementById("status").textContent=pass?"13 / 13 ASSERTIONS PASS · ARITHMETIC ONLY":"QUALIFICATION FAILURE";
+document.getElementById("status").className=pass?"pass":"hold";
+document.getElementById("out").textContent=
+"Positions: "+N+"\nPartitions: "+parts.map(x=>x.start+"–"+x.end).join(" | ")+"\nClassification sequences: "+S+"\nRepresentations: "+T+
+"\nThree limbs high→low: "+limbs.slice().reverse().join(" / ")+"\nPeak coefficient index: "+pk+"\nPeak coefficient: "+peak+
+"\nForward / reverse carries (class): "+f.events+" / "+r.events+"\nForward / reverse carries (weighted): "+fw.events+" / "+rw.events+
+"\nPartition permutations: "+permCount+"\nPermutation carry-event totals: "+permClassCarry+" / "+permWeightedCarry+
+"\n\nPARTITION TOTALS\n"+parts.map((x,i)=>"P"+(i+1)+" ["+x.start+"–"+x.end+"] class="+x.c+" weighted="+x.w).join("\n")+
+"\n\nASSERTIONS\n"+checks.map(x=>(x[1]?"PASS ":"FAIL ")+x[0]).join("\n")+
+"\n\nAUTHORITY HOLD · BigInt arithmetic model only";
+const g=document.getElementById("v").getContext("2d");g.translate(360,180);
+g.strokeStyle="#39ff14";g.globalAlpha=.24;
+for(let i=0;i<276;i++){g.rotate(Math.PI/276);g.beginPath();g.ellipse(0,0,300,95,0,0,Math.PI*2);g.stroke()}
+g.globalAlpha=1;
+for(let i=0;i<6;i++){let a=i*Math.PI/3;g.fillStyle="#39ff14";g.beginPath();g.arc(220*Math.cos(a),145*Math.sin(a),7,0,Math.PI*2);g.fill()}
+g.fillStyle="#39ff14";g.textAlign="center";g.font="18px monospace";g.fillText("DAT-005 · 92",0,-5);g.font="12px monospace";g.fillText("720 ORDERED RECOMBINATIONS",0,18);
+</script></html>
